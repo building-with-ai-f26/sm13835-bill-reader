@@ -1,0 +1,119 @@
+{
+  "case": "m3",
+  "kind": "messy",
+  "member": "conaway",
+  "title": "Surprise billing draft (incomplete)",
+  "round": "before",
+  "run_at": "2026-11-30T14:16:11.683Z",
+  "bill_title": "Surprise billing draft (incomplete)",
+  "section_count": 2,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u9ba3163757b1",
+    "member_id": "conaway",
+    "district_id": "NJ-3",
+    "generated_at": "2026-11-30T14:16:29.228Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u9ba3163757b1/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Gives the bill the short title Lower Premiums, Faster Payments Act, which has no effect on how the law works.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Delays the independent dispute process for surprise out-of-network medical bills until 2028 and changes how insurers calculate the standard payment amounts used in later years.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Starting in 2028, arbitration of surprise out-of-network bills would end, and payment would default to the insurer's 2019 median in-network rate, adjusted for inflation. Patients would stay protected from surprise bills, but local doctors, hospitals and air ambulances may be paid less, which could lower insurer costs while straining some providers.",
+      "dropped_bullets": 0
+    },
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Lower Premiums, Faster Payments Act, and has no substantive effect.",
+      "2": "Delays the independent dispute resolution process for surprise out-of-network bills until 2028 and reworks how insurers set qualifying payment amounts for later years."
+    },
+    "items": [
+      {
+        "effect": "mixed",
+        "importance": 5,
+        "headline": "Ends arbitration of out-of-network bills in 2028; insurer's median rate decides payment",
+        "plain_english": "Starting in 2028, the independent arbitration process for surprise out-of-network bills would end. Payment would instead default to the insurer's median in-network rate from 2019, adjusted for inflation. Patients stay protected from surprise bills, but doctors, hospitals and air ambulances may be paid less, which could lower insurer costs while straining some providers.",
+        "who_in_district": "Residents with job-based or individual insurance who get emergency or out-of-network care are most affected, along with local doctors, hospitals and air ambulance providers who bill insurers.",
+        "district_facts": [
+          "uninsured_pct",
+          "medicare_coverage_pct",
+          "medicaid_coverage_pct"
+        ],
+        "bill_quote": "with respect to items and services furnished on or after January 1, 2028, the qualifying payment amount (as defined in subparagraph (E) for such year",
+        "section_id": "2",
+        "section_header": "ADJUSTING SURPRISE MEDICAL BILLING REQUIREMENTS",
+        "issues": [
+          "Health Care"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Health Care",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          },
+          {
+            "section_id": "2",
+            "header": "ADJUSTING SURPRISE MEDICAL BILLING REQUIREMENTS",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 2,
+      "sections_screened": 2,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 2,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.04,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.02,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0259
+  }
+}

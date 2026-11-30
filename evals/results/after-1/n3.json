@@ -1,0 +1,130 @@
+{
+  "case": "n3",
+  "kind": "normal",
+  "member": "pallone",
+  "title": "H.R. 10788 Lower Premiums, Faster Payments Act",
+  "round": "after",
+  "run_at": "2026-11-30T14:22:02.706Z",
+  "bill_title": "H.R. 10788 Lower Premiums, Faster Payments Act",
+  "section_count": 2,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u93c673b0a9c7",
+    "member_id": "pallone",
+    "district_id": "NJ-6",
+    "generated_at": "2026-11-30T14:22:22.102Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u93c673b0a9c7/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Ends the outside arbitration process that providers and air ambulances now use to dispute surprise out-of-network bills, starting in 2028.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 2
+            }
+          ]
+        },
+        {
+          "text": "Sets out-of-network payment at the insurer's median in-network rate, based on 2019 rates adjusted for inflation, with only limited court review.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 2
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Starting in 2028, insurers would have more control over what they pay out-of-network providers and air ambulances serving this district, and those providers could no longer argue for more through arbitration. The findings say the bill does not state what this means for patient bills or premiums, so the effect on local residents is unclear.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Lower Premiums, Faster Payments Act; it has no substantive effect.",
+      "2": "Ends the surprise-billing arbitration process after 2027 and resets out-of-network payment rates to a 2019-based median, with limited court review."
+    },
+    "screen_reasons": {
+      "1": "Short title only; no provisions that change premiums, payments, or services in this district.",
+      "2": "Changes surprise-billing payment rules affecting insured residents and hospitals across the district; could shift costs to patients."
+    },
+    "items": [
+      {
+        "effect": "mixed",
+        "importance": 6,
+        "headline": "Ends arbitration of surprise out-of-network bills; insurer median rate sets pay from 2028",
+        "plain_english": "Starting in 2028, out-of-network providers and air ambulances can no longer take payment disputes to an outside arbitrator. The payment is instead set at the insurer's median in-network rate, based on 2019 rates adjusted for inflation. Insurers gain more control over what they pay, and providers lose the chance to argue for more. The section does not say what this does to patient bills or premiums.",
+        "who_in_district": "Residents with job-based or individual private insurance, and the local providers who treat them out of network, are most affected; the data does not count them, but the 46.4% of workers in management, business, science and arts is only an indicator of job-based coverage.",
+        "district_facts": [
+          "occ_management_pct",
+          "uninsured_pct",
+          "medicare_coverage_pct",
+          "medicaid_coverage_pct"
+        ],
+        "bill_quote": "with respect to items and services furnished on or after January 1, 2028, the qualifying payment amount (as defined in subparagraph (E) for such year and determined in accordance with rulemaking described in paragraph (2)(B))",
+        "section_id": "2",
+        "section_header": "ADJUSTING SURPRISE MEDICAL BILLING REQUIREMENTS",
+        "issues": [
+          "Health Care"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Health Care",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "ADJUSTING SURPRISE MEDICAL BILLING REQUIREMENTS",
+            "page": 2
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 2,
+      "sections_screened": 2,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 2,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.06,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.05,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0532
+  }
+}

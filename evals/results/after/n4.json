@@ -1,0 +1,141 @@
+{
+  "case": "n4",
+  "kind": "normal",
+  "member": "gottheimer",
+  "title": "H.R. 8655 Jersey Pride Tax Credit Act",
+  "round": "after",
+  "run_at": "2026-11-30T14:26:01.910Z",
+  "bill_title": "H.R. 8655 Jersey Pride Tax Credit Act",
+  "section_count": 3,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u377a5b6166d8",
+    "member_id": "gottheimer",
+    "district_id": "NJ-5",
+    "generated_at": "2026-11-30T14:26:38.003Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u377a5b6166d8/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Creates a federal business tax credit worth 25% of sales of products that promote New Jersey, for sales made after December 31, 2025.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 2
+            }
+          ]
+        },
+        {
+          "text": "Requires port authorities to give preference to businesses selling products that qualify under a cited federal tax code section when they lease commercial space.",
+          "sources": [
+            {
+              "section_id": "3",
+              "page": 3
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Businesses in the district that sell goods promoting New Jersey to unrelated buyers could get a credit equal to 25% of those sales, but the bill does not define \"promotes,\" so it is unclear which products would qualify. The credit is based on sales rather than profit, so only sellers of such goods would benefit, while taxpayers nationwide would pay the cost.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "1": "Gives the bill's short title as the Jersey Pride Tax Credit Act of 2026; it has no operative provisions.",
+      "2": "Creates a business tax credit equal to 25% of sales of products that promote New Jersey, starting with sales after December 31, 2025.",
+      "3": "Requires port authorities, when leasing commercial space, to give preference to businesses that sell products defined as eligible under a cited federal tax code section."
+    },
+    "screen_reasons": {
+      "1": "Short title only; no substantive provisions affect district residents or employers.",
+      "2": "Businesses in NJ-5 selling New Jersey-promoting goods could claim it; the credit's scope is broad and undefined.",
+      "3": "No specific port or facility is named, and the eligible-product definition is external, so local impact is unclear."
+    },
+    "items": [
+      {
+        "effect": "mixed",
+        "importance": 2,
+        "headline": "25% tax credit for businesses selling New Jersey-promoting products",
+        "plain_english": "Businesses that sell products promoting New Jersey to unrelated buyers would get a federal tax credit equal to 25 percent of those sales, starting with sales after December 31, 2025. The credit is based on sales rather than profit, and \"promotes\" is not defined, so it is unclear which products qualify. Any benefit would reach only sellers of such goods, while the cost would be paid by taxpayers nationwide.",
+        "who_in_district": "Small shops, souvenir and apparel sellers, and local manufacturers would be the likely claimants, and the closest indicator is that 56.6% of workers are in management, business, science and arts occupations; the district data does not show how many businesses sell New Jersey-themed goods.",
+        "district_facts": [
+          "occ_management_pct",
+          "occ_sales_office_pct",
+          "median_household_income"
+        ],
+        "bill_quote": "the Jersey pride tax credit is an amount equal to 25 percent of the aggregate amount for which the taxpayer sold eligible products in the course of the trade or business of the taxpayer to unrelated parties",
+        "section_id": "2",
+        "section_header": "JERSEY PRIDE TAX CREDIT",
+        "issues": [
+          "Tax"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "JERSEY PRIDE TAX CREDIT",
+            "page": 2
+          }
+        ]
+      },
+      {
+        "name": "Transportation & Infrastructure",
+        "sections": [
+          {
+            "section_id": "3",
+            "header": "PORT AUTHORITY PREFERENCE",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 8,
+      "sections_total": 3,
+      "sections_screened": 3,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 8,
+      "issue_tagging": {
+        "sections_tagged": 3,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.11,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0.02,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0391
+  }
+}

@@ -107,6 +107,14 @@ test('documents that are not bills are refused, even when they talk about bills'
   refused(['Jane Doe', 'Résumé', 'Experience: Legislative aide.']);
 });
 
+test('a real bill pasted without line breaks still passes (evaluation round 1 refused one)', () => {
+  // Pasted text keeps line-end hyphens with a space after them, so "Representa- tives" stays split.
+  const blob = 'i 119th congress 2d session h. r. 8655 a bill to amend the internal revenue code. be it enacted by the senate and house of representa- tives of the united states of america in congress assembled, sec. 1. short title.';
+  const { ok, found } = BillText.billCheck(blob, false);
+  assert.ok(ok);
+  assert.ok(found.includes('clause'));
+});
+
 test('the bill check records what it found and gives a short reason when it refuses', () => {
   const { ok, found, message } = BillText.billCheck('Section 1. Definitions.', true);
   assert.strictEqual(ok, false);

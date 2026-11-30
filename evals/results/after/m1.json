@@ -1,0 +1,141 @@
+{
+  "case": "m1",
+  "kind": "messy",
+  "member": "norcross",
+  "title": "Military pension bill (poor scan)",
+  "round": "after",
+  "run_at": "2026-11-30T14:26:44.098Z",
+  "bill_title": "Military pension bill (poor scan)",
+  "section_count": 2,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "uf6cee1d4b2a7",
+    "member_id": "norcross",
+    "district_id": "NJ-1",
+    "generated_at": "2026-11-30T14:26:50.095Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/uf6cee1d4b2a7/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Stops federal income tax from applying to pensions and annuities the federal government pays for service as a member of the U.S. armed forces.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Extends the tax exclusion to amounts paid to beneficiaries of those pensions, such as surviving family members.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Retired service members in this district and their surviving beneficiaries would no longer owe federal income tax on military pension income, so they would keep more of it. The change would apply to tax years starting after the bill becomes law.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Military Pension Protection Act, and makes no substantive changes.",
+      "2": "Excludes from federal gross income any pension or annuity paid by the federal government for service as a U.S. armed forces member, including amounts paid to beneficiaries."
+    },
+    "screen_reasons": {
+      "1": "Short title only; no policy change affects this district.",
+      "2": "Veterans are 4.3% of adults here (26,597); military retirees and survivors would see lower federal income taxes."
+    },
+    "items": [
+      {
+        "effect": "helps",
+        "importance": 5,
+        "headline": "Military pensions would no longer count as taxable federal income",
+        "plain_english": "Federal income tax would no longer apply to pensions or annuities paid by the federal government for military service, including those received by a surviving beneficiary. Retired service members and their survivors would keep more of their pension income. It would apply to tax years starting after the bill becomes law.",
+        "who_in_district": "Military retirees and their surviving beneficiaries would benefit, but veterans are a small group here: 4.3% of civilian adults (26,597 veterans) are veterans, and that figure is only an indicator because the data does not show how many draw a military pension.",
+        "district_facts": [
+          "veterans_pct",
+          "social_security_households_pct",
+          "seniors_voting_age_pct",
+          "median_household_income"
+        ],
+        "bill_quote": "Gross inc0me shall not include any amount received as a pensi on or annuity from theFederal Govemment for service as a member of the Arrned Forces of the United ~ States",
+        "section_id": "2",
+        "section_header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+        "issues": [
+          "Tax",
+          "Veterans"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Veterans",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 2,
+      "sections_screened": 2,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 2,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.04,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0119
+  }
+}

@@ -39,3 +39,6 @@ build/
 out/
 .DS_Store
 *.log
+
+# Test-run bookkeeping: which local upload each test case became (uploads stay on this computer)
+evals/.local/

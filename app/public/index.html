@@ -754,7 +754,15 @@
     }
 
     // Shown wherever findings appear, so a partial brief is never mistaken for a complete one.
+    // Problems with the uploaded file itself (planted instructions, missing cover page, text cut off), found by
+    // code during analysis (inputWarnings in analyze.js), then the sections a capped run could not reach.
     function incompleteHtml(brief) {
+      const warnings = (brief && brief.input_warnings) || [];
+      const fileNotes = warnings.length ? `<div class="card alert possible"><strong>Check the uploaded file.</strong>
+        <ul>${warnings.map((w) => `<li>${esc(w.message)}</li>`).join('')}</ul></div>` : '';
+      return fileNotes + notCoveredHtml(brief);
+    }
+    function notCoveredHtml(brief) {
       const notCovered = (brief && brief.coverage.not_covered_headers) || [];
       if (!notCovered.length) return '';
       return `<div class="card alert possible"><strong>This brief is not complete.</strong>

@@ -1,0 +1,118 @@
+{
+  "case": "m2",
+  "kind": "messy",
+  "member": "smith",
+  "title": "jersey pride bill (pasted text)",
+  "round": "after",
+  "run_at": "2026-11-30T14:26:50.099Z",
+  "bill_title": "jersey pride bill (pasted text)",
+  "section_count": 1,
+  "split_method": "chunks",
+  "brief": {
+    "bill_id": "u6f8cacf05f1f",
+    "member_id": "smith",
+    "district_id": "NJ-4",
+    "generated_at": "2026-11-30T14:26:57.405Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u6f8cacf05f1f/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Creates a federal tax credit equal to 25% of sales of products that promote New Jersey.",
+          "sources": [
+            {
+              "section_id": "part-1",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Gives a preference for retail space at ports to sellers of these New Jersey-promoting products.",
+          "sources": [
+            {
+              "section_id": "part-1",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "This bill's one section was not found to materially affect NJ-4. The 25% credit applies statewide without naming any NJ-4 facility, and the port retail-space preference has little local effect.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "part-1": "Bill heading, short title, and full text creating a 25% federal tax credit for selling New Jersey-promoting products, plus port retail-space preference."
+    },
+    "screen_reasons": {
+      "part-1": "Statewide 25% credit for NJ-promoting product sales; no NJ-4 facility named; port preference has little local effect."
+    },
+    "items": [],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "part-1",
+            "header": "Part 1",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Small Business",
+        "sections": [
+          {
+            "section_id": "part-1",
+            "header": "Part 1",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Transportation & Infrastructure",
+        "sections": [
+          {
+            "section_id": "part-1",
+            "header": "Part 1",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 1,
+      "sections_screened": 1,
+      "screen_failures": [],
+      "flagged": 0,
+      "analyzed": 0,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 1,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.03,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0038
+  }
+}

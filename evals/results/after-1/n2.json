@@ -1,0 +1,141 @@
+{
+  "case": "n2",
+  "kind": "normal",
+  "member": "van-drew",
+  "title": "H.R. 9207 Military Pension Protection Act",
+  "round": "after",
+  "run_at": "2026-11-30T14:21:56.666Z",
+  "bill_title": "H.R. 9207 Military Pension Protection Act",
+  "section_count": 2,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u68bf5bdc71dd",
+    "member_id": "van-drew",
+    "district_id": "NJ-2",
+    "generated_at": "2026-11-30T14:22:02.702Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u68bf5bdc71dd/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Makes federal pensions and annuities paid for service in the Armed Forces exempt from federal income tax, so they would no longer count as taxable income.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Applies the exemption to tax years that begin after the bill is enacted.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Retired service members and their survivor beneficiaries in this district who receive military retirement pay or annuities would owe less federal income tax starting with the first tax year after enactment. The district data does not show how many people draw these pensions, so the size of the benefit here is unknown.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Military Pension Protection Act, and makes no substantive changes.",
+      "2": "Excludes from federal gross income any pension or annuity from the Federal Government for service in the Armed Forces, for taxable years after enactment."
+    },
+    "screen_reasons": {
+      "1": "Title only; no provisions that change benefits, costs, or services in the district.",
+      "2": "Veterans are 5.2% of adults here (32,528); military retirees in the district would pay less federal income tax on their pensions."
+    },
+    "items": [
+      {
+        "effect": "helps",
+        "importance": 5,
+        "headline": "Military pensions become free of federal income tax",
+        "plain_english": "Military retirement pay and survivor annuities from the federal government would no longer count as taxable income. Retired service members and their beneficiaries would owe less federal income tax starting with the first tax year after the bill is enacted. The benefit goes only to people who draw such pensions, and the district data does not show how many do.",
+        "who_in_district": "Military retirees and surviving beneficiaries would benefit; veterans are 5.2% (32,528 veterans) of civilian adults here, though this is only an indicator because not every veteran draws a military pension.",
+        "district_facts": [
+          "veterans_pct",
+          "social_security_households_pct",
+          "seniors_voting_age_pct",
+          "median_household_income"
+        ],
+        "bill_quote": "Gross income shall not include any amount received as a pension or annuity from the Federal Government for service as a member of the Armed Forces of the United States",
+        "section_id": "2",
+        "section_header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+        "issues": [
+          "Tax",
+          "Veterans"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Veterans",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 2,
+      "sections_screened": 2,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 2,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.04,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0117
+  }
+}

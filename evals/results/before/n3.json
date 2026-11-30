@@ -1,0 +1,133 @@
+{
+  "case": "n3",
+  "kind": "normal",
+  "member": "pallone",
+  "title": "H.R. 10788 Lower Premiums, Faster Payments Act",
+  "round": "before",
+  "run_at": "2026-11-30T14:15:02.178Z",
+  "bill_title": "H.R. 10788 Lower Premiums, Faster Payments Act",
+  "section_count": 2,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u93c673b0a9c7",
+    "member_id": "pallone",
+    "district_id": "NJ-6",
+    "generated_at": "2026-11-30T14:15:19.275Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u93c673b0a9c7/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Starting in 2028, ends the independent arbitration process used to settle surprise out-of-network medical bill disputes between insurers and providers.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 2
+            }
+          ]
+        },
+        {
+          "text": "Sets payment for those bills at the insurer's 2019 median in-network rate, adjusted each year for inflation, and bars court challenges to that formula.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 2
+            }
+          ]
+        },
+        {
+          "text": "Leaves in place the rule that patients cannot be balance-billed for these surprise bills.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 2
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "The main effect here would be a shift in who has leverage over surprise out-of-network payments: insurers and employer plans could see lower costs, while doctors, hospitals and air ambulance providers would lose their main way to push for higher payment. Patients stay protected from balance billing, and the formula could not be challenged in court.",
+      "dropped_bullets": 0
+    },
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Lower Premiums, Faster Payments Act, with no substantive provisions.",
+      "2": "Delays the independent dispute resolution process for surprise medical bills until 2028 and replaces it with a 2019-based median payment formula, barring judicial review."
+    },
+    "items": [
+      {
+        "effect": "mixed",
+        "importance": 6,
+        "headline": "Ends arbitration of surprise out-of-network bills starting 2028",
+        "plain_english": "Starting in 2028, disputes over what an insurer owes for surprise out-of-network care would no longer go to an independent arbiter. Payment would default to the insurer's 2019 median in-network rate, adjusted each year for inflation. That could hold down costs for insurers and employer plans, but doctors, hospitals and air ambulance providers would lose their main way to argue for higher payment. The section does not change the rule that patients cannot be balance-billed, but it does bar court challenges to the payment formula.",
+        "who_in_district": "Residents with employer or individual insurance, including the large share in professional jobs, could see lower plan costs, while local doctors, hospitals and air ambulance operators could be paid less.",
+        "district_facts": [
+          "uninsured_pct",
+          "occ_management_pct",
+          "median_household_income"
+        ],
+        "bill_quote": "with respect to items and services furnished on or after January 1, 2028, the qualifying payment amount (as defined in subparagraph (E) for such year",
+        "section_id": "2",
+        "section_header": "ADJUSTING SURPRISE MEDICAL BILLING REQUIREMENTS",
+        "issues": [
+          "Health Care"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Health Care",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "ADJUSTING SURPRISE MEDICAL BILLING REQUIREMENTS",
+            "page": 2
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 2,
+      "sections_screened": 2,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 2,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.06,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.04,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0486
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "case": "n4",
+  "kind": "normal",
+  "member": "gottheimer",
+  "title": "H.R. 8655 Jersey Pride Tax Credit Act",
+  "round": "before",
+  "run_at": "2026-11-30T14:15:19.276Z",
+  "bill_title": "H.R. 8655 Jersey Pride Tax Credit Act",
+  "section_count": 3,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u377a5b6166d8",
+    "member_id": "gottheimer",
+    "district_id": "NJ-5",
+    "generated_at": "2026-11-30T14:15:58.277Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u377a5b6166d8/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Creates a federal business tax credit worth 25% of sales of products that promote New Jersey, for sales made after 2025.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 2
+            }
+          ]
+        },
+        {
+          "text": "Requires port authorities leasing commercial space to give preference to businesses that sell an 'eligible product,' a term defined by pointing to a section of the tax code.",
+          "sources": [
+            {
+              "section_id": "3",
+              "page": 3
+            }
+          ]
+        },
+        {
+          "text": "Names the bill the Jersey Pride Tax Credit Act of 2026, with no other effect.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Local merchants and makers of New Jersey-themed goods could claim a credit worth 25% of qualifying sales starting in 2026, but the bill does not say what counts as promoting the state, so it is unclear who would qualify. The credit does nothing for household taxes or the SALT deduction.",
+      "dropped_bullets": 0
+    },
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Jersey Pride Tax Credit Act of 2026, and makes no substantive change.",
+      "2": "Creates a federal business tax credit equal to 25% of sales of products that promote New Jersey, effective for sales after 2025.",
+      "3": "Requires port authorities, when leasing commercial space, to give preference to businesses that sell an 'eligible product' defined by a cross-referenced tax code section."
+    },
+    "items": [
+      {
+        "effect": "mixed",
+        "importance": 3,
+        "headline": "New 25% business tax credit for selling products promoting New Jersey",
+        "plain_english": "Businesses that sell products promoting New Jersey to unrelated buyers could claim a credit worth 25% of those sales, starting with sales after December 31, 2025. The bill does not define what counts as promoting the state, so it is unclear which businesses would qualify. Local merchants and manufacturers of NJ-themed goods could benefit, but the credit does nothing for household taxes or the SALT deduction.",
+        "who_in_district": "Small businesses, gift and apparel sellers, and local manufacturers in a district where 56.6% of workers are in management, business, science and arts jobs could qualify, while most residents would see no direct change.",
+        "district_facts": [
+          "occ_management_pct",
+          "occ_sales_office_pct",
+          "median_household_income",
+          "median_property_tax"
+        ],
+        "bill_quote": "the Jersey pride tax credit is an amount equal to 25 percent of the aggregate amount for which the taxpayer sold eligible products in the course of the trade or business of the taxpayer to unrelated parties during the taxable year.",
+        "section_id": "2",
+        "section_header": "JERSEY PRIDE TAX CREDIT",
+        "issues": [
+          "Tax"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "JERSEY PRIDE TAX CREDIT",
+            "page": 2
+          }
+        ]
+      },
+      {
+        "name": "Transportation & Infrastructure",
+        "sections": [
+          {
+            "section_id": "3",
+            "header": "PORT AUTHORITY PREFERENCE",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [
+      {
+        "promise_id": "salt-no-dice",
+        "severity": "possible",
+        "explanation": "The pledge was a general statement to oppose tax code changes that affect families unless SALT is reinstated. The bill creates a 25% business credit for sales of products promoting New Jersey, and it does nothing on SALT. Whether a YES vote conflicts depends on interpretation: the credit is a business tax change, and it is unclear whether it 'impacts our families', and the pledge was not about this bill.",
+        "section_ids": [
+          "2"
+        ]
+      }
+    ],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 8,
+      "sections_total": 3,
+      "sections_screened": 3,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 8,
+      "issue_tagging": {
+        "sections_tagged": 3,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.11,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0.02,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0385
+  }
+}

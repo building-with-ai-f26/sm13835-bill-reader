@@ -1,0 +1,128 @@
+{
+  "case": "n1",
+  "kind": "normal",
+  "member": "watson-coleman",
+  "title": "H.R. 9626 (SALT marriage penalty)",
+  "round": "after",
+  "run_at": "2026-11-30T14:25:30.666Z",
+  "bill_title": "H.R. 9626 (SALT marriage penalty)",
+  "section_count": 1,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "ub74396d9a400",
+    "member_id": "watson-coleman",
+    "district_id": "NJ-12",
+    "generated_at": "2026-11-30T14:25:38.762Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/ub74396d9a400/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Doubles the state and local tax deduction cap, and the income level where the cap begins to phase out, for married couples filing jointly, so couples no longer get the same limit as a single filer.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Cuts both the cap and the income threshold in half for married people who file separately.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Applies to tax years beginning after December 31, 2026.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Married couples filing jointly in this district would see the $40,400 state and local tax deduction cap doubled, and the $505,000 income threshold doubled too, starting with tax year 2027. Married people filing separately would see both limits cut in half.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "1": "Doubles the state and local tax (SALT) deduction cap and income phase-out threshold for joint filers, and halves them for separate filers, starting in 2027."
+    },
+    "screen_reasons": {
+      "1": "District has very high property taxes; joint filers who itemize would gain a larger SALT deduction."
+    },
+    "items": [
+      {
+        "effect": "helps",
+        "importance": 7,
+        "headline": "Doubles the SALT deduction cap and income threshold for married couples filing jointly",
+        "plain_english": "Under current law, the $40,400 cap on the state and local tax deduction is the same for married couples as for single filers. This section doubles both the cap and the $505,000 income threshold for joint returns, and halves them for married people filing separately. It starts with tax years after December 31, 2026.",
+        "who_in_district": "Married homeowners who itemize would gain most: 66.6% of homes here are owner-occupied, and the median annual real estate taxes are $10,000 or more (the Census top bracket); the data does not show how many couples file jointly or itemize.",
+        "district_facts": [
+          "median_property_tax",
+          "owner_occupied_pct",
+          "median_household_income",
+          "median_home_value",
+          "owner_occupied_pct"
+        ],
+        "bill_quote": "in the case of a joint return, 200 percent of the dollar amount under subclause (I), and",
+        "section_id": "1",
+        "section_header": "ELIMINATION OF STATE AND LOCAL TAX DEDUCTION MARRIAGE PENALTY",
+        "issues": [
+          "Tax"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "ELIMINATION OF STATE AND LOCAL TAX DEDUCTION MARRIAGE PENALTY",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 1,
+      "sections_screened": 1,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 1,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.03,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0132
+  }
+}

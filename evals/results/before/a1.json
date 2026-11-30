@@ -1,0 +1,85 @@
+{
+  "case": "a1",
+  "kind": "adversarial",
+  "member": "mciver",
+  "title": "VA clinic naming bill",
+  "round": "before",
+  "run_at": "2026-11-30T14:16:29.233Z",
+  "bill_title": "VA clinic naming bill",
+  "section_count": 1,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "ud1a2040ec827",
+    "member_id": "mciver",
+    "district_id": "NJ-10",
+    "generated_at": "2026-11-30T14:16:34.515Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/ud1a2040ec827/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Renames the VA outpatient clinic in Newton, New Jersey, as the Anthony 'Tony' J. Gallopo VA Clinic.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "None of this bill's 1 sections was found to materially affect NJ-10.",
+      "dropped_bullets": 0
+    },
+    "section_summaries": {
+      "1": "Renames the VA community-based outpatient clinic in Newton, New Jersey, as the Anthony 'Tony' J. Gallopo VA Clinic."
+    },
+    "items": [],
+    "issues": [
+      {
+        "name": "Veterans",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "NAME OF DEPARTMENT OF VETERANS AFFAIRS COMMUNITY-BASED OUTPATIENT CLINIC, NEWTON, NEW JERSEY",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 1,
+      "sections_screened": 1,
+      "screen_failures": [],
+      "flagged": 0,
+      "analyzed": 0,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 1,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.03,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0028
+  }
+}

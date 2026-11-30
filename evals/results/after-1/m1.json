@@ -1,0 +1,116 @@
+{
+  "case": "m1",
+  "kind": "messy",
+  "member": "norcross",
+  "title": "Military pension bill (poor scan)",
+  "round": "after",
+  "run_at": "2026-11-30T14:23:02.098Z",
+  "bill_title": "Military pension bill (poor scan)",
+  "section_count": 2,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "uf6cee1d4b2a7",
+    "member_id": "norcross",
+    "district_id": "NJ-1",
+    "generated_at": "2026-11-30T14:23:11.609Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/uf6cee1d4b2a7/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Stops counting pensions and annuities paid by the federal government for military service, including amounts paid to beneficiaries, as taxable federal income for tax years after the bill becomes law.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "None of this bill's 2 sections was found to materially affect NJ-1. The screening notes say the short title has no effect on district residents or employers, and they point to lower federal income tax for military retirees and survivors from the pension exclusion, though verification did not find a material district effect.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Military Pension Protection Act, and makes no substantive changes.",
+      "2": "Excludes from federal gross income any pension or annuity paid by the federal government for military service, including amounts received by beneficiaries, for tax years after enactment."
+    },
+    "screen_reasons": {
+      "1": "Short title only; no provisions affecting district residents or employers.",
+      "2": "Military retirees and survivors in NJ-1 would owe less federal income tax on military pensions; 26,597 veterans live here."
+    },
+    "items": [],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Veterans",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 2,
+      "sections_screened": 2,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [
+        {
+          "section_id": "2",
+          "reason": "quote not found in section text"
+        }
+      ],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 2,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.04,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0.01
+    },
+    "cost_usd": 0.0169
+  }
+}

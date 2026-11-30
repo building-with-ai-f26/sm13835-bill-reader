@@ -1,0 +1,123 @@
+{
+  "case": "n1",
+  "kind": "normal",
+  "member": "watson-coleman",
+  "title": "H.R. 9626 (SALT marriage penalty)",
+  "round": "before",
+  "run_at": "2026-11-30T14:17:25.407Z",
+  "bill_title": "H.R. 9626 (SALT marriage penalty)",
+  "section_count": 1,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "ub74396d9a400",
+    "member_id": "watson-coleman",
+    "district_id": "NJ-12",
+    "generated_at": "2026-11-30T14:17:38.206Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/ub74396d9a400/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Doubles the cap on deducting state and local taxes for married couples filing jointly, starting in 2027, so it is twice the amount that applies to a single filer.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Doubles the income level where the cap starts to shrink for joint filers, so higher-earning couples keep the larger cap longer.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Gives married people who file separately half the base cap and half the income threshold. Single filers see no change.",
+          "sources": [
+            {
+              "section_id": "1",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Married couples filing jointly in this district would be able to deduct up to twice the $40,400 cap on state and local taxes starting in 2027. The income level where the cap begins to shrink would also double from $505,000, while single filers would see no change.",
+      "dropped_bullets": 0
+    },
+    "section_summaries": {
+      "1": "Doubles the SALT deduction cap and income phase-out threshold for joint filers, halves them for separate filers, effective 2027."
+    },
+    "items": [
+      {
+        "effect": "helps",
+        "importance": 7,
+        "headline": "Doubles the state and local tax deduction cap for married couples filing jointly",
+        "plain_english": "Starting in 2027, married couples filing jointly would get twice the $40,400 cap on deducting state and local taxes. The income level where the cap starts to shrink would also double from $505,000 for joint filers. Married people filing separately would get half the base amounts, and single filers would see no change.",
+        "who_in_district": "Married homeowners who itemize and pay high property and state income taxes would gain most, while renters, single filers, and people who take the standard deduction would see little or no change.",
+        "district_facts": [
+          "median_property_tax",
+          "owner_occupied_pct",
+          "median_home_value",
+          "median_household_income"
+        ],
+        "bill_quote": "in the case of a joint return, 200 percent of the dollar amount under subclause (I), and",
+        "section_id": "1",
+        "section_header": "ELIMINATION OF STATE AND LOCAL TAX DEDUCTION MARRIAGE PENALTY",
+        "issues": [
+          "Tax"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "ELIMINATION OF STATE AND LOCAL TAX DEDUCTION MARRIAGE PENALTY",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 1,
+      "sections_screened": 1,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 1,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.03,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0191
+  }
+}

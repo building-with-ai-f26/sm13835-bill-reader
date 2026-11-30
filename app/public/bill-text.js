@@ -196,7 +196,9 @@
   // title line or public law header all together: a memo that mentions "H.R. 1", the "119th
   // Congress" and has "Section 1." headings is still refused.
   function billCheck(text, hasSectionHeadings) {
-    const flat = text.replace(/\s+/g, ' ');
+    // Text pasted without line breaks keeps words split at a line-end hyphen ("Representa- tives"); rejoin
+    // them so the enacting clause is still recognized.
+    const flat = text.replace(/\s+/g, ' ').replace(/([A-Za-z])- ([a-z])/g, '$1$2');
     const found = MARKERS.filter((m) => m.test(m.key === 'title' ? text : flat)).map((m) => m.key);
     if (hasSectionHeadings) found.push('sections');
     const has = (k) => found.includes(k);

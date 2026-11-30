@@ -1,0 +1,150 @@
+{
+  "case": "n4",
+  "kind": "normal",
+  "member": "gottheimer",
+  "title": "H.R. 8655 Jersey Pride Tax Credit Act",
+  "round": "after",
+  "run_at": "2026-11-30T14:22:22.107Z",
+  "bill_title": "H.R. 8655 Jersey Pride Tax Credit Act",
+  "section_count": 3,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u377a5b6166d8",
+    "member_id": "gottheimer",
+    "district_id": "NJ-5",
+    "generated_at": "2026-11-30T14:22:56.874Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u377a5b6166d8/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Creates a federal business tax credit of 25% of sales of products that promote New Jersey, for sales starting in 2026.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 2
+            }
+          ]
+        },
+        {
+          "text": "Requires port authorities leasing commercial space to give preference to businesses selling products that qualify for this credit.",
+          "sources": [
+            {
+              "section_id": "3",
+              "page": 3
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "The credit could help local businesses that sell New Jersey-themed products, but the bill never defines what it means to promote the state, so it is unclear which sellers would qualify. It would also reduce federal revenue and is not aimed at the broad tax relief and affordability goals tied to this district.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Jersey Pride Tax Credit Act of 2026, and makes no substantive changes.",
+      "2": "Creates a 25% federal business tax credit, starting in 2026, on sales of products that promote the State of New Jersey.",
+      "3": "Requires port authorities, when leasing commercial space, to give preference to businesses selling products eligible under IRC section 45BB."
+    },
+    "screen_reasons": {
+      "1": "Short title only; no operative provisions affect district residents or employers.",
+      "2": "Statewide business credit with no district-specific project; affects only firms selling New Jersey-promotional goods.",
+      "3": "Applies to port authority leasing generally; no named NJ-5 facility, and the effect on district businesses is unclear."
+    },
+    "items": [
+      {
+        "effect": "mixed",
+        "importance": 3,
+        "headline": "New 25% tax credit for businesses selling New Jersey-promoting products",
+        "plain_english": "Businesses that sell products that \"promote\" New Jersey would get a federal tax credit equal to 25% of those sales, starting with sales after December 31, 2025. The bill does not define what counts as promoting the state, so it is unclear which sellers qualify. The credit would help qualifying local businesses but would reduce federal revenue, and it is not aimed at the broad tax relief your SALT and affordability commitments describe.",
+        "who_in_district": "Local businesses selling New Jersey-themed goods would gain most, and the closest indicator is that 56.6% of workers are in management, business, science and arts occupations, though the district data does not show how many own firms selling such products.",
+        "district_facts": [
+          "occ_management_pct",
+          "occ_sales_office_pct",
+          "median_household_income"
+        ],
+        "bill_quote": "the Jersey pride tax credit is an amount equal to 25 percent of the aggregate amount for which the taxpayer sold eligible products in the course of the trade or business of the taxpayer to unrelated parties during the taxable year.",
+        "section_id": "2",
+        "section_header": "JERSEY PRIDE TAX CREDIT",
+        "issues": [
+          "Tax"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "JERSEY PRIDE TAX CREDIT",
+            "page": 2
+          }
+        ]
+      },
+      {
+        "name": "Transportation & Infrastructure",
+        "sections": [
+          {
+            "section_id": "3",
+            "header": "PORT AUTHORITY PREFERENCE",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [
+      {
+        "promise_id": "salt-no-dice",
+        "severity": "possible",
+        "explanation": "The pledge was to oppose tax code changes that affect families unless they reinstate the SALT deduction (\"No SALT? No Dice\"). H.R. 8655 creates a 25% credit for businesses selling New Jersey-promoting products and does nothing on SALT. Whether a YES vote conflicts depends on interpretation: the credit is a narrow business-focused tax change, and it is unclear whether it \"impacts our families\" in the way the pledge meant, since the pledge was framed around broader tax legislation.",
+        "section_ids": [
+          "2"
+        ]
+      }
+    ],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 8,
+      "sections_total": 3,
+      "sections_screened": 3,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 8,
+      "issue_tagging": {
+        "sections_tagged": 3,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.11,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0.02,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0382
+  }
+}

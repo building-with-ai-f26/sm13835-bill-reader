@@ -1,0 +1,129 @@
+{
+  "case": "m3",
+  "kind": "messy",
+  "member": "conaway",
+  "title": "Surprise billing draft (incomplete)",
+  "round": "after",
+  "run_at": "2026-11-30T14:23:18.678Z",
+  "bill_title": "Surprise billing draft (incomplete)",
+  "section_count": 2,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u9ba3163757b1",
+    "member_id": "conaway",
+    "district_id": "NJ-3",
+    "generated_at": "2026-11-30T14:23:34.804Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u9ba3163757b1/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Ends the independent arbitration process for surprise out-of-network medical bills starting in 2028, and instead sets payment at the plan's 2019 median in-network rate, adjusted for inflation.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Keeps patients shielded from surprise bills, while doctors, hospitals and air ambulance services could be paid less than they are under arbitration today.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "The text appears incomplete, but what is here would lower payouts to providers for surprise bills from 2028, which could help restrain premiums while giving local doctors, hospitals and air ambulance services less than arbitration often provides. Patients would still be protected from surprise bills, though the district-level effect is mixed.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [
+      {
+        "kind": "no_cover_page",
+        "message": "This file has no bill number, Congress line or title page, so it may be an excerpt or an early draft."
+      }
+    ],
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Lower Premiums, Faster Payments Act; it has no substantive effect.",
+      "2": "Delays and alters the No Surprises Act arbitration process for surprise out-of-network bills, changing payment rates for services furnished from 2028 onward."
+    },
+    "screen_reasons": {
+      "1": "Short title only; it changes no premiums, payments, or programs in this district.",
+      "2": "Affects privately insured residents facing surprise out-of-network bills and local providers in NJ-3; no specific local project is named."
+    },
+    "items": [
+      {
+        "effect": "mixed",
+        "importance": 5,
+        "headline": "Ends arbitration for surprise bills; sets pay at a fixed insurer median rate",
+        "plain_english": "Starting in 2028, the section ends the independent arbitration process that lets providers and insurers contest what an out-of-network bill should pay. Payment would instead default to the plan's 2019 median in-network rate, adjusted for inflation. Patients would still be shielded from surprise bills, and lower payouts could help restrain premiums. Doctors, hospitals and air ambulance services could be paid less than they are under arbitration today.",
+        "who_in_district": "Privately insured patients, and the local doctors, hospitals and air ambulance providers who treat them out of network, are most affected; the district data doesn't count them, but 19.5% of residents have Medicare, which this section doesn't change, so that figure is only an indicator of who falls outside it.",
+        "district_facts": [
+          "medicare_coverage_pct",
+          "uninsured_pct",
+          "median_household_income"
+        ],
+        "bill_quote": "the qualifying payment amount (as defined in subparagraph (E) for such year and determined in accordance with rulemaking described in paragraph (2)(B)) for such item or service",
+        "section_id": "2",
+        "section_header": "ADJUSTING SURPRISE MEDICAL BILLING REQUIREMENTS",
+        "issues": [
+          "Health Care"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Health Care",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          },
+          {
+            "section_id": "2",
+            "header": "ADJUSTING SURPRISE MEDICAL BILLING REQUIREMENTS",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 2,
+      "sections_screened": 2,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 2,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.04,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.02,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0282
+  }
+}

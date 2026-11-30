@@ -1,0 +1,141 @@
+{
+  "case": "n2",
+  "kind": "normal",
+  "member": "van-drew",
+  "title": "H.R. 9207 Military Pension Protection Act",
+  "round": "after",
+  "run_at": "2026-11-30T14:25:38.768Z",
+  "bill_title": "H.R. 9207 Military Pension Protection Act",
+  "section_count": 2,
+  "split_method": "headings",
+  "brief": {
+    "bill_id": "u68bf5bdc71dd",
+    "member_id": "van-drew",
+    "district_id": "NJ-2",
+    "generated_at": "2026-11-30T14:25:44.576Z",
+    "models": {
+      "screen": "anthropic/claude-haiku-5.5",
+      "deep": "anthropic/claude-sonnet-5.5"
+    },
+    "bill_pdf_url": "/api/bills/u68bf5bdc71dd/file",
+    "overview": {
+      "what_it_does": [
+        {
+          "text": "Stops counting federal pensions and annuities paid for service in the Armed Forces as taxable income, so they would no longer be subject to federal income tax.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "text": "Applies the tax exclusion to tax years that begin after the bill becomes law, so earlier years are not affected.",
+          "sources": [
+            {
+              "section_id": "2",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "district_bottom_line": "Retired service members in the district, and survivors who receive their military pensions or annuities, would stop owing federal income tax on that pay. The change would start with tax years after the bill becomes law.",
+      "dropped_bullets": 0
+    },
+    "input_warnings": [],
+    "section_summaries": {
+      "1": "Gives the bill its short title, the Military Pension Protection Act, and makes no substantive change.",
+      "2": "Excludes from federal gross income any pension or annuity from the federal government for service in the Armed Forces, for taxable years after enactment."
+    },
+    "screen_reasons": {
+      "1": "Short title only; it changes no pensions, benefits, or district programs.",
+      "2": "District has 32,528 veterans (5.2% of adults) and 29.1% seniors; military pensions would become tax-free for many local retirees."
+    },
+    "items": [
+      {
+        "effect": "helps",
+        "importance": 5,
+        "headline": "Military retirement pay would no longer count as taxable federal income",
+        "plain_english": "Pensions and annuities paid by the federal government for military service, including those paid to a surviving beneficiary, would be excluded from gross income. Retired service members and their survivors would owe no federal income tax on that pay. The change applies to tax years starting after the bill becomes law.",
+        "who_in_district": "Military retirees and their survivors would benefit directly: 5.2% of civilian adults here are veterans (32,528 veterans), though the district data does not show how many receive a military pension, and 29.1% of voting-age citizens are 65 or older, so many may be retirement-age.",
+        "district_facts": [
+          "veterans_pct",
+          "seniors_voting_age_pct",
+          "social_security_households_pct",
+          "median_household_income"
+        ],
+        "bill_quote": "Gross income shall not include any amount received as a pension or annuity from the Federal Government for service as a member of the Armed Forces of the United States",
+        "section_id": "2",
+        "section_header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+        "issues": [
+          "Tax",
+          "Veterans"
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "name": "Tax",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Veterans",
+        "sections": [
+          {
+            "section_id": "2",
+            "header": "EXCLUSION FROM GROSS INCOME OF PENSIONS OF MEMBERS OF THE ARMED FORCES",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Other",
+        "sections": [
+          {
+            "section_id": "1",
+            "header": "SHORT TITLE",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "promise_alerts": [],
+    "coverage": {
+      "not_covered_headers": [],
+      "promise_failures": [],
+      "dropped_alerts": [],
+      "promises_checked": 0,
+      "sections_total": 2,
+      "sections_screened": 2,
+      "screen_failures": [],
+      "flagged": 1,
+      "analyzed": 1,
+      "not_analyzed_due_to_cap": 0,
+      "deep_failures": [],
+      "dropped_by_verification": [],
+      "promises_reviewed": 0,
+      "issue_tagging": {
+        "sections_tagged": 2,
+        "untagged": [],
+        "unknown_labels": [],
+        "batch_failures": []
+      }
+    },
+    "cost_estimate_usd": 0.04,
+    "cost_cap_usd": 0.25,
+    "cost_by_stage": {
+      "screen": 0,
+      "deep": 0.01,
+      "promises": 0,
+      "issues": 0,
+      "overview": 0
+    },
+    "cost_usd": 0.0118
+  }
+}

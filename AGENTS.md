@@ -57,6 +57,8 @@ docs/
   index.html         Public Product Page (GitHub Pages): demo, living PRD, build log
   build2/            Demo screenshots used on the Product Page
 tests/               Deterministic tests: citation checks, alert rules, data files, bill splitting, TV quote checks
+evals/               Output-quality evaluation: rubric, 10-input test set (normal, messy, adversarial), every brief
+                     from each round, hand scores and scorecard (see evals/README.md); results on the Product Page
 journal/             Optional weekly working notes
 .env.example         Names of the settings .env needs (never real values)
 ```
@@ -115,7 +117,7 @@ To check the read-only mode locally before deploying: `READ_ONLY=1 PORT=3100 nod
 - **Rebuild the U.S. map:** `node scripts/build-us-map.js` (free). Add state codes to `DISTRICT_STATES` to draw more states' districts.
 - **Run locally:** `node app/server.js`, then open http://localhost:3000 (prototype sign-in accepts anything)
 - **Run deterministic tests:** `node --test`
-- **Run model evals:** Not built yet (planned for Build 4, Track A).
+- **Run model evals (paid, about $0.17 a round):** see `evals/README.md`. `node evals/upload.mjs` (free, needs the server running), then `node evals/run.js <round>` to see estimates and `node evals/run.js <round> --budget 1.00` to run all 10 inputs; saved rounds are never overwritten. Score by reading against `evals/rubric.md`, then `node evals/score.js`. After changing a prompt in `app/analyze.js`, run a new round and compare. Keep prompt examples unlike the test inputs. Briefs now carry `input_warnings` (planted instructions, missing cover page, text cut off), found by `inputWarnings` in code and shown at the top of the brief.
 
 ## 6. Non-Negotiable Engineering Rules
 1. **Plan before coding:** Before touching multiple files, propose a brief plan and wait for approval.
