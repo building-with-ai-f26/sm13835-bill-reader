@@ -46,7 +46,11 @@ Use what `app/public/index.html` already defines; extend it, never fork it.
   `--good/--good-bg`. Status colours mean hurts / possible tension / helps, nothing else, and always
   come with a word or icon, never colour alone. Party colours (`.rep` deep red, `.dem` royal blue,
   `.ind` near-black) are for the member's name and district shading only.
-- **Type:** Inter (400–800). The member welcome line is the one serif (Times New Roman italic).
+- **Type:** headings, the member name and welcome line in Source Serif 4 (`--serif`, 600–700); body and
+  controls in Inter (400–600). No all-caps labels, no 800 weights.
+- **Briefing look:** paper background (`--bg` #f8f7f4, no dot grid), flat panels with 3–4px corners and no
+  shadows, ruled lists instead of floating cards, underlined text tabs. It lives in the `look-briefing`
+  style block in `index.html`; `?classic` in the address shows the old look for comparison.
 - **Components:** `.card`, `.tile` (icon, title, stat, description, "Open →" pinned to the bottom),
   `.tabs`/`.tab` with `aria-current="page"`, `.filter-btn` with `aria-pressed`, `.tag` (`direct`,
   `possible`, `helps`, `hurts`, `mixed`, `neutral`), `.meta` for secondary text, `.notice` for

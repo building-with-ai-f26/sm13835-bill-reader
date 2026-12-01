@@ -6,7 +6,7 @@
   <title>Bill Reader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" />
   <style>
     :root {
       --bg: #ffffff; --dot: #e2e5ea; --card: #ffffff; --text: #111827; --muted: #5b6472; --border: #e5e7eb;
@@ -523,7 +523,89 @@
     .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
     .error { color: var(--bad); }
     .progress { margin: 8px 0 0; padding-left: 20px; }
+    .landing-lede { display: none; } /* shown only in the briefing look below */
   </style>
+  <!-- Briefing look: reads like a committee memo, not a startup app. Paper
+       background, serif headings, ruled lines instead of shadowed cards, underlined tabs, small corners.
+       Everything is in this one block: add ?classic to the address to see the old look, or delete this
+       block and the script after it to go back for good. -->
+  <style id="look-briefing">
+    :root { --bg: #f8f7f4; --card: #ffffff; --text: #1b1d21; --muted: #555b64; --border: #dedad2; --rule: #c9c3b8;
+      --accent-soft: #eef1f5; --shadow: none; --shadow-hover: none;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif; }
+    body { background-image: none; font-size: 15.5px; }
+
+    /* Headings: serif, regular case, no heavy weights. */
+    h1, h2, h3, .landing-title, .tile-title, .role-choice strong, .member-name, .state-picker .state-name,
+    .map-text strong, .dm-num, .landing-brand { font-family: var(--serif); }
+    h1 { font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
+    h2 { font-size: 22px; font-weight: 600; letter-spacing: 0; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+    dialog h2, .district-stack > h2 { border-bottom: 0; padding-bottom: 0; }
+    h3 { font-size: 17px; font-weight: 600; }
+
+    /* Panels: flat, thin border, small corners. */
+    .card, .scroll, .tile, .dm-stage, .dm-box, .state-button, .state-list, dialog.confirm, .kebab-menu, .share-option,
+    .role-choice, .member-box, .notice, .media-tile { border-radius: 4px; box-shadow: none; }
+    .card { border-color: var(--border); }
+    .bills .tile:not(.media-tile), .bills .card { background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    a.tile:hover, .role-choice:hover, a.member-box:hover { transform: none; box-shadow: none; border-color: var(--accent); }
+    .state-list, .kebab-menu, dialog.confirm { box-shadow: 0 6px 18px rgba(20, 20, 20, 0.12); }
+    .primary, .secondary, .landing-actions a, .form input, .form select, .dm-filters select, .kebab, .filter-btn { border-radius: 3px; }
+    .secondary { box-shadow: none; }
+    .tag, .tag.neutral { border-radius: 3px; }
+    th { text-transform: none; letter-spacing: 0; font-size: 13px; background: #f3f1ec; color: var(--text); }
+    .dm-label { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); }
+
+    /* Icons sit plainly beside their words, without tinted squares. */
+    .tile-icon, .fact-group h3 svg, .district-stack .fact-group h3 svg, .share-icon { background: none; padding: 0; border-radius: 0; }
+    .tile-icon { width: auto; height: auto; place-items: start; margin-bottom: 6px; }
+    .fact-group h3 svg, .district-stack .fact-group h3 svg { width: 22px; height: 22px; }
+
+    /* Landing: a left-aligned masthead with a plain description, no oversized centered slogan. */
+    .landing { place-content: center start; justify-items: start; text-align: left; max-width: 900px; margin: 0 auto; }
+    .landing-brand { font-size: 20px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text);
+      padding-bottom: 10px; border-bottom: 3px solid var(--accent); }
+    .landing-title { max-width: 18ch; margin: 28px 0 14px; font-size: clamp(36px, 6vw, 64px); line-height: 1.08; font-weight: 600; letter-spacing: -0.015em; }
+    .landing-title span { color: inherit; }
+    .landing-lede { display: block; max-width: 56ch; margin: 0 0 32px; font-size: 18px; color: var(--muted); }
+    .landing-actions { justify-content: flex-start; }
+    .landing-actions a { min-width: 150px; min-height: 48px; font-size: 16px; }
+
+    /* Home: left-aligned entries, the name in serif. */
+    .member-name { font-weight: 700; text-transform: none; letter-spacing: -0.015em; }
+    .member-welcome { font-family: var(--serif); color: var(--muted); }
+    .home-tiles .tile-icon { align-self: flex-start; }
+    .home-tiles .tile-title, .home-tiles .tile-stat { text-align: left; }
+    .tile { min-height: 0; gap: 2px; border-top: 3px solid var(--accent); }
+    .tile-title { font-size: 20px; }
+    .tile-stat { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .home-tiles .media-tile { border-top-color: #0b1220; }
+
+    /* Brief tabs: plain text tabs on a rule, the current one underlined. */
+    .tabs, .tabs.glass-on { margin: 0 0 20px; padding: 0; gap: 4px; width: auto; background: none; border-radius: 0; border-bottom: 1px solid var(--rule); }
+    .tab-glass { display: none; }
+    .tab { padding: 12px 14px; border-radius: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: 15px; }
+    .tab[aria-current="page"], .tabs.glass-on .tab[aria-current="page"] { background: none; box-shadow: none; color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+    a.tab:hover { border-bottom-color: var(--rule); }
+
+    /* Bill list: one ruled table of rows instead of floating cards. */
+    .bill-list { gap: 0; border-top: 2px solid var(--text); }
+    .bill-list .card, .bill-list .bill-card { margin: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; }
+    .bill-card:hover { transform: none; background: var(--card); }
+    .bill-card h3 { font-size: 18px; }
+
+    /* District boxes and Media Panel: flat ruled panels. */
+    .fact-group summary { border-radius: 0; }
+    .district-stack .fact-group { border-left: 0; border-right: 0; border-radius: 0; background: transparent; }
+    .district-stack .fact-groups { gap: 0; }
+    .district-stack .fact-groups .fact-group + .fact-group { border-top: 0; }
+    .state-picker .state-name { font-weight: 600; text-transform: none; }
+    .commitment blockquote { font-family: var(--serif); font-size: 17px; }
+  </style>
+  <script>
+    // ?classic in the address shows the old look, for side-by-side comparison.
+    if (/[?&]classic\b/.test(location.search)) document.getElementById('look-briefing').remove();
+  </script>
   <!-- PostHog usage analytics: page views and clicks only. Its phc_ key is public by design. -->
   <script>
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="Eh Rh Ph Oh Lh qh init yd bd dd fd Sd wc md xd ad Ed Ad Rd Pd Od Fd capture getExtension gr pd gd calculateEventProperties Ld register register_once register_for_session unregister unregister_for_session zd hd jd getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Hd identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset Ud shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty qd Td createPersonProfile setInternalOrTestUser Bd Uh zh opt_in_capturing opt_out_capturing Hh has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing $d debug kc Ls getPageViewId captureTraceFeedback captureTraceMetric rd".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -1026,6 +1108,7 @@
       app.innerHTML = `<section class="landing">
         <p class="landing-brand">Bill Reader</p>
         <h1 class="landing-title">The intelligence system for <span>Congress</span></h1>
+        <p class="landing-lede">Plain-English briefs on House bills, written for one member's district and public record, with every claim linked to the bill text.</p>
         <div class="landing-actions">
           <a class="primary" href="#/signup">Sign up</a>
           <a class="secondary" href="#/login">Sign in</a>
