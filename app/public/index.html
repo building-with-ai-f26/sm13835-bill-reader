@@ -264,7 +264,7 @@
     .home-map .district { stroke-width: 0.6px; }
     .home-map .district.current { stroke-width: 1px; }
     /* Cards on this page let the map show through faintly. */
-    .home-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
+    .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
     @media (max-width: 760px) { .home-tiles { grid-template-columns: minmax(0, 1fr); } }
     /* Home boxes: icon, title and headline centered; the description stays left-aligned. */
     .home-tiles .tile-icon { align-self: center; }
@@ -336,18 +336,26 @@
 
     /* Media Panel page (route .../model): the member's public commitments, where each was said, and TV appearances.
        Its page is the "model" page in billsView; its data comes from /api/datamodel in server.js. */
-    /* Media Panel box on the home page: the same style as the three boxes above it, but the full width
-       of the row and shorter. Icon on the left, title over its headline, the description beside them,
-       "Open" at the right. On phones it stacks like the other boxes. */
-    .home-tiles .dm-tile { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, max-content) minmax(0, 1fr) auto;
+    /* Home page: Upload and Review side by side, then District Info and Media Panel as wide, short boxes
+       (the same style, full width of the row): icon on the left, title over its headline in a fixed-width
+       column so both descriptions line up, the description beside them, "Open" at the right. On phones
+       every box stacks the same way. */
+    .home-tiles .wide-tile { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: auto 190px minmax(0, 1fr) auto;
       grid-template-areas: "icon title desc go" "icon stat desc go"; column-gap: 20px; row-gap: 2px; align-items: center; }
-    .home-tiles .dm-tile .tile-icon { grid-area: icon; margin-bottom: 0; align-self: center; }
-    .home-tiles .dm-tile .tile-title { grid-area: title; align-self: end; }
-    .home-tiles .dm-tile .tile-stat { grid-area: stat; align-self: start; }
-    .home-tiles .dm-tile .tile-desc { grid-area: desc; }
-    .home-tiles .dm-tile .tile-go { grid-area: go; margin: 0; padding: 0; white-space: nowrap; }
-    .home-tiles .dm-tile .tile-title, .home-tiles .dm-tile .tile-stat { text-align: left; }
-    @media (max-width: 760px) { .home-tiles .dm-tile { display: flex; } .home-tiles .dm-tile .tile-go { margin-top: auto; padding-top: 8px; } }
+    .home-tiles .wide-tile .tile-icon { grid-area: icon; margin-bottom: 0; align-self: center; }
+    .home-tiles .wide-tile .tile-title { grid-area: title; align-self: end; }
+    .home-tiles .wide-tile .tile-stat { grid-area: stat; align-self: start; }
+    .home-tiles .wide-tile .tile-desc { grid-area: desc; }
+    .home-tiles .wide-tile .tile-go { grid-area: go; margin: 0; padding: 0; white-space: nowrap; }
+    .home-tiles .wide-tile .tile-title, .home-tiles .wide-tile .tile-stat { text-align: left; }
+    @media (max-width: 760px) {
+      .home-tiles .wide-tile { display: flex; }
+      /* undo the wide row's grid alignment */
+      .home-tiles .wide-tile .tile-icon, .home-tiles .wide-tile .tile-title, .home-tiles .wide-tile .tile-stat,
+        .home-tiles .wide-tile .tile-go { align-self: flex-start; }
+      .home-tiles .wide-tile .tile-icon { margin-bottom: 6px; }
+      .home-tiles .wide-tile .tile-go { margin-top: auto; padding-top: 8px; }
+    }
     .bills.dm { max-width: 1080px; }
     .dm h2 { font-size: 18px; margin: 32px 0 4px; }
     .dm-flow { display: flex; align-items: stretch; gap: 6px; margin: 12px 0 8px; overflow-x: auto; padding-bottom: 4px; }
@@ -2027,8 +2035,8 @@
           <div class="tiles home-tiles">
             ${tile(`${home}/upload`, HOME_ICONS.upload, 'Upload New Bill', readOnly ? 'Local app only' : 'PDF or Word', 'Drop in a new bill, preview its sections, then analyze it for this district.', 'upload-tile')}
             ${tile(`${home}/list`, HOME_ICONS.list, 'Review Uploaded Bills', `${plural(bills.length, 'bill')} · ${ready} ready`, `H.R. 1 and your uploads, and whether each brief is ready for ${member.name.replace(/\.$/, '')}.`)}
-            ${tile(`${home}/district`, HOME_ICONS.district, 'District Info', member.district, 'Census facts, a district map and House election results since 2006.', 'district-tile')}
-            ${tile(`${home}/model`, HOME_ICONS.media, 'Media Panel', 'Commitments & TV', `${member.name.replace(/\.$/, '')}'s public commitments, where each was said, and TV appearances.`, 'dm-tile')}
+            ${tile(`${home}/district`, HOME_ICONS.district, 'District Info', member.district, 'Census facts, a district map and House election results since 2006.', 'district-tile wide-tile')}
+            ${tile(`${home}/model`, HOME_ICONS.media, 'Media Panel', 'Commitments & TV', `${member.name.replace(/\.$/, '')}'s public commitments, where each was said, and TV appearances.`, 'wide-tile')}
           </div></div>`;
         landMap();
         // Opening Upload New Bill: the box's title grows into that page's heading while the box fades.
