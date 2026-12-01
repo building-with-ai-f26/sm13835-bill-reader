@@ -2,7 +2,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { getBill, listBills, visibleTo, saveUpload, deleteBrief, MAX_FILE_BYTES } = require('./bills.js');
+const { getBill, listBills, visibleTo, saveUpload, deleteBill, MAX_FILE_BYTES } = require('./bills.js');
 const { estimateFor, runAnalysis, loadKey, checkAvailableCredits, checkKeyLimitRemaining, NOT_A_BILL } = require('./analyze.js');
 const { createLimiter, bucketsFor, visitorOf } = require('./rate-limit.js');
 
@@ -293,9 +293,10 @@ async function handle(req, res) {
     return send(res, 200, { candidate: c });
   }
 
-  // Deletes one member's brief on one bill (after the page's "Are you sure?" pop-up). The file moves
-  // to the Git-ignored data/deleted/ folder rather than being erased. Like every POST, it is refused
-  // on the read-only public demo and from other sites (checked above).
+  // The bill menu's Delete (after the page's "Are you sure?" pop-up): removes the bill and this member's
+  // analysis of it from the member's list (deleteBill in bills.js; H.R. 1 keeps the bill and loses only
+  // the analysis). Files move to the Git-ignored data/deleted/ folder rather than being erased. Like
+  // every POST, it is refused on the read-only public demo and from other sites (checked above).
   if (req.method === 'POST' && url.pathname === '/api/brief/delete') {
     let body;
     try { body = JSON.parse(await readBody(req)); } catch { return send(res, 400, { error: 'Bad request' }); }
@@ -305,8 +306,9 @@ async function handle(req, res) {
     if (job && job.status === 'running' && job.member === member.id && job.bill === bill.id) {
       return send(res, 409, { error: 'This bill is being analyzed for this member right now. Wait for it to finish, then delete.' });
     }
-    if (!deleteBrief(bill, member.id)) return send(res, 404, { error: 'There is no analysis to delete.' });
-    return send(res, 200, { deleted: true });
+    const removed = deleteBill(bill, member.id);
+    if (!removed.brief && !removed.bill && bill.kind !== 'upload') return send(res, 404, { error: 'There is no analysis to delete.' });
+    return send(res, 200, { deleted: true, bill_removed: bill.kind === 'upload' });
   }
 
   if (req.method === 'POST' && url.pathname === '/api/bills') {

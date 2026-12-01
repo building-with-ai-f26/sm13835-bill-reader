@@ -523,6 +523,29 @@
     .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
     .error { color: var(--bad); }
     .progress { margin: 8px 0 0; padding-left: 20px; }
+    /* Analysis progress: four steps as a segmented bar (done filled, current pulsing), then each
+       progress line with a check when finished and three pulsing dots on the one in progress. */
+    .run-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 14px 0 4px; padding: 0; list-style: none; }
+    .run-steps li { margin: 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
+    .run-steps li::before { content: ""; display: block; height: 5px; margin-bottom: 6px; border-radius: 3px; background: var(--border); }
+    .run-steps li.done { color: var(--text); }
+    .run-steps li.done::before { background: var(--accent); }
+    .run-steps li.current { color: var(--accent); font-weight: 600; }
+    .run-steps li.current::before { background: var(--accent); animation: step-pulse 1.4s ease-in-out infinite; }
+    @keyframes step-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    .run-log { list-style: none; padding: 0; margin: 12px 0 0; }
+    .run-log li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
+    .run-log .mark { flex: none; width: 16px; height: 16px; margin-top: 4px; } /* beside the first line when text wraps */
+    .run-log .mark svg { width: 16px; height: 16px; fill: none; stroke: var(--good); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .run-log li.current { font-weight: 600; }
+    .run-dots { display: inline-flex; gap: 2px; } /* three 4px dots fit the 16px mark column */
+    .run-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); animation: dot-pulse 1.2s ease-in-out infinite; }
+    .run-dots i:nth-child(2) { animation-delay: 0.2s; }
+    .run-dots i:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dot-pulse { 0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+    .run-log .mark.dots { display: inline-flex; align-items: center; }
+    .run-elapsed { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) { .run-steps li.current::before, .run-dots i { animation: none; opacity: 1; } }
     .landing-lede { display: none; } /* shown only in the briefing look below */
   </style>
   <!-- Briefing look: reads like a committee memo, not a startup app. Paper
@@ -2207,26 +2230,52 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ member: member.id, district: district.id, bill: bill.id, accepted_cap: est.cap }),
-        });
-        const result = await response.json();
-        if (!response.ok) {
-          document.getElementById('analyze-msg').textContent = result.error;
+        }).catch(() => null);
+        const result = response ? await response.json().catch(() => ({})) : {};
+        if (!response || !response.ok) {
+          document.getElementById('analyze-msg').textContent = result.error || 'Could not start the analysis. Check that the local server is running, then try again.';
           button.disabled = !consent.checked;
           return;
         }
         watch();
       });
 
+      // The run's four steps, matched against the progress lines analyze.js reports.
+      const RUN_STEPS = [['Screening', /^Screening/], ['Reading in depth', /^Analyzing/], ['Checking commitments', /^(Checking|Sorting)/], ['Writing the summary', /^Writing/]];
+      const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>';
+      const clock = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+      function renderRun(job) {
+        const step = Math.max(0, ...job.progress.map((p) => RUN_STEPS.findIndex(([, re]) => re.test(p))));
+        const started = Date.parse(job.started_at);
+        panel.innerHTML = `<h3>Analyzing for ${esc(member.name)}…</h3>
+          <p class="meta">Capped at ${money(job.cap)}. <span class="run-elapsed" aria-hidden="true">${Number.isNaN(started) ? '' : `${clock(Date.now() - started)} elapsed. `}</span>You can leave this page; the run continues while the server is running.</p>
+          <ol class="run-steps" aria-label="Steps">${RUN_STEPS.map(([label], i) =>
+            `<li class="${i < step ? 'done' : i === step ? 'current' : ''}"${i === step ? ' aria-current="step"' : ''}>${esc(label)}</li>`).join('')}</ol>
+          <ol class="run-log">${job.progress.map((p, i) => i < job.progress.length - 1
+            ? `<li><span class="mark">${CHECK}</span><span>${esc(p)}</span></li>`
+            : `<li class="current"><span class="mark dots"><span class="run-dots" aria-hidden="true"><i></i><i></i><i></i></span></span><span>${esc(p)}</span></li>`).join('')}</ol>`;
+      }
+
       async function watch() {
-        while (document.body.contains(panel)) {
-          const { job } = await (await fetch(`/api/analyze/status?${query}`)).json();
-          if (!job) return wireAnalyze({ member, district, bill });
-          panel.innerHTML = `<h3>Analyzing for ${esc(member.name)}…</h3>
-            <p class="meta">Capped at ${money(job.cap)}. You can leave this page; the run continues while the server is running.</p>
-            <ol class="progress">${job.progress.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>`;
-          if (job.status === 'done') return route();
-          if (job.status === 'error') return wireAnalyze({ member, district, bill });
-          await new Promise((resolve) => setTimeout(resolve, 2000));
+        let shown = -1, started = NaN;
+        // The elapsed time ticks every second; it is hidden from screen readers so they aren't interrupted.
+        const tick = setInterval(() => {
+          const out = panel.querySelector('.run-elapsed');
+          if (out && !Number.isNaN(started)) out.textContent = `${clock(Date.now() - started)} elapsed. `;
+        }, 1000);
+        try {
+          while (document.body.contains(panel)) {
+            const { job } = await (await fetch(`/api/analyze/status?${query}`)).json();
+            if (!job) return wireAnalyze({ member, district, bill });
+            if (job.status === 'done') return route();
+            if (job.status === 'error') return wireAnalyze({ member, district, bill });
+            started = Date.parse(job.started_at);
+            if (job.progress.length !== shown) { shown = job.progress.length; renderRun(job); } // only redraw on news
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+          }
+        } finally {
+          clearInterval(tick);
         }
       }
     }
@@ -2249,14 +2298,17 @@
         <strong>${esc(b.title)}</strong>
         <span class="meta">${esc(b.status)}${b.section_count ? ` · ${b.section_count} section${b.section_count === 1 ? '' : 's'}` : ''}${b.created_at ? ` · uploaded ${esc(b.created_at.slice(0, 10))}` : ''}</span>
         <span class="meta">${b.has_brief ? `Brief ready for ${esc(member.name)}` : `Not analyzed for ${esc(member.name)} yet`}</span></a>`;
-      const menu = b.has_brief ? `
+      // Analyzed bills: Download, Share, Delete. An upload not analyzed yet: Delete only (local app).
+      const canDelete = !readOnly && (b.has_brief || b.kind === 'upload');
+      const hasMenu = b.has_brief || canDelete;
+      const menu = hasMenu ? `
         <button type="button" class="kebab" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for ${esc(b.title)}">${menuIcon('more')}</button>
         <div class="kebab-menu" role="menu" aria-label="Actions for ${esc(b.title)}" hidden>
-          <button type="button" role="menuitem" data-action="download">${menuIcon('download')}Download</button>
-          <button type="button" role="menuitem" data-action="share">${menuIcon('share')}Share</button>
-          ${readOnly ? '' : `<button type="button" role="menuitem" class="danger" data-action="delete">${menuIcon('delete')}Delete</button>`}
+          ${b.has_brief ? `<button type="button" role="menuitem" data-action="download">${menuIcon('download')}Download</button>
+          <button type="button" role="menuitem" data-action="share">${menuIcon('share')}Share</button>` : ''}
+          ${canDelete ? `<button type="button" role="menuitem" class="danger" data-action="delete">${menuIcon('delete')}Delete</button>` : ''}
         </div>` : '';
-      return `<div class="bill-row${b.has_brief ? ' has-menu' : ''}${b.kind === 'upload' ? ' ph-no-capture' : ''}" data-bill="${esc(b.id)}">${card}${menu}</div>`;
+      return `<div class="bill-row${hasMenu ? ' has-menu' : ''}${b.kind === 'upload' ? ' ph-no-capture' : ''}" data-bill="${esc(b.id)}">${card}${menu}</div>`;
     }
 
     // Opening, closing and keyboard use of the ⋮ menus (one open at a time), and what each item does.
@@ -2411,22 +2463,32 @@
       }));
     }
 
-    // ---- Delete this member's analysis of one bill, after an "Are you sure?" pop-up. The server
-    // moves the brief to data/deleted/ (recoverable by hand); the bill stays, as "Not analyzed yet".
+    // ---- Delete, after an "Are you sure?" pop-up. An upload leaves this member's list together with
+    // their analysis of it; H.R. 1 (built in) loses only the analysis. The server moves the files to
+    // data/deleted/ (recoverable by hand).
     async function openDeleteDialog(member, bill, returnFocus) {
       let brief = {};
-      try { ({ brief } = await loadBrief(member, bill)); } catch { /* the pop-up still works without the date and cost */ }
+      if (bill.has_brief) {
+        try { ({ brief } = await loadBrief(member, bill)); } catch { /* the pop-up still works without the date and cost */ }
+      }
       const made = dateLabel(brief.generated_at);
       const cost = typeof brief.cost_usd === 'number' ? `$${brief.cost_usd.toFixed(2)}` : null;
-      const dialog = showDialog(`<h2 id="dialog-title">Delete this analysis?</h2>
-        <p>This removes ${esc(member.name)}'s analysis of <strong>${esc(bill.title)}</strong>${made ? `, made ${esc(made)}` : ''}.
-          The bill itself stays, and other members' analyses are not affected.</p>
-        <p class="meta">To see it again you would run Analyze again${cost ? `, which cost ${esc(cost)} last time` : ', which costs money'}.
-          A copy is kept on this computer in data/deleted/.</p>
+      const upload = bill.kind === 'upload';
+      const analysis = `${esc(member.name)}'s analysis${made ? `, made ${esc(made)}` : ''}`;
+      const what = upload
+        ? `<p>This removes <strong>${esc(bill.title)}</strong> from ${esc(member.name)}'s bill list${bill.has_brief ? `, along with ${analysis}` : ''}.
+            Other members' bills and analyses are not affected.</p>`
+        : `<p>This removes ${analysis} of <strong>${esc(bill.title)}</strong>. The bill itself stays, and other members' analyses are not affected.</p>`;
+      const redo = upload
+        ? `To see it again you would upload it again${bill.has_brief ? ` and run Analyze${cost ? `, which cost ${esc(cost)} last time` : ', which costs money'}` : ''}.`
+        : `To see it again you would run Analyze again${cost ? `, which cost ${esc(cost)} last time` : ', which costs money'}.`;
+      const dialog = showDialog(`<h2 id="dialog-title">${upload ? 'Delete this bill?' : 'Delete this analysis?'}</h2>
+        ${what}
+        <p class="meta">${redo} A copy is kept on this computer in data/deleted/.</p>
         <p id="delete-msg" class="error" role="alert"></p>
         <div class="confirm-actions">
           <button type="button" class="secondary" data-close autofocus>Cancel</button>
-          <button type="button" class="primary danger-fill" id="delete-confirm">Delete analysis</button>
+          <button type="button" class="primary danger-fill" id="delete-confirm">${upload ? 'Delete bill' : 'Delete analysis'}</button>
         </div>`, returnFocus);
       const confirmBtn = dialog.querySelector('#delete-confirm');
       confirmBtn.addEventListener('click', async () => {
@@ -2443,7 +2505,7 @@
           return;
         }
         dialog.close();
-        route(); // redraw the list: this bill now says "Not analyzed yet"
+        route(); // redraw the list: an upload is gone; H.R. 1 now says "Not analyzed yet"
       });
     }
 

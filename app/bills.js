@@ -54,6 +54,7 @@ function upload(id) {
     get pages() {
       return Object.fromEntries(sections().filter((s) => s.page).map((s) => [s.id, s.page]));
     },
+    dir,
     filePath: path.join(dir, `original.${meta.file_type}`),
     issuesFile: path.join(dir, 'issues.json'),
     briefFile: (memberId) => path.join(dir, 'briefs', `${memberId}.json`),
@@ -145,4 +146,23 @@ function deleteBrief(bill, memberId, deletedDir = path.join(DATA, 'deleted')) {
   return target;
 }
 
-module.exports = { getBill, listBills, visibleTo, saveUpload, deleteBrief, UPLOADS, MAX_FILE_BYTES };
+// The bill menu's Delete: removes a bill, and this member's analysis of it, from the member's list.
+// - H.R. 1 is built in, so only the analysis goes; the bill stays.
+// - An upload that belongs to this member alone (uploaded for them, or an older upload no one else has
+//   an analysis of) moves whole, original file and all, to data/deleted/<time>-<bill id>/.
+// - An older upload shared with other members stays for them; moving this member's analysis away is
+//   what takes it off this member's list (older uploads belong to whoever has an analysis of them).
+// Nothing is erased, so a bill deleted by mistake can be copied back. Returns what moved.
+function deleteBill(bill, memberId, deletedDir = path.join(DATA, 'deleted')) {
+  const brief = deleteBrief(bill, memberId, deletedDir);
+  if (bill.kind !== 'upload') return { brief, bill: null };
+  const othersOwn = bill.member ? bill.member !== memberId : bill.owners.some((o) => o !== memberId);
+  if (othersOwn) return { brief, bill: null };
+  fs.mkdirSync(deletedDir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const target = path.join(deletedDir, `${stamp}-${bill.id}`);
+  fs.renameSync(bill.dir, target);
+  return { brief, bill: target };
+}
+
+module.exports = { getBill, listBills, visibleTo, saveUpload, deleteBrief, deleteBill, UPLOADS, MAX_FILE_BYTES };
