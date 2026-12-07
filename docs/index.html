@@ -184,8 +184,15 @@
         The public demo is read-only, so it never spends money or saves anything; uploading bills and running new AI analyses work in the local app. Hosted on Render's free plan, so the first visit after a quiet period can take up to a minute to load.
       </p>
       <p>
-        <strong>Current Status:</strong> Build 2 local app covering all 12 New Jersey House members of the 119th Congress, H.R. 1 and any bill a user uploads. An independent student project, not affiliated with or endorsed by any member of Congress or their office.<br />
-        <strong>Demo:</strong> One full user action on my laptop, with a real AI call: analyzing a newly uploaded bill for Rep. Tom Kean Jr. (NJ-7). The bill is H.R. 9626, a public bill introduced July 9, 2026 that doubles the SALT deduction cap for married couples. Screenshots taken November 16, 2026.
+        <strong>Current Status (Build 5, December 7, 2026):</strong> Live on Render as a read-only public demo, and a full local app that uploads and analyzes new bills. It covers all 12 New Jersey House members of the 119th Congress, H.R. 1 and any bill a user uploads; the setup map shows every current House member. An independent student project, not affiliated with or endorsed by any member of Congress or their office.
+      </p>
+
+      <h3>2-Minute Video</h3>
+      <p class="meta">Coming soon: the problem, a complete run of the live app, and the analytics and test evidence.</p>
+
+      <h3>Walkthrough: one AI run in the local app (Build 2)</h3>
+      <p>
+        One full user action on my laptop, with a real AI call: analyzing a newly uploaded bill for Rep. Tom Kean Jr. (NJ-7). The bill is H.R. 9626, a public bill introduced July 9, 2026 that doubles the SALT deduction cap for married couples. Screenshots taken November 16, 2026; the app's look has changed since.
       </p>
 
       <figure class="demo-step">
@@ -210,14 +217,71 @@
       </figure>
     </section>
 
+    <!-- LAUNCH OPS (Build 5): hosting, secrets, spending caps, analytics, logs and rollback -->
+    <section id="launch-ops">
+      <h2>Launch Ops: Hosting, Safety & Rollback</h2>
+      <p class="meta">Checked December 7, 2026.</p>
+
+      <h3>Hosting</h3>
+      <p>The live app runs on <strong>Render</strong> (free web service, Node 24), built from this public GitHub repository with <code>npm start</code>. Updates go live with <strong>Manual Deploy → Deploy latest commit</strong>, so nothing reaches the public app unless I deploy it. The public app is a <strong>read-only demo</strong>: Render sets <code>READ_ONLY=1</code>, and the server also turns read-only on its own whenever it detects Render. Visitors can read every saved brief, district and Media Panel page, but uploads, approvals and paid AI runs are refused, so the public app can't spend money or store anyone's files. Uploading and analyzing new bills works in the local app.</p>
+
+      <h3>Private keys</h3>
+      <ul>
+        <li><strong>Where the key lives:</strong> the OpenRouter key is only in a local <code>.env</code> file that Git ignores. <code>.env.example</code> lists the setting's name with a placeholder. <strong>Render has no OpenRouter key</strong>, and the server ignores one if it finds it there.</li>
+        <li><strong>Git history:</strong> I scanned every one of the 63 commits for OpenRouter, Anthropic, GitHub and AWS key patterns. The only match is the placeholder <code>sk-or-v1-replace-with-your-key</code> in the first <code>.env.example</code>. <code>.env</code> has never been committed.</li>
+        <li><strong>Browser code:</strong> the only key the browser sees is PostHog's <code>phc_</code> project key, which PostHog publishes by design: it can send analytics events but can't read data.</li>
+      </ul>
+
+      <h3>Spending caps</h3>
+      <ul>
+        <li><strong>Prepaid credits only:</strong> OpenRouter is prepaid ($10 bought in all), with <strong>Auto Top-Up off</strong>, so spending stops when the credits run out and my card is never charged again.</li>
+        <li><strong>Key limit:</strong> the OpenRouter key itself has its own $10 monthly limit; $9.22 of it is left for December.</li>
+        <li><strong>Per-run cap:</strong> every analysis shows an estimate and a hard cap (never above $3) before it starts, needs the user's consent, checks the balance, and stops at the cap. Pulling statements from TV transcripts is capped at $1 per member.</li>
+        <li><strong>Public demo:</strong> $0, since it has no key and refuses paid runs.</li>
+      </ul>
+
+      <h3>Analytics</h3>
+      <p>PostHog runs on the live app, the local app and this page. Besides pageviews and clicks, the app sends one named event per workflow step, so a tester's run reads as a funnel: <code>signed in</code> → <code>state chosen</code> → <code>member home viewed</code> → <code>bill list viewed</code> → <code>brief viewed</code> (with the tab), plus <code>district info viewed</code>, <code>media panel viewed</code> and <code>upload page viewed</code>. Events carry only the step and public ids (member, district, bill, tab), never typed text. Uploaded bills are hidden from session replay.</p>
+      <p class="meta">Unassisted outside test: pending. A tester will open the live link with no help, and their PostHog session and funnel will go here.</p>
+
+      <h3>Logs</h3>
+      <ul>
+        <li><strong>Build logs:</strong> Render → the service → <strong>Deploys</strong>, then a deploy, shows that deploy's build output (<code>npm install</code>, then the start).</li>
+        <li><strong>Runtime logs:</strong> Render → the service → <strong>Logs</strong> shows the live server's output, starting with <code>Bill Reader public demo (read-only) on port …</code>, plus Render's health checks on <code>/api/config</code>.</li>
+        <li><strong>Local app:</strong> the terminal running <code>node app/server.js</code> shows each AI run's progress and its cost.</li>
+      </ul>
+      <figure class="demo-step">
+        <img src="build5/render-build-log.png" alt="Render's deploy page for a manual deploy of commit 7f6f21f on December 7, 2026, duration 33.5 seconds, with the build log: cloning from GitHub, checking out the commit on main, installing Node.js 24.23.0, running npm install (up to date, found 0 vulnerabilities), uploading the build and Build successful." />
+        <figcaption><strong>Build log.</strong> A manual deploy of commit <code>7f6f21f</code>: Render clones the repository, installs Node 24, runs <code>npm install</code> (no packages, 0 vulnerabilities) and reports "Build successful," 33.5 seconds in all. The runtime log appears in the rollback screenshot below.</figcaption>
+      </figure>
+
+      <h3>Rollback in under two minutes</h3>
+      <ol>
+        <li>In Render, open the service → <strong>Deploys</strong>.</li>
+        <li>Find the last deploy that worked, click <strong>Rollback</strong>, then <strong>Rollback to this deploy</strong>. Render serves that earlier build again without rebuilding, as long as it still keeps that build.</li>
+        <li>Open the live link and check that the landing page loads.</li>
+        <li>Fix the problem in the code, push to <code>main</code>, and use <strong>Manual Deploy → Deploy latest commit</strong> when it's ready.</li>
+      </ol>
+      <p>If a bad change is already on <code>main</code>, <code>git revert</code> of that commit, a push, and a manual deploy also undo it, but that path rebuilds, so it's slower. In the local app, a bill deleted by mistake can be restored from <code>data/deleted/</code>.</p>
+      <p><strong>Timed test, December 7, 2026:</strong> rolling back to an earlier deploy took <strong>11.1 seconds</strong>, well under two minutes. Rolling forward to the newest deploy works the same way: after a rollback, the newer deploy gets its own Rollback button, or use <strong>Manual Deploy → Deploy latest commit</strong>. The deploy that is live never shows a Rollback button, since it is already running.</p>
+      <figure class="demo-step">
+        <img src="build5/render-deploys.png" alt="Render's Deploys list for sm13835-bill-reader, 30 deploys: the newest, triggered by Rollback, took 11.1 seconds; earlier manual deploys of each commit took 21.9 to 33.5 seconds, each with a Rollback button." />
+        <figcaption><strong>Deploy history.</strong> Every release is a manual deploy of one commit, with a Rollback button beside it. The newest row is the timed rollback (11.1 seconds); a normal deploy, which rebuilds, takes 22 to 34 seconds.</figcaption>
+      </figure>
+      <figure class="demo-step">
+        <img src="build5/render-rollback.png" alt="Render's deploy page for sm13835-bill-reader: status Deploy succeeded and Live, duration 11.1 seconds, trigger Rolled back by you via Dashboard, a notice Rolled back to an earlier deploy, and the runtime log ending with Bill Reader public demo (read-only) on port 10000 and Your service is live." />
+        <figcaption><strong>The rollback in Render.</strong> The deploy was triggered as "Rolled back by you via Dashboard" and took 11.1 seconds. The log below it is the server's own runtime output: <code>npm start</code>, then <code>Bill Reader public demo (read-only) on port 10000</code>, then "Your service is live."</figcaption>
+      </figure>
+    </section>
+
     <!-- LIVING PRD (Updated every week!) -->
     <section id="prd">
       <h2>Living PRD (Product Requirements Document)</h2>
       <p class="meta">Updated every week as we test with real users and learn what works.</p>
 
       <h3>1. Target User & The Job to Be Done</h3>
-      <p class="meta"><strong>PRD v2</strong>, November 16, 2026. Changed since v1: all 12 New Jersey districts instead of one, uploads of new bills, a cost estimate and consent step before every AI run, and the evidence below on the riskiest assumption.</p>
-      <p><strong>Who is this for?</strong> Members of the U.S. House and their legislative staff. The app now covers all 12 New Jersey House districts of the 119th Congress. No congressional office has tested it yet.</p>
+      <p class="meta"><strong>PRD v5 (final for the course)</strong>, December 7, 2026. v1 (Nov 9): one member, one bill. v2 (Nov 16): all 12 New Jersey districts, uploads of new bills, and a cost estimate and consent step before every AI run. v3 (Nov 23): public commitments from TV appearances, each quote checked word for word and approved by a person. v4 (Nov 30): a 10-input evaluation and warnings in code for suspicious or incomplete files. v5 (Dec 7): a live public demo, launch safety checks and workflow analytics.</p>
+      <p><strong>Who is this for?</strong> Members of the U.S. House and their legislative staff. The app covers all 12 New Jersey House districts of the 119th Congress, and its setup map shows every current House member. No congressional office has tested it yet.</p>
       <p><strong>The painful "Before" workflow:</strong> Bills can run to thousands of pages and often reach the floor with little time to read them. Members rely on staff memos and party summaries, and someone has to work out by hand how each provision lands in the district and whether it matches what the member has said publicly.</p>
       <p><strong>The "After" workflow with this product:</strong> The member opens one brief that explains the bill without jargon, ranks the provisions most helpful and most harmful to their district with evidence, and flags any conflict with a public commitment, quoting both the commitment and the bill text.</p>
 
@@ -227,6 +291,7 @@
         <li><strong>Out of Scope #1:</strong> Telling members how to vote. The product shows who is affected and the evidence.</li>
         <li><strong>Out of Scope #2:</strong> The Senate. House members only.</li>
         <li><strong>Out of Scope #3:</strong> Exhaustive monitoring of all social media and TV. Platform access is restricted, so sources are added selectively and every commitment must have a citation.</li>
+        <li><strong>Out of Scope #4:</strong> AI runs and uploads on the public demo. Uploaded bills may be unreleased drafts, and a public button that spends money is a risk, so the hosted app is read-only and new analyses run in the local app.</li>
       </ul>
 
       <h3>3. How It Works Under the Hood & Riskiest Assumption (Week 2+)</h3>
@@ -236,9 +301,10 @@
         <li><strong>A member from the other party on the same bill.</strong> Rep. Kean (R) voted for H.R. 1. His brief raised 4 "possible" alerts, all on Medicaid and costs, and none on his SALT pledges. That is plausible, because the final bill raised the SALT cap.</li>
         <li><strong>A member on his own bill.</strong> Rep. Gottheimer sponsored H.R. 9626, which raises the SALT cap for couples, yet it raised 2 "possible" alerts against his SALT pledges, because it does not fully restore the deduction. Those are false alarms: <strong>the alerts are still too sensitive.</strong></li>
         <li><strong>A neutral case.</strong> Rep. Kean on the same bill raised no alerts, which is the expected result.</li>
-        <li><strong>Rules in code, not in the prompt.</strong> Only an explicit vote pledge can be a "direct" conflict. A pledge made about H.R. 1 can only be "possible" on any other bill. Every quote must appear in the bill text, or the finding is dropped. 37 automated tests check these rules.</li>
+        <li><strong>Rules in code, not in the prompt.</strong> Only an explicit vote pledge can be a "direct" conflict. A pledge made about H.R. 1 can only be "possible" on any other bill. Every quote must appear in the bill text, or the finding is dropped. 77 automated tests now check these and other rules.</li>
       </ul>
-      <p><strong>What this means:</strong> The safeguards hold, but one wrong alert on a member's own bill is the kind of mistake that loses a staffer's trust. Build 4 scores the whole brief against a 10-input test set; see <a href="#evaluation">Evaluation</a> below.</p>
+      <p><strong>What this means:</strong> The safeguards hold, but one wrong alert on a member's own bill is the kind of mistake that loses a staffer's trust.</p>
+      <p><strong>Build 4 evidence:</strong> scoring whole briefs against a 4-rule rubric on 10 inputs (5 normal, 3 messy, 2 adversarial) raised the total from 55/80 to 77/80. The brief now warns about planted instructions, missing cover pages and text that stops mid-sentence. It also uses the district's own numbers and explains why a bill doesn't affect the district. Still open: alert sensitivity on a member's own bill, and no small-business data by district. See <a href="#evaluation">Evaluation</a> below.</p>
       <p><strong>How the app works:</strong></p>
       <ol>
         <li><strong>Sign in and set up.</strong> A prototype sign-in, then the user chooses one of the 12 New Jersey members and the district they represent.</li>
@@ -250,21 +316,21 @@
         <li><strong>Verify in code.</strong> Quotes, section numbers and district facts are checked against the real data. Anything that fails is dropped and counted on the page.</li>
         <li><strong>Brief.</strong> A plain-English summary, findings sorted by issue, promise alerts, and links to the exact page of the bill.</li>
       </ol>
-      <p><strong>Simple Architecture:</strong> Browser (plain HTML) → local Node server (<code>app/server.js</code>) → OpenRouter API (Claude Haiku, then Claude Sonnet) → code checks every quote and citation → brief saved as a JSON file → shown in the browser. The OpenRouter key stays on the server in a Git-ignored <code>.env</code> file.</p>
+      <p><strong>Simple Architecture:</strong> Browser (plain HTML) → local Node server (<code>app/server.js</code>) → OpenRouter API (Claude Haiku, then Claude Sonnet) → code checks every quote and citation → brief saved as a JSON file → shown in the browser. The OpenRouter key stays on the server in a Git-ignored <code>.env</code> file. The same server runs on Render in read-only mode with no key, serving the saved briefs to the public (see <a href="#launch-ops">Launch Ops</a>).</p>
 
       <h3>4. Unit Economics & Analytics Snapshot (Updated Weekly)</h3>
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">$6.13 OpenRouter, excluding coding agent</div>
+          <div class="stat-value">$8.34 OpenRouter, excluding coding agent · $0 hosting</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Cost Per User Run</div>
-          <div class="stat-value">$1.23–$1.27 for an H.R. 1 brief (310 sections) · $0.04 for a one-section bill</div>
+          <div class="stat-value">$1.23–$1.27 for an H.R. 1 brief (310 sections) · $0.11–$0.33 for a mid-size upload · under $0.06 for a short bill · $0 to read a saved brief</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">User Evidence (Analytics from Build 2)</div>
-          <div class="stat-value">PostHog live on this page and the local app since Nov 15. Only my own test visits so far.</div>
+          <div class="stat-label">User Evidence (Analytics)</div>
+          <div class="stat-value">PostHog on this page, the local app and the live app, with a named event for each workflow step. Unassisted outside test pending.</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Sponsor Call (Week 6)</div>
@@ -423,19 +489,30 @@
       <div class="log-entry">
         <h3>Build 4 · Test.py: Choose Track A or Track B (Due Nov 30)</h3>
         <ul>
-          <li><strong>Chosen track:</strong> [A: 10-case domain eval and one outside target-user review; OR B: 3–5 outside users and replay findings]</li>
-          <li><strong>Results and improvements:</strong> [Before/after evidence; for Track B, fixes to the top three friction points]</li>
-          <li><strong>PRD v4 changes:</strong> [What the evidence changed]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Chosen track:</strong> A, domain quality: a 4-rule rubric (grounded, district-specific, clear, honest with bad input), a 10-input test set (5 normal, 3 messy, 2 adversarial), and one outside target-user review.</li>
+          <li><strong>Results and improvements:</strong> 55/80 before, 70/80 after the first fix, 77/80 final; messy inputs rose from 9/24 to 22/24 and adversarial from 13/16 to 16/16. Each finding now uses the district's own numbers. The brief warns, in tested code, about planted instructions, missing cover pages and text that stops mid-sentence, and explains when a bill doesn't affect the district. The bill check rejoins words split at line ends, so a real bill pasted as text is no longer refused. The first fix broke the quote check on a poor scan, and the final version copies text exactly, typos included. Full details in <a href="#evaluation">Evaluation</a>.</li>
+          <li><strong>Also shipped:</strong> a landing page, a prototype sign-up, a state picker and member boxes for every House member, New York district lines on the setup map, a District Info page grouped by topic with immigration, entitlement, student loan and party registration facts, a permanent Media Panel page, a bill-wide outline in every brief, and a ⋮ menu on each bill with Download, Share (preview) and Delete. Uploads now belong to the member they were uploaded for.</li>
+          <li><strong>PRD v4 changes:</strong> the riskiest assumption is now tested on whole briefs, not single alerts. Warnings about suspicious or incomplete files became part of the brief. "No effect on the district" must now be explained.</li>
+          <li><strong>Outside review:</strong> pending; see <a href="#evaluation">Evaluation</a>.</li>
+          <li><strong>Cost & time this week:</strong> $1.43 OpenRouter, excluding coding agent ($7.56 total): three evaluation rounds at $0.16–$0.18 each, and three upload analyses for Rep. Gottheimer · hours counted with Build 5 (13 hours for the two builds)</li>
         </ul>
       </div>
 
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
         <ul>
-          <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
-          <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Launch Ops & Safety:</strong> The app is live on Render as a read-only demo, linked at the top of this page. A scan of all 63 commits found no keys; <code>.env</code> was never committed; the browser sees only PostHog's public key, and Render has no OpenRouter key. Spending is capped four ways: prepaid credits with Auto Top-Up off, a $10 monthly key limit, a per-run cap of at most $3 with consent, and $0 on the public demo. A timed rollback to the previous deploy took 11.1 seconds. Logs and the rollback steps are in <a href="#launch-ops">Launch Ops</a>; screenshots there show the build log, the runtime log and the deploy history.</li>
+          <li><strong>Pre-mortem: three ways it could fail, and the guardrails:</strong>
+            <ol>
+              <li><em>A leaked key or a public button that spends money.</em> The server refuses paid runs and uploads whenever it detects Render, and it ignores any key it finds there (<code>app/server.js</code>).</li>
+              <li><em>A runaway AI bill.</em> Every run has an estimate, a hard cap and a balance check (<code>app/analyze.js</code>), and the account is prepaid with no top-up.</li>
+              <li><em>A bill that hides instructions to the AI, or an unreleased draft leaking.</em> Planted text is flagged and never obeyed (<code>inputWarnings</code> in <code>app/analyze.js</code>); uploads stay on the laptop and are hidden from session replay (<code>ph-no-capture</code>).</li>
+            </ol>
+          </li>
+          <li><strong>Analytics:</strong> a named PostHog event for each workflow step (sign-in, state, member, bill list, each brief tab, district info, Media Panel, upload page), sending only public ids, so an outside tester's run reads as a funnel. Unassisted outside test pending.</li>
+          <li><strong>Final polish:</strong> a quieter "briefing" look (serif headings, a paper background, flat ruled panels) with the liquid glass tab bar kept. Analysis progress shows four steps and a live log. Deleting an upload now removes it from the list, kept in a recovery folder. The Upload New Bill box's title grows into the next page's heading, and the home page boxes were rearranged.</li>
+          <li><strong>2-Minute Video:</strong> coming soon, in the <a href="#live-demo">Product Showcase</a>.</li>
+          <li><strong>Cost & time this week:</strong> $0.78 OpenRouter, excluding coding agent ($8.34 total), and $0 hosting on Render's free plan · 13 hours for Builds 4 and 5 together</li>
         </ul>
       </div>
     </section>

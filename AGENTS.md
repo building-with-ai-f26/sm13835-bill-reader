@@ -69,7 +69,7 @@ journal/             Optional weekly working notes
 3. Keep OpenRouter's Auto Top-Up off, so spending can never exceed the credits already bought.
 4. Start the server: `node app/server.js`, then open http://localhost:3000. Sign in with anything, choose a member, then a bill.
 5. Run the tests: `node --test` (no network, no cost).
-6. PostHog analytics: the snippet is in `app/public/index.html` and `docs/index.html`. Its `phc_` project key is public by design. Session replay is on, but anything marked `ph-no-capture` (uploaded bill text, upload previews and upload briefs) is hidden, and typed text is masked. Keep that class on any new element that shows uploaded content.
+6. PostHog analytics: the snippet is in `app/public/index.html` and `docs/index.html`. Its `phc_` project key is public by design. Session replay is on, but anything marked `ph-no-capture` (uploaded bill text, upload previews and upload briefs) is hidden, and typed text is masked. Keep that class on any new element that shows uploaded content. Each workflow step also sends a named event (`track`/`trackRoute` in `index.html`: `signed in`, `state chosen`, `member home viewed`, `brief viewed` with its tab, and so on) carrying only public ids, never typed text; add one when adding a screen.
 7. TV appearances (optional, paid): transcripts are made by Gemini watching each appearance's YouTube link through OpenRouter, so no video or audio is ever downloaded. Only the member's own quoted words and links are committed; full transcripts stay in the Git-ignored `data/media/transcripts/`.
 
 ## 4. Deploy (public read-only demo on Render)

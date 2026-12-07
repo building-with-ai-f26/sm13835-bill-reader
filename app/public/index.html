@@ -1122,6 +1122,20 @@
     // e.g. #/brief/kean/NJ-7, so a refresh stays put.
     const app = document.getElementById('app');
     const go = (hash) => { location.hash = hash; };
+    // Named PostHog events, one per workflow step, so a tester's run reads as a funnel.
+    // Only the step and public ids are sent (member, district, bill id, tab), never typed text.
+    const track = (event, props = {}) => { try { window.posthog?.capture?.(event, props); } catch {} };
+    function trackRoute(view, a, b, c, d) {
+      if (view === 'setup') return track('setup viewed');
+      if (view === 'login') return track('sign-in viewed');
+      if (view === 'bills') {
+        const page = { '': 'member home viewed', list: 'bill list viewed', upload: 'upload page viewed',
+          district: 'district info viewed', model: 'media panel viewed' }[c || ''];
+        return track(page || 'bills page viewed', { member: a, district: b });
+      }
+      if (view === 'brief') return track('brief viewed', { member: a, district: b, bill: c, tab: d || 'bill page' });
+      if (!view) track('landing viewed');
+    }
     // Read-only public demo or the full local app; asked once, used by any screen that writes.
     const config = fetch('/api/config').then((r) => r.json()).catch(() => ({ read_only: false }));
 
@@ -1337,6 +1351,7 @@
       </div>`;
       document.getElementById('login').addEventListener('submit', (event) => {
         event.preventDefault(); // Nothing typed is read or sent.
+        track('signed in');
         go('#/setup');
       });
     }
@@ -1561,7 +1576,10 @@
         button.classList.remove('empty');
         close();
         button.focus();
-        if (select.value !== o.dataset.value) { select.value = o.dataset.value; select.dispatchEvent(new Event('change')); }
+        if (select.value !== o.dataset.value) {
+          select.value = o.dataset.value; select.dispatchEvent(new Event('change'));
+          track('state chosen', { state: o.dataset.value });
+        }
       };
       button.addEventListener('click', () => (isOpen() ? close() : open()));
       button.addEventListener('keydown', (event) => {
@@ -2595,6 +2613,7 @@
     function route() {
       const [, view, a, b, c, d] = location.hash.split('/').map((part) => decodeURIComponent(part || ''));
       app.classList.remove('ph-no-capture');
+      trackRoute(view, a, b, c, d);
       const shown = view === 'setup' ? setupView()
         : view === 'bills' ? billsView(a, b, c)
         : view === 'brief' ? briefView(a, b, c, d)
