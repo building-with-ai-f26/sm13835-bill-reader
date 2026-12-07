@@ -188,7 +188,13 @@
       </p>
 
       <h3>2-Minute Video</h3>
-      <p class="meta">Coming soon: the problem, a complete run of the live app, and the analytics and test evidence.</p>
+      <figure class="demo-step">
+        <video controls preload="metadata" playsinline poster="build5/bill-reader-video-poster.jpg" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#000">
+          <source src="build5/bill-reader-video.mp4" type="video/mp4" />
+          Your browser can't play this video. <a href="build5/bill-reader-video.mp4">Download it (MP4, 48 MB)</a>.
+        </video>
+        <figcaption><strong>Bill Reader in two minutes.</strong> The member and bill shown are illustrative examples.</figcaption>
+      </figure>
 
       <h3>Walkthrough: one AI run in the local app (Build 2)</h3>
       <p>
@@ -511,7 +517,7 @@
           </li>
           <li><strong>Analytics:</strong> a named PostHog event for each workflow step (sign-in, state, member, bill list, each brief tab, district info, Media Panel, upload page), sending only public ids, so an outside tester's run reads as a funnel. Unassisted outside test pending.</li>
           <li><strong>Final polish:</strong> a quieter "briefing" look (serif headings, a paper background, flat ruled panels) with the liquid glass tab bar kept. Analysis progress shows four steps and a live log. Deleting an upload now removes it from the list, kept in a recovery folder. The Upload New Bill box's title grows into the next page's heading, and the home page boxes were rearranged.</li>
-          <li><strong>2-Minute Video:</strong> coming soon, in the <a href="#live-demo">Product Showcase</a>.</li>
+          <li><strong>2-Minute Video:</strong> in the <a href="#live-demo">Product Showcase</a>.</li>
           <li><strong>Cost & time this week:</strong> $0.78 OpenRouter, excluding coding agent ($8.34 total), and $0 hosting on Render's free plan · 13 hours for Builds 4 and 5 together</li>
         </ul>
       </div>
