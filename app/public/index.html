@@ -339,12 +339,11 @@
        (the same style, full width of the row): icon on the left, title over its headline in a fixed-width
        column so both descriptions line up, the description beside them, "Open" at the right. On phones
        every box stacks the same way. */
-    .home-tiles .wide-tile { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: auto 190px minmax(0, 1fr) auto;
-      grid-template-areas: "icon title desc go" "icon stat desc go"; column-gap: 20px; row-gap: 2px; align-items: center; }
+    .home-tiles .wide-tile { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "icon title go" "icon stat go"; column-gap: 20px; row-gap: 2px; align-items: center; }
     .home-tiles .wide-tile .tile-icon { grid-area: icon; margin-bottom: 0; align-self: center; }
     .home-tiles .wide-tile .tile-title { grid-area: title; align-self: end; }
     .home-tiles .wide-tile .tile-stat { grid-area: stat; align-self: start; }
-    .home-tiles .wide-tile .tile-desc { grid-area: desc; }
     .home-tiles .wide-tile .tile-go { grid-area: go; margin: 0; padding: 0; white-space: nowrap; }
     .home-tiles .wide-tile .tile-title, .home-tiles .wide-tile .tile-stat { text-align: left; }
     @media (max-width: 760px) {
@@ -2061,18 +2060,18 @@
 
       if (!page) {
         const ready = bills.filter((b) => b.has_brief).length;
-        const tile = (href, icon, title, stat, desc, cls = '') => `<a class="tile ${cls}" href="${href}">
+        const tile = (href, icon, title, stat, cls = '') => `<a class="tile ${cls}" href="${href}">
           ${icon ? `<span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span>` : ''}
           <span class="tile-title">${esc(title)}</span><span class="tile-stat">${esc(stat)}</span>
-          <span class="tile-desc">${esc(desc)}</span><span class="tile-go">Open →</span></a>`;
+          <span class="tile-go">Open →</span></a>`;
         app.innerHTML = `<div class="bills home">${mapBackdrop(usmap, member)}${kicker}
           <h1 class="member-name ${{ R: 'rep', D: 'dem' }[member.party] || 'ind'}" aria-label="${esc(member.name)}, ${esc(member.district)}">${nameWords(member.name, member.district)}</h1>
           ${member.honorific ? `<p class="member-welcome" style="--delay:${(nameTiming(member.name).after + 1.2).toFixed(3)}s">Welcome, ${esc(member.honorific)}</p>` : ''}
           <div class="tiles home-tiles">
-            ${tile(`${home}/upload`, HOME_ICONS.upload, 'Upload New Bill', readOnly ? 'Local app only' : 'PDF or Word', 'Drop in a new bill, preview its sections, then analyze it for this district.', 'upload-tile')}
-            ${tile(`${home}/list`, HOME_ICONS.list, 'Review Uploaded Bills', `${plural(bills.length, 'bill')} · ${ready} ready`, `H.R. 1 and your uploads, and whether each brief is ready for ${member.name.replace(/\.$/, '')}.`)}
-            ${tile(`${home}/district`, HOME_ICONS.district, 'District Info', member.district, 'Census facts, a district map and House election results since 2006.', 'district-tile wide-tile')}
-            ${tile(`${home}/model`, HOME_ICONS.media, 'Media Panel', 'Commitments & TV', `${member.name.replace(/\.$/, '')}'s public commitments, where each was said, and TV appearances.`, 'wide-tile')}
+            ${tile(`${home}/upload`, HOME_ICONS.upload, 'Upload New Bill', readOnly ? 'Local app only' : 'PDF or Word', 'upload-tile')}
+            ${tile(`${home}/list`, HOME_ICONS.list, 'Review Uploaded Bills', `${plural(bills.length, 'bill')} · ${ready} ready`)}
+            ${tile(`${home}/district`, HOME_ICONS.district, 'District Info', member.district, 'district-tile wide-tile')}
+            ${tile(`${home}/model`, HOME_ICONS.media, 'Media Panel', 'Commitments & TV', 'wide-tile')}
           </div></div>`;
         landMap();
         // Opening Upload New Bill: the box's title grows into that page's heading while the box fades.
