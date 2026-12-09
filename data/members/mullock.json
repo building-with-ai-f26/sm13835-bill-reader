@@ -1,0 +1,29 @@
+{
+  "id": "mullock",
+  "name": "Zack Mullock",
+  "title": "Rep.",
+  "honorific": "Congressman",
+  "party": "D",
+  "district": "NJ-2",
+  "congress": "120th",
+  "bioguide_id": null,
+  "serves_from": "2027-01-03",
+  "photo": "campaign/mullock.jpg",
+  "photo_credit": {
+    "name": "Mullock for Congress",
+    "url": "https://mullockforcongress.com/"
+  },
+  "note": null,
+  "votes_on_bill": [],
+  "promises": [],
+  "sources": [
+    {
+      "name": "WHYY: Mullock wins the 2nd District Democratic primary",
+      "url": "https://whyy.org/articles/new-jersey-election-2026-primary-2nd-congressional-district/"
+    },
+    {
+      "name": "Fox 5 NY: 2026 New Jersey House results",
+      "url": "https://www.fox5ny.com/news/nj-election-results-2026-new-jersey"
+    }
+  ]
+}

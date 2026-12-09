@@ -1,0 +1,24 @@
+{
+  "id": "mejia",
+  "name": "Analilia Mejia",
+  "title": "Rep.",
+  "honorific": "Congresswoman",
+  "party": "D",
+  "district": "NJ-11",
+  "congress": "119th",
+  "bioguide_id": "M001246",
+  "serves_from": "2026-04-20",
+  "note": null,
+  "votes_on_bill": [],
+  "promises": [],
+  "sources": [
+    {
+      "name": "Ballotpedia: Analilia Mejia takes office (April 20, 2026)",
+      "url": "https://news.ballotpedia.org/2026/04/22/analilia-mejia-takes-office-ending-the-vacancy-in-new-jerseys-11th-congressional-district/"
+    },
+    {
+      "name": "Official House website",
+      "url": "https://mejia.house.gov/"
+    }
+  ]
+}

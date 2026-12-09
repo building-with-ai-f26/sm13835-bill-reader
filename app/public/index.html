@@ -322,7 +322,6 @@
     .member-box-district { font-size: 13px; line-height: 1.2; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
     .member-box img, .member-box-photo { width: 60px; height: 60px; flex: none; border-radius: 50%; object-fit: cover; background: #e4e7ec; box-shadow: 0 0 0 2px #fff; }
     .member-box-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
-    .member-box-note { font-weight: 500; color: var(--muted); }
     .member-grid .member-box-name.long { font-size: 12px; } /* e.g. Debbie Wasserman Schultz: stays on two lines */
     .member-key { grid-column: 1 / -1; margin: 4px 0 0; }
     @media (prefers-reduced-motion: reduce) { .member-box { transition: none; } }
@@ -400,6 +399,10 @@
     .dm-entity h3 { font-size: 15px; margin: 0 0 2px; }
     /* Each network box: the network's logo top-left, its name and counts to the right. */
     .dm-network { display: flex; align-items: flex-start; gap: 14px; }
+    .dm-sources { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px; }
+    .dm-source { display: flex; align-items: center; gap: 12px; }
+    .dm-source svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 760px) { .dm-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .dm-logo { flex: none; width: 44px; height: 44px; object-fit: contain; object-position: center; }
     .dm-fields { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
     .dm-fields code { font-size: 12px; background: #f2f4f7; border-radius: 6px; padding: 2px 6px; }
@@ -1605,11 +1608,15 @@
     }
 
     async function setupView() {
-      const [{ members }, usmap, { members: house }] = await Promise.all([
+      const [{ members }, usmap, roster] = await Promise.all([
         fetch('/api/members').then((r) => r.json()),
         getUsMap(),
-        fetch('/api/house').then((r) => (r.ok ? r.json() : { members: [] })).catch(() => ({ members: [] })),
+        fetch('/api/house').then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
+      // The House roster in force today: the 119th Congress, then the 120th from January 3, 2027.
+      const house = (roster && roster.members) || [];
+      const congress = roster && roster.congress ? `${roster.congress}th Congress` : 'House';
+      const pendingSeats = (roster && roster.pending_seats) || [];
       const stateOf = (m) => m.district.split('-')[0];
       // States Bill Reader covers use its own member files (their boxes open briefs); every other
       // state shows its current House members from the roster, for viewing only.
@@ -1619,7 +1626,7 @@
       const states = usmap ? usmap.states : [{ abbr: 'NJ', name: 'New Jersey' }];
       app.innerHTML = `<div class="setup">
         <div>
-          <div class="kicker">Bill Reader · 119th Congress</div>
+          <div class="kicker">Bill Reader · ${esc(congress)}</div>
           <h1>Set up your office</h1>
           <p class="meta">Choose your state, then the member you work for.</p>
           <div class="form setup-state">
@@ -1710,12 +1717,16 @@
         grid.innerHTML = here.map((m) => {
           const [cls, word] = PARTY[m.party] || ['ind', 'Independent'];
           const yours = signedUp && signedUp.district === m.district;
-          const label = `${districtText(m.district)}: ${m.title} ${m.name}, ${word}${m.note ? ', former member' : ''}${yours ? ', your office' : ''}`;
-          const inner = `<span class="member-box-district">${esc(districtText(m.district))}${m.note ? ' <span class="member-box-note">· Former</span>' : ''}</span>
-            ${m.bioguide_id ? `<img src="/photos/${encodeURIComponent(m.bioguide_id)}.jpg" alt="" width="60" height="60" loading="lazy">` : '<span class="member-box-photo" aria-hidden="true"></span>'}
+          const label = `${districtText(m.district)}: ${m.title} ${m.name}, ${word}${yours ? ', your office' : ''}`;
+          // Official portrait by Bioguide ID; a member-elect may have a campaign photo instead; a new member
+          // in another state has neither until the House publishes one, so the box shows an empty circle.
+          const src = m.photo && /^campaign\/[a-z0-9-]+\.jpg$/.test(m.photo) ? `/photos/${m.photo}`
+            : m.bioguide_id ? `/photos/${encodeURIComponent(m.bioguide_id)}.jpg` : null;
+          const inner = `<span class="member-box-district">${esc(districtText(m.district))}</span>
+            ${src ? `<img src="${src}" alt="" width="60" height="60" loading="lazy">` : '<span class="member-box-photo" aria-hidden="true"></span>'}
             <span class="member-box-name${m.name.length > 19 ? ' long' : ''}">${esc(m.name)}</span>`;
           return linked
-            ? `<a class="member-box ${cls}${yours ? ' yours' : ''}" href="#/bills/${encodeURIComponent(m.id)}/${encodeURIComponent(m.district)}" data-district="${esc(m.district)}" aria-label="${esc(label)}"${m.note ? ` title="${esc(m.note)}"` : ''}>${inner}</a>`
+            ? `<a class="member-box ${cls}${yours ? ' yours' : ''}" href="#/bills/${encodeURIComponent(m.id)}/${encodeURIComponent(m.district)}" data-district="${esc(m.district)}" aria-label="${esc(label)}">${inner}</a>`
             // A state with district lines on the map (DISTRICT_STATES in scripts/build-us-map.js) but no briefs yet:
             // the box still outlines its district when pointed at or focused, but doesn't open anything.
             : drawn.has(abbr)
@@ -1727,8 +1738,11 @@
           : !here.length ? 'No House members listed for this state.'
           : welcome ? `${welcome}${linked ? 'Choose it to open its briefs.' : 'Briefs cover New Jersey for now, so these boxes don\'t open yet.'}`
           : linked ? `${plural(here.length, 'member')}. Choose one to open their briefs; pointing at one outlines their district on the map.`
-          : drawn.has(abbr) ? `${plural(here.length, 'member')} of the 119th Congress. Pointing at one outlines their district on the map. Briefs cover New Jersey for now, so these boxes don't open yet.`
-          : `${plural(here.length, 'member')} of the 119th Congress. Briefs cover New Jersey for now, so these boxes don't open yet.`;
+          : drawn.has(abbr) ? `${plural(here.length, 'member')} of the ${congress}. Pointing at one outlines their district on the map. Briefs cover New Jersey for now, so these boxes don't open yet.`
+          : `${plural(here.length, 'member')} of the ${congress}. Briefs cover New Jersey for now, so these boxes don't open yet.`;
+        // Seats still undecided (e.g. a runoff) have no box yet; say so rather than leave a silent gap.
+        const undecided = pendingSeats.filter((p) => p.state === abbr);
+        if (undecided.length) status.textContent += ` ${undecided.map((p) => p.district).join(' and ')}: ${undecided[0].note.toLowerCase()}, so no member is shown yet.`;
         if (!svg) return;
         mark('.us-district', 'selected', () => false);
         mark('.us-state', 'selected', (el) => el.dataset.state === abbr);
@@ -1806,6 +1820,13 @@
       district: TAB_ICONS.district, // map-pin
       media: '<rect width="20" height="15" x="2" y="7" rx="2" ry="2" /> <polyline points="17 2 12 7 7 2" />', // tv
     };
+    // The kinds of places a member's commitments come from, shown at the top of the Media Panel.
+    const SOURCE_KINDS = [
+      [HOME_ICONS.media, 'TV'],
+      ['<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" /> <path d="M18 14h-8" /> <path d="M15 18h-5" /> <path d="M10 6h8v4h-8V6Z" />', 'Press Releases'], // newspaper
+      ['<circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" />', 'Campaign Website'], // globe
+      ['<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />', 'X Posts'], // message-square
+    ];
 
     // ---- Media Panel page (#/bills/<member>/<district>/model): the member's public commitments
     // (holistic, no bill-specific checks or votes), where each was said, and the TV-appearance pipeline.
@@ -1943,9 +1964,8 @@
     }
 
     function dataModelHtml(dm) {
-      const { promises, record_claims: claims = [] } = dm.member;
+      const { promises } = dm.member;
       const count = (list, key) => list.reduce((m, x) => m.set(key(x), (m.get(key(x)) || 0) + 1), new Map());
-      const sourceTypes = count(promises, (p) => p.source_type);
       const arrow = '<span class="dm-arrow" aria-hidden="true">→</span>';
       const stage = (label, num, meta, pending) => `<div class="dm-stage${pending ? ' pending' : ''}"><div class="dm-label">${esc(label)}</div><div class="dm-num">${esc(num)}</div><div class="meta">${meta}</div></div>`;
       // Public commitments: one card each, with where it was said folded in. This page is about the member's
@@ -2007,13 +2027,11 @@
 
       return `<p class="meta">${esc(dm.member.name)}'s public commitments, where each was said${media ? ', and TV appearances' : ''}.
           How a commitment bears on a specific bill appears only in that bill's analysis, under Promise Alerts.</p>
-        <div class="dm-flow">
-          ${stage('Sources', sourceTypes.size, [...sourceTypes].map(([t, n]) => `${esc(t)} (${n})`).join('<br />'))}${arrow}
-          ${stage('Public commitments', promises.length, esc([...count(promises, (p) => p.topic).keys()].join(', ')))}${arrow}
-          ${stage('Record claims', claims.length, claims.length ? 'Approved from TV statements' : media ? 'None approved yet; they come from TV statements below' : 'None yet; they come from reviewed TV appearances, not added for this member yet', !claims.length)}
-        </div>
+        <div class="dm-sources" aria-label="Where commitments come from">${SOURCE_KINDS.map(([icon, label]) => `<div class="dm-box dm-source">
+          <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><strong>${esc(label)}</strong></div>`).join('')}</div>
         <h2>Public Commitments</h2>
-        <div class="commitments">${commitments}</div>
+        ${promises.length ? `<div class="commitments">${commitments}</div>`
+          : `<p class="notice">No public commitments collected yet for ${esc(dm.member.name)}. Each one is added with its source and date once it is gathered.</p>`}
         ${tv}
         <h2>The data model</h2>
         <p class="meta">What each record holds and how they connect. Green fields are planned for promises that come from TV.</p>

@@ -1,0 +1,29 @@
+{
+  "id": "hamawy",
+  "name": "Adam Hamawy",
+  "title": "Rep.",
+  "honorific": "Congressman",
+  "party": "D",
+  "district": "NJ-12",
+  "congress": "120th",
+  "bioguide_id": null,
+  "serves_from": "2027-01-03",
+  "photo": "campaign/hamawy.jpg",
+  "photo_credit": {
+    "name": "Hamawy for Congress",
+    "url": "https://hamawyfornj.com/"
+  },
+  "note": null,
+  "votes_on_bill": [],
+  "promises": [],
+  "sources": [
+    {
+      "name": "WHYY: Hamawy wins the 12th District Democratic primary",
+      "url": "https://whyy.org/articles/new-jersey-primary-elections-adam-hamawy-12th-district-congress/"
+    },
+    {
+      "name": "New Jersey Monitor: 2026 election results",
+      "url": "https://newjerseymonitor.com/2026/11/06/nj-democrats-election-day-2026/"
+    }
+  ]
+}

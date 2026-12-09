@@ -1,0 +1,25 @@
+{
+  "id": "bennett",
+  "name": "Rebecca Bennett",
+  "title": "Rep.",
+  "honorific": "Congresswoman",
+  "party": "D",
+  "district": "NJ-7",
+  "congress": "120th",
+  "bioguide_id": null,
+  "serves_from": "2027-01-03",
+  "photo": "campaign/bennett.jpg",
+  "photo_credit": {
+    "name": "Rebecca Bennett for Congress",
+    "url": "https://rebeccabennettforcongress.com/"
+  },
+  "note": null,
+  "votes_on_bill": [],
+  "promises": [],
+  "sources": [
+    {
+      "name": "Fox 5 NY: Bennett wins New Jersey 7th District, AP projects",
+      "url": "https://www.fox5ny.com/news/nj-rebecca-bennett-new-jersey-7th-congressional-district"
+    }
+  ]
+}

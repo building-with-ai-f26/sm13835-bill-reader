@@ -14,6 +14,8 @@ app/
   analyze.js         The AI pipeline: estimate, screen (Haiku), analyze (Sonnet), check commitments, verify, save
   media.js           TV transcripts → candidate promises and record claims (Sonnet), each quote checked word for word
   bills.js           Finds H.R. 1 and uploaded bills; validates and saves uploads
+  congress.js        Who is serving today (New York time): member files' serves_from/serves_until dates and
+                     which House roster applies (the 120th from 2027-01-03); BILL_READER_DATE=YYYY-MM-DD pretends a date
   public/
     index.html       The whole app UI (landing page, prototype sign-up that saves nothing (its form is switched off for demos with SIGNUP_FORM = false, so
                      choosing Member of Congress or Congressional Staff opens setup directly), sign-in, setup with state picker, member boxes and U.S. map, member home, bill list, upload, brief,
@@ -25,7 +27,9 @@ app/
                      network needs a file here and an entry in NETWORK_LOGOS in index.html
     bill-text.js     Splits PDF/Word text into bill sections; shared by the browser and the tests
     photos/          Official House portraits (public domain) for every current House member, named by Bioguide ID
-                     (e.g. G000583.jpg), 160px squares served at /photos/<id>.jpg for the setup page's member boxes
+                     (e.g. G000583.jpg), 160px squares served at /photos/<id>.jpg for the setup page's member boxes;
+                     photos/campaign/<member id>.jpg: campaign headshots (copyrighted, credited in each member file's
+                     photo_credit) for NJ members-elect until the House publishes official portraits
 scripts/
   add-district-facts.js  Adds immigration, entitlement, health, education, jobs and housing facts to
                      data/districts/ from Census Reporter (ACS 2024 1-year); re-runnable
@@ -34,17 +38,22 @@ scripts/
   add-party-registration.js  Adds NJ party registration by district to data/districts/ (official monthly report)
   build-house-roster.js  Builds data/house-119.json (every current House member) from the public-domain
                      congress-legislators project
+  build-house-120.js     Builds data/house-120.json (members-elect of the 120th Congress) from Wikipedia's 2026
+                     House results, matched to the 119th roster; refuses to save unless all 435 seats add up
   build-us-map.js    Builds data/us-map.json from Census boundary files (read in memory; nothing else saved)
   summarize-transcripts.js  Writes data/media/<id>-transcripts.json (counts only, no text) for the public demo
 package.json         Tells hosts to use Node 24 and how to start (npm start); no dependencies
 data/
   members/<id>.json      One file per NJ member: party, honorific, district, H.R. 1 votes, cited commitments
-                         (promises), and approved TV record claims
+                         (promises), and approved TV record claims; serves_from/serves_until mark when a member
+                         is shown (members who left stay here but are never shown)
   districts/nj-NN.json   Census facts and 2006-2024 House results for each district
   briefs/hr1-<id>.json   Generated H.R. 1 briefs (committed)
   hr1-issues.json        Issue tags for H.R. 1 sections, shared by every member's brief
   house-119.json         Every current House member: name, party, state, district, Bioguide ID (setup page boxes;
                          only states with files in members/ open briefs)
+  house-120.json         The 120th Congress (starts 2027-01-03): same fields, new_member for members without a
+                         Bioguide ID yet, pending_seats for undecided races (LA-5, LA-6 runoffs on 2026-12-12)
   nj-map.json            New Jersey district map used on briefs and the member home page
   us-map.json            U.S. states (Alaska and Hawaii inset) and district lines for DISTRICT_STATES (NJ, NY)
   media/<id>.json        A member's TV appearances: date, network, show, YouTube link, notes
@@ -113,6 +122,7 @@ To check the read-only mode locally before deploying: `READ_ONLY=1 PORT=3100 nod
 - **District facts (free):** `node scripts/add-district-facts.js` adds or refreshes 11 Census facts per NJ district (foreign-born, non-citizens, other language at home, limited English, Social Security, Medicare, uninsured, bachelor's degree, unemployment, median home value, median rent) from Census Reporter (no key; the Census Bureau's own API now requires one). Back up `data/districts/` first. The District Info page groups every fact by topic (`FACT_GROUPS` in `index.html`); a new fact key appears under "Other" until it is added to a group. AI briefs see all district facts, so new facts reach the next paid run, not existing briefs.
 - **Student loan facts (free, estimates):** `node scripts/add-student-debt.js` adds three facts per NJ district (share of residents with student loan debt, typical balance among borrowers, share of borrowers behind on payments), shown in the "Education" box under the bachelor's degree share. No agency publishes these by district, so the script weights the Urban Institute's Debt in America county figures (credit-bureau records, August 2026) by how many people each county contributes to the district (Census 2020 tract-to-district file for the 119th Congress, ACS 2024 5-year tract populations; split tracts divided by land area). Averaging county medians is an approximation, so every label says "(estimate)". Read in memory; back up `data/districts/` first. When Urban publishes a new update, change `URBAN_CSV` and the date in `SOURCE`.
 - **Party registration (free, official):** `node scripts/add-party-registration.js` adds registered voters and the share and count for each party (Democratic, Republican, Unaffiliated, Libertarian, Conservative, Green, Constitution, Socialist, Natural Law, Reform) per NJ district, shown in the "Party Affiliation" box. Source: the NJ Division of Elections' monthly Statewide Voter Registration Summary by congressional district (PDF). Node can't read PDFs without a package, so the report's table is copied into the script's `REPORT`; to update, paste the newest month's rows, date and URL from https://nj.gov/state/elections/election-information-svrs.shtml and re-run (it refuses rows that don't add up). This is registration, not ideology: no source measures a left-right spectrum by district reliably (the CES survey has about 130 NJ respondents per district), so none is shown. Back up `data/districts/` first.
+- **120th Congress switch (January 3, 2027, automatic):** on that day the server stops showing Kean, Van Drew and Watson Coleman and shows Mullock (NJ-2), Bennett (NJ-7) and Hamawy (NJ-12), and the setup boxes for every other state switch from `house-119.json` to `house-120.json`; no deploy is needed, but Render must be running code from after this change. Check it early with `BILL_READER_DATE=2027-01-03 PORT=3200 node app/server.js`. New members start with no commitments (their Media Panel says so) and no H.R. 1 votes or brief; H.R. 1 briefs are demonstrations, not a requirement. To do: re-run `node scripts/build-house-120.js` after the Louisiana runoffs (December 12, 2026) and after states certify results; in January, once congress-legislators lists the 120th Congress, run `build-house-roster.js` with its output set to `house-120.json` to get official Bioguide IDs, then add official portraits for new members (and swap the three NJ campaign photos for them, setting `bioguide_id` and removing `photo`).
 - **Refresh the House roster:** `node scripts/build-house-roster.js` (free). Members who are new since the last run need a portrait in `app/public/photos/<bioguide_id>.jpg`: the official photo from https://unitedstates.github.io/images/congress/450x550/<id>.jpg (or bioguide.congress.gov), cropped to a 160px head-and-shoulders square. `node --test` fails until every member has one.
 - **Rebuild the U.S. map:** `node scripts/build-us-map.js` (free). Add state codes to `DISTRICT_STATES` to draw more states' districts.
 - **Run locally:** `node app/server.js`, then open http://localhost:3000 (prototype sign-in accepts anything)

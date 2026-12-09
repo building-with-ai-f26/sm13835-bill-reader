@@ -3,6 +3,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { getBill, listBills, visibleTo, saveUpload, deleteBill, MAX_FILE_BYTES } = require('./bills.js');
+const { serving, houseRoster } = require('./congress.js');
 const { estimateFor, runAnalysis, loadKey, checkAvailableCredits, checkKeyLimitRemaining, NOT_A_BILL } = require('./analyze.js');
 const { createLimiter, bucketsFor, visitorOf } = require('./rate-limit.js');
 
@@ -32,7 +33,9 @@ const listJson = (dir) => fs.readdirSync(path.join(DATA, dir)).filter((f) => f.e
 
 // Ids come from the browser, so they are only ever matched against the files that exist,
 // never used to build a path directly.
-const members = () => listJson('members').map((f) => readJson(path.join(DATA, 'members', f)));
+// Only members serving today (see app/congress.js): someone who has left, or a member-elect before
+// January 3, 2027, is not listed and their pages and briefs can't be opened.
+const members = () => listJson('members').map((f) => readJson(path.join(DATA, 'members', f))).filter((m) => serving(m));
 const districts = () => listJson('districts').map((f) => readJson(path.join(DATA, 'districts', f)));
 
 // Sent with every response: browsers must not guess file types, must not show the app inside
@@ -114,6 +117,17 @@ async function handle(req, res) {
     return;
   }
 
+  // Campaign photos for members-elect who have no official portrait yet (see AGENTS.md for credits),
+  // e.g. /photos/campaign/mullock.jpg. Same narrow pattern: lowercase names with dashes only.
+  const campaignPhoto = url.pathname.match(/^\/photos\/campaign\/([a-z0-9-]+)\.jpg$/);
+  if (req.method === 'GET' && campaignPhoto) {
+    const file = path.join(__dirname, 'public', 'photos', 'campaign', `${campaignPhoto[1]}.jpg`);
+    if (!fs.existsSync(file)) return send(res, 404, { error: 'No photo for that member' });
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' });
+    res.end(fs.readFileSync(file));
+    return;
+  }
+
   // TV network logos for the Media Panel (public-domain text logos from Wikimedia Commons), e.g. /logos/cnbc.svg.
   // Only lowercase names with dashes match, so no other file can be reached; the extra header stops any
   // script inside an SVG from running even if the file were opened directly.
@@ -144,15 +158,16 @@ async function handle(req, res) {
   // The setup screen: every member and the district each one represents.
   if (req.method === 'GET' && url.pathname === '/api/members') {
     const list = members()
-      .map((m) => ({ id: m.id, name: m.name, title: m.title, honorific: m.honorific, party: m.party, district: m.district, note: m.note, bioguide_id: m.bioguide_id }))
+      .map((m) => ({ id: m.id, name: m.name, title: m.title, honorific: m.honorific, party: m.party, district: m.district, bioguide_id: m.bioguide_id, photo: m.photo }))
       .sort((a, b) => Number(a.district.split('-')[1]) - Number(b.district.split('-')[1]));
     return send(res, 200, { members: list });
   }
 
   // Every current House member (name, party, district, Bioguide ID) for the setup page's member
-  // boxes in states Bill Reader doesn't cover yet. Built by scripts/build-house-roster.js.
+  // boxes in states Bill Reader doesn't cover yet: the 119th Congress roster (scripts/build-house-roster.js)
+  // until January 3, 2027, then the 120th (scripts/build-house-120.js).
   if (req.method === 'GET' && url.pathname === '/api/house') {
-    return send(res, 200, JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'house-119.json'), 'utf8')));
+    return send(res, 200, houseRoster());
   }
 
   // District boundaries for the background map on the bill picker (public Census data).
