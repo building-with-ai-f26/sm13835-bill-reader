@@ -467,6 +467,21 @@
     .secondary:focus-visible, .linklike:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     /* ⋮ menu on analyzed bill cards: Download, Share, Delete. */
     .bill-row { position: relative; }
+    /* Review Uploaded Bills: the rows slide in from the right, one after another (slide-in is defined above).
+       "backwards" leaves no transform once a row lands, so its ⋮ menu is never trapped under the next row. */
+    /* In order: the title lands (--lead, 0.75s when it flew from the home box, else 0), the rule under it
+       draws from left to right, the sort buttons fade in, then the rows follow. A new sort sets --lead on
+       the list itself (negative), so the rows slide in again at once. */
+    .title-rule { height: 2px; background: var(--text); transform-origin: left;
+      animation: draw-rule 0.45s cubic-bezier(0.65, 0, 0.35, 1) var(--lead, 0s) backwards; }
+    @keyframes draw-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .list-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px;
+      animation: fade-in 0.35s ease-out calc(var(--lead, 0s) + 0.3s) backwards; }
+    .list-tools .filter-label { margin: 0 4px 0 0; }
+    .bill-list.arrive { overflow-x: clip; border-top: 1px solid var(--border); }
+    .bill-list.arrive .bill-row { animation: slide-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+      animation-delay: calc(var(--lead, 0s) + 0.4s + var(--i, 0) * 0.07s); }
+    @media (prefers-reduced-motion: reduce) { .title-rule, .list-tools, .bill-list.arrive .bill-row { animation: none; } }
     .bill-row.has-menu .bill-card { padding-right: 64px; }
     .kebab { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center;
       border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
@@ -924,20 +939,20 @@
         ['bachelors_pct', 'student_debt_pct', 'student_debt_median', 'student_debt_behind_pct']],
       ['Immigration', '<circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18" />',
         ['foreign_born_pct', 'noncitizen_pct', 'other_language_pct', 'limited_english_pct']],
-      ['Entitlements & health coverage', '<path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z" />',
+      ['Entitlements & Health Coverage', '<path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z" />',
         ['social_security_households_pct', 'medicare_coverage_pct', 'medicaid_coverage_pct', 'snap_households_pct', 'uninsured_pct']],
-      ['Housing & taxes', '<path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" />',
+      ['Housing & Taxes', '<path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" />',
         ['median_home_value', 'median_gross_rent', 'median_property_tax', 'owner_occupied_pct']],
-      ['Jobs & commuting', '<rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M3 13h18" />',
+      ['Jobs & Commuting', '<rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M3 13h18" />',
         ['occ_management_pct', 'occ_sales_office_pct', 'occ_service_pct', 'occ_production_pct', 'occ_construction_pct', 'work_from_home_pct', 'commute_transit_pct', 'commute_rail_pct']],
       ['People', '<circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7" /><path d="M18 14a6.5 6.5 0 0 1 3.5 6" />',
         ['population', 'median_age', 'avg_household_size', 'race_white_pct', 'race_hispanic_pct', 'race_asian_pct', 'race_black_pct']],
-      ['Seniors & veterans', '<circle cx="12" cy="9" r="5" /><path d="m9 13.5-2 7.5 5-3 5 3-2-7.5" />',
+      ['Seniors & Veterans', '<circle cx="12" cy="9" r="5" /><path d="m9 13.5-2 7.5 5-3 5 3-2-7.5" />',
         ['seniors_voting_age_pct', 'veterans_pct']],
       // Official registration counts (scripts/add-party-registration.js); neutral colours, parties largest first.
       ['Party Affiliation', '<path d="M4 21V4" /><path d="M4 4h13l-2 4 2 4H4" />',
         ['reg_total', 'reg_dem_pct', 'reg_rep_pct', 'reg_una_pct', 'reg_lib_pct', 'reg_cnv_pct', 'reg_gre_pct', 'reg_con_pct', 'reg_ssp_pct', 'reg_nat_pct', 'reg_rfp_pct']],
-      ['2024 election','<path d="m9 12 2 2 4-4" /><rect x="3" y="4" width="18" height="16" rx="2" />',
+      ['2024 Election','<path d="m9 12 2 2 4-4" /><rect x="3" y="4" width="18" height="16" rx="2" />',
         ['margin_2024', 'turnout_2024']],
     ];
     function factGroupsHtml(facts) {
@@ -967,7 +982,7 @@
           <td class="num">D ${sign(e.margin_pts)}</td><td class="num">${change === '' ? '' : (e.new_lines ? 'n/a' : sign(Number(change)))}</td></tr>`;
       }).join('');
       // The election results are one more closed box, like the fact topics.
-      const elections = `<details class="card fact-group elections-group"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18" /><path d="M6 20v-6" /><path d="M11 20V8" /><path d="M16 20v-9" /><path d="M21 20V5" /></svg>House elections, 2006–2024</h3>
+      const elections = `<details class="card fact-group elections-group"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18" /><path d="M6 20v-6" /><path d="M11 20V8" /><path d="M16 20v-9" /><path d="M21 20V5" /></svg>House Elections, 2006–2024</h3>
           <svg class="fact-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
         <div class="elections-body"><div class="scroll"><table><thead><tr><th>Year</th><th>Democrat</th><th class="num">%</th><th>Republican</th><th class="num">%</th>
           <th class="num">Total votes</th><th class="num">Margin</th><th class="num">Change</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -2069,16 +2084,17 @@
           ${member.honorific ? `<p class="member-welcome" style="--delay:${(nameTiming(member.name).after + 1.2).toFixed(3)}s">Welcome, ${esc(member.honorific)}</p>` : ''}
           <div class="tiles home-tiles">
             ${tile(`${home}/upload`, HOME_ICONS.upload, 'Upload New Bill', readOnly ? 'Local app only' : 'PDF or Word', 'upload-tile')}
-            ${tile(`${home}/list`, HOME_ICONS.list, 'Review Uploaded Bills', `${plural(bills.length, 'bill')} · ${ready} ready`)}
+            ${tile(`${home}/list`, HOME_ICONS.list, 'Review Uploaded Bills', `${plural(bills.length, 'bill')} · ${ready} ready`, 'list-tile')}
             ${tile(`${home}/district`, HOME_ICONS.district, 'District Info', member.district, 'district-tile wide-tile')}
             ${tile(`${home}/model`, HOME_ICONS.media, 'Media Panel', 'Commitments & TV', 'wide-tile')}
           </div></div>`;
         landMap();
-        // Opening Upload New Bill: the box's title grows into that page's heading while the box fades.
-        app.querySelector('.upload-tile').addEventListener('click', (event) => {
+        // Opening Upload New Bill or Review Uploaded Bills: the box's title grows into that page's heading
+        // while the box fades.
+        app.querySelectorAll('.upload-tile, .list-tile').forEach((el) => el.addEventListener('click', (event) => {
           if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // opening a new tab: no flight
           takeOffTitle(event.currentTarget);
-        });
+        }));
         // Opening District Info: the state map flies from here to that page's large map.
         app.querySelector('.district-tile').addEventListener('click', () =>
           takeOffMap(app.querySelector('.home-map'), member.district.split('-')[0], { from: '.state', above: true }));
@@ -2086,10 +2102,32 @@
       }
 
       if (page === 'list') {
-        app.innerHTML = `<div class="bills">${head('Review Uploaded Bills')}
-          <div class="bill-list">${bills.map((b) => billRowHtml(b, member, base, readOnly)).join('')}</div>
+        // Sort: newest upload first (H.R. 1 is built in, with no upload date, so it goes last), or A–Z.
+        const SORTS = {
+          date: { label: 'Date added', order: (a, b) => (b.created_at || '').localeCompare(a.created_at || '') },
+          az: { label: 'A–Z', order: (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true }) },
+        };
+        app.innerHTML = `<div class="bills">${head('Review Uploaded Bills')}<div class="title-rule" aria-hidden="true"></div>
+          <div class="list-tools" role="group" aria-label="Sort bills"><span class="filter-label">Sort by</span>
+            ${Object.entries(SORTS).map(([key, s]) => `<button type="button" class="filter-btn" data-sort="${key}" aria-pressed="${key === 'date'}">${esc(s.label)}</button>`).join('')}</div>
+          <div class="bill-list arrive"></div>
           <p class="meta">New bill? <a href="${home}/upload">Upload it</a>.</p></div>`;
-        wireBillMenus(app.querySelector('.bill-list'), member, bills);
+        const list = app.querySelector('.bill-list');
+        const showRows = (key) => {
+          list.innerHTML = [...bills].sort(SORTS[key].order).map((b) => billRowHtml(b, member, base, readOnly)).join('');
+          list.querySelectorAll('.bill-row').forEach((row, i) => row.style.setProperty('--i', i));
+        };
+        showRows('date');
+        if (titleFlight) app.querySelector('.bills').style.setProperty('--lead', '0.75s'); // wait for the title to land
+        landTitle(app.querySelector('.bills h1'));
+        app.querySelector('.list-tools').addEventListener('click', (event) => {
+          const button = event.target.closest('[data-sort]');
+          if (!button || button.getAttribute('aria-pressed') === 'true') return;
+          app.querySelectorAll('[data-sort]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          list.style.setProperty('--lead', '-0.4s'); // the rows slide in again straight away
+          showRows(button.dataset.sort);
+        });
+        wireBillMenus(list, member, bills);
         return;
       }
 
