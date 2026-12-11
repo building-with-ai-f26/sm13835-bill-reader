@@ -39,6 +39,16 @@
     .tag.possible, .tag.mixed { background: var(--warn-bg); color: var(--warn); box-shadow: inset 0 0 0 1px #fedf89; }
     .tag.helps { background: var(--good-bg); color: var(--good); box-shadow: inset 0 0 0 1px #abefc6; }
     blockquote { margin: 10px 0; padding-left: 12px; border-left: 3px solid var(--border); font-size: 14px; color: #374151; }
+    /* Promise alerts: the member's words and the bill's words look different and say whose they are. */
+    .quote-block { margin: 12px 0; padding: 10px 14px 12px; border-radius: 3px; border: 1px solid var(--border); border-left-width: 3px; background: var(--card); }
+    .quote-block blockquote { margin: 0; padding: 0; border: 0; }
+    .quote-block figcaption { margin-top: 6px; }
+    .quote-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .quote-label svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .member-quote { background: var(--accent-soft); border-color: #c9d3e1; border-left-color: var(--accent); }
+    .member-quote .quote-label { color: var(--accent); }
+    .member-quote blockquote { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 17px; line-height: 1.45; color: var(--text); }
+    .bill-quote blockquote { font-size: 14px; color: #374151; }
     .columns, .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; align-items: start; }
     @media (max-width: 860px) { .columns, .card-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
     /* District profile: one card per topic; inside, each fact is a row with the label on the left and
@@ -673,17 +683,28 @@
     // An alert belongs to every issue of the bill sections it cites.
     const alertIssues = (alert, items) => [...new Set(citedItems(alert, items).flatMap((i) => i.issues || []))];
 
-    function alertCard(alert, promise, items) {
+    // A promise alert sets the member's own words against the bill's, so each quote is labeled with whose
+    // words it is: the member's in a tinted serif box with a speech icon, the bill's in a plain box with a
+    // page icon. Icons: Lucide message-square-quote and file-text (ISC license).
+    const QUOTE_ICONS = {
+      member: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 12a2 2 0 0 0 2-2V8H8" /><path d="M14 12a2 2 0 0 0 2-2V8h-2" />',
+      bill: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />',
+    };
+    const quoteLabel = (kind, text) => `<div class="quote-label"><svg viewBox="0 0 24 24" aria-hidden="true">${QUOTE_ICONS[kind]}</svg>${text}</div>`;
+
+    function alertCard(alert, promise, items, member) {
       const cited = citedItems(alert, items);
       const issues = alertIssues(alert, items);
       return `<div class="card alert ${esc(alert.severity)}">
         <span class="tag ${esc(alert.severity)}">${alert.severity === 'direct' ? 'Direct conflict' : 'Possible tension'}</span>
         <h3>${esc(promise.topic)}</h3>
         <p>${esc(alert.explanation)}</p>
-        <blockquote>“${esc(promise.quote)}”
-          <div class="meta">${esc(promise.strength)} · ${esc(promise.source_type)}, ${esc(promise.date)} · ${link(promise.url, 'source')}<br />Scope: ${esc(promise.scope)}</div>
-        </blockquote>
-        ${cited.map((i) => `<blockquote>“${esc(i.bill_quote)}”<div class="meta">Bill text, Sec. ${esc(i.section_id)}, ${esc(i.section_header)}</div></blockquote>`).join('')}
+        <figure class="quote-block member-quote">${quoteLabel('member', `${esc(member.name)} said`)}
+          <blockquote>“${esc(promise.quote)}”</blockquote>
+          <figcaption class="meta">${esc(promise.strength)} · ${esc(promise.source_type)}, ${esc(promise.date)} · ${link(promise.url, 'source')}<br />Scope: ${esc(promise.scope)}</figcaption>
+        </figure>
+        ${cited.map((i) => `<figure class="quote-block bill-quote">${quoteLabel('bill', `Bill text · Sec. ${esc(i.section_id)}, ${esc(i.section_header)}`)}
+          <blockquote>“${esc(i.bill_quote)}”</blockquote></figure>`).join('')}
         ${issues.length ? `<div class="chips">Issues: ${issues.map(esc).join(' · ')}</div>` : ''}
       </div>`;
     }
@@ -808,7 +829,7 @@
         : `None found among the ${c.promises_checked} commitments reviewed. This does not mean no conflict exists.`;
       return `<h2>Promise alerts if you vote yes</h2>
         ${issue && alerts.length ? `<p class="meta">Showing ${alerts.length} of ${all.length} alerts: those citing a section on ${esc(issue)}.</p>` : ''}
-        <div class="card-grid">${alerts.map((a) => alertCard(a, promises.find((p) => p.id === a.promise_id), brief.items)).join('') ||
+        <div class="card-grid">${alerts.map((a) => alertCard(a, promises.find((p) => p.id === a.promise_id), brief.items, member)).join('') ||
           `<div class="card">${empty}</div>`}</div>
         <p class="meta">${c.promises_checked} of ${c.promises_reviewed} commitments checked against the whole bill. A commitment that is not in this set cannot trigger an alert.</p>`;
     }
