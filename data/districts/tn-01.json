@@ -1,0 +1,429 @@
+{
+  "id": "TN-1",
+  "state": "Tennessee",
+  "lines_note": "These figures describe the district's current lines. Tennessee redrew its House districts for the 2026 election, so TN-1 covers different areas from January 3, 2027.",
+  "facts": [
+    {
+      "key": "population",
+      "label": "Total population",
+      "value": 797902,
+      "display": "797,902",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_age",
+      "label": "Median age",
+      "value": 43.9,
+      "display": "43.9 years",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_household_income",
+      "label": "Median household income",
+      "value": 60591,
+      "display": "$60,591",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "avg_household_size",
+      "label": "Average household size",
+      "value": 2.34,
+      "display": "2.34",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_property_tax",
+      "label": "Median annual real estate taxes (owner-occupied homes)",
+      "value": 1023,
+      "display": "$1,023",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "owner_occupied_pct",
+      "label": "Homes that are owner-occupied",
+      "value": 72.4,
+      "display": "72.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "snap_households_pct",
+      "label": "Households receiving SNAP",
+      "value": 11.1,
+      "display": "11.1% (36,951 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicaid_coverage_pct",
+      "label": "Residents with Medicaid or other means-tested coverage",
+      "value": 22.7,
+      "display": "22.7% (179,187 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "poverty_pct",
+      "label": "Residents below the poverty line",
+      "value": 15.9,
+      "display": "15.9%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "seniors_voting_age_pct",
+      "label": "Citizens of voting age who are 65 or older",
+      "value": 27,
+      "display": "27.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "veterans_pct",
+      "label": "Civilian adults who are veterans",
+      "value": 7.8,
+      "display": "7.8% (50,303 veterans)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_white_pct",
+      "label": "White, non-Hispanic",
+      "value": 87.8,
+      "display": "87.8%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_asian_pct",
+      "label": "Asian, non-Hispanic",
+      "value": 0.8,
+      "display": "0.8%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_black_pct",
+      "label": "Black, non-Hispanic",
+      "value": 2,
+      "display": "2.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_hispanic_pct",
+      "label": "Hispanic or Latino, any race",
+      "value": 5.6,
+      "display": "5.6%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_management_pct",
+      "label": "Workers in management, business, science and arts",
+      "value": 32.4,
+      "display": "32.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_service_pct",
+      "label": "Workers in service occupations",
+      "value": 18.9,
+      "display": "18.9%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_sales_office_pct",
+      "label": "Workers in sales and office occupations",
+      "value": 22.1,
+      "display": "22.1%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_construction_pct",
+      "label": "Workers in construction and maintenance",
+      "value": 9.4,
+      "display": "9.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_production_pct",
+      "label": "Workers in production and transportation",
+      "value": 17.2,
+      "display": "17.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_transit_pct",
+      "label": "Commuters using public transit",
+      "value": 0.2,
+      "display": "0.2% (614 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_rail_pct",
+      "label": "Commuters using commuter rail",
+      "value": 0,
+      "display": "0.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "work_from_home_pct",
+      "label": "Workers who work from home",
+      "value": 9.3,
+      "display": "9.3%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "foreign_born_pct",
+      "label": "Residents born outside the U.S.",
+      "value": 4.1,
+      "display": "4.1% (32,798 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "noncitizen_pct",
+      "label": "Residents who are not U.S. citizens",
+      "value": 2.6,
+      "display": "2.6% (21,040 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "other_language_pct",
+      "label": "Residents 5 and older who speak a language other than English at home",
+      "value": 5.5,
+      "display": "5.5% (41,444 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "limited_english_pct",
+      "label": "Residents 5 and older who speak English less than \"very well\"",
+      "value": 2.4,
+      "display": "2.4% (18,546 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "social_security_households_pct",
+      "label": "Households receiving Social Security",
+      "value": 40.2,
+      "display": "40.2% (134,347 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicare_coverage_pct",
+      "label": "Residents with Medicare coverage",
+      "value": 24.7,
+      "display": "24.7% (194,513 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "uninsured_pct",
+      "label": "Residents without health insurance",
+      "value": 10.9,
+      "display": "10.9% (85,802 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "bachelors_pct",
+      "label": "Adults 25 and older with a bachelor's degree or higher",
+      "value": 23.5,
+      "display": "23.5% (135,936 adults)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "unemployment_pct",
+      "label": "Unemployment rate (civilian labor force)",
+      "value": 3.8,
+      "display": "3.8%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_home_value",
+      "label": "Median home value (owner-occupied)",
+      "value": 255800,
+      "display": "$255,800",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_gross_rent",
+      "label": "Median gross rent",
+      "value": 960,
+      "display": "$960 a month",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "student_debt_pct",
+      "label": "Residents with student loan debt (estimate)",
+      "value": 9.7,
+      "display": "9.7%",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population; covers the 97% of residents in counties Urban reports"
+    },
+    {
+      "key": "student_debt_median",
+      "label": "Typical student loan balance, among borrowers (estimate)",
+      "value": 21600,
+      "display": "$21,600",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population; covers the 97% of residents in counties Urban reports"
+    },
+    {
+      "key": "student_debt_behind_pct",
+      "label": "Student loan borrowers behind on payments (estimate)",
+      "value": 15.8,
+      "display": "15.8%",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population; covers the 97% of residents in counties Urban reports"
+    },
+    {
+      "key": "margin_2024",
+      "label": "2024 House race margin",
+      "value": -58.7,
+      "display": "Harshbarger (R) +58.7 points",
+      "source": "MIT Election Lab, U.S. House 1976-2024"
+    },
+    {
+      "key": "turnout_2024",
+      "label": "2024 House votes as a share of citizens of voting age",
+      "value": 52.4,
+      "display": "52.4% (330,199 votes)",
+      "source": "MIT Election Lab, U.S. House 1976-2024; ACS 2024 citizen voting-age population"
+    }
+  ],
+  "elections": [
+    {
+      "year": 2006,
+      "dem": "Rick Trent",
+      "dem_votes": 65538,
+      "rep": "David Davis",
+      "rep_votes": 108336,
+      "other_votes": 3404,
+      "total_votes": 177278,
+      "dem_pct": 37,
+      "rep_pct": 61.1,
+      "margin_pts": -24.1,
+      "new_lines": false
+    },
+    {
+      "year": 2008,
+      "dem": "Rob Russell",
+      "dem_votes": 57525,
+      "rep": "Phil Roe",
+      "rep_votes": 168343,
+      "other_votes": 8513,
+      "total_votes": 234381,
+      "dem_pct": 24.5,
+      "rep_pct": 71.8,
+      "margin_pts": -47.3,
+      "new_lines": false
+    },
+    {
+      "year": 2010,
+      "dem": "Michael Edward Clark",
+      "dem_votes": 26045,
+      "rep": "David P. Roe",
+      "rep_votes": 123006,
+      "other_votes": 3110,
+      "total_votes": 152161,
+      "dem_pct": 17.1,
+      "rep_pct": 80.8,
+      "margin_pts": -63.7,
+      "new_lines": false
+    },
+    {
+      "year": 2012,
+      "dem": "Alan Woodruff",
+      "dem_votes": 47663,
+      "rep": "David P. Roe",
+      "rep_votes": 182252,
+      "other_votes": 9757,
+      "total_votes": 239672,
+      "dem_pct": 19.9,
+      "rep_pct": 76,
+      "margin_pts": -56.1,
+      "new_lines": true
+    },
+    {
+      "year": 2014,
+      "dem": null,
+      "dem_votes": 0,
+      "rep": "David P. Roe",
+      "rep_votes": 115533,
+      "other_votes": 23937,
+      "total_votes": 139470,
+      "dem_pct": 0,
+      "rep_pct": 82.8,
+      "margin_pts": -82.8,
+      "new_lines": false
+    },
+    {
+      "year": 2016,
+      "dem": "Alan Bohms",
+      "dem_votes": 39024,
+      "rep": "David P. Roe",
+      "rep_votes": 198293,
+      "other_votes": 15708,
+      "total_votes": 253025,
+      "dem_pct": 15.4,
+      "rep_pct": 78.4,
+      "margin_pts": -63,
+      "new_lines": false
+    },
+    {
+      "year": 2018,
+      "dem": "Marty Olsen",
+      "dem_votes": 47138,
+      "rep": "Phil Roe",
+      "rep_votes": 172835,
+      "other_votes": 4309,
+      "total_votes": 224282,
+      "dem_pct": 21,
+      "rep_pct": 77.1,
+      "margin_pts": -56.1,
+      "new_lines": false
+    },
+    {
+      "year": 2020,
+      "dem": "Blair Walsingham",
+      "dem_votes": 68617,
+      "rep": "Diana Harshbarger",
+      "rep_votes": 228181,
+      "other_votes": 8625,
+      "total_votes": 305423,
+      "dem_pct": 22.5,
+      "rep_pct": 74.7,
+      "margin_pts": -52.2,
+      "new_lines": false
+    },
+    {
+      "year": 2022,
+      "dem": "Cameron Parsons",
+      "dem_votes": 37049,
+      "rep": "Diana Harshbarger",
+      "rep_votes": 147241,
+      "other_votes": 3713,
+      "total_votes": 188003,
+      "dem_pct": 19.7,
+      "rep_pct": 78.3,
+      "margin_pts": -58.6,
+      "new_lines": true
+    },
+    {
+      "year": 2024,
+      "dem": "Kevin Jenkins",
+      "dem_votes": 64021,
+      "rep": "Diana Harshbarger",
+      "rep_votes": 257825,
+      "other_votes": 8353,
+      "total_votes": 330199,
+      "dem_pct": 19.4,
+      "rep_pct": 78.1,
+      "margin_pts": -58.7,
+      "new_lines": false
+    }
+  ],
+  "infrastructure": [],
+  "sources": [
+    {
+      "name": "Census ACS 2024 1-year, via Census Reporter",
+      "url": "https://censusreporter.org/profiles/50000US4701/"
+    },
+    {
+      "name": "MIT Election Lab, U.S. House 1976-2024 (CC0), general elections 2006-2024",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2"
+    },
+    {
+      "name": "Urban Institute, Debt in America (student debt, credit data Aug. 2026), weighted to the district with Census tract populations",
+      "url": "https://apps.urban.org/features/debt-interactive-map/"
+    }
+  ],
+  "built_by": "scripts/build-districts.js",
+  "built": "2026-12-15"
+}

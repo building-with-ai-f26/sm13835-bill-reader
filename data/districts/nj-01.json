@@ -54,8 +54,8 @@
     {
       "key": "medicaid_coverage_pct",
       "label": "Residents with Medicaid or other means-tested coverage",
-      "value": 14.7,
-      "display": "14.7% (114,272 people)",
+      "value": 20.7,
+      "display": "20.7% (160,907 people)",
       "source": "ACS 2024 1-year estimates"
     },
     {
@@ -408,7 +408,7 @@
     },
     {
       "year": 2014,
-      "dem": ". Norcross",
+      "dem": "Donald W. Norcross",
       "dem_votes": 93315,
       "rep": "Garry W. Cobb",
       "rep_votes": 64073,

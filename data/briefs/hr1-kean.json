@@ -178,7 +178,7 @@
       "importance": 6,
       "headline": "Caps extra Medicaid payments to hospitals, shrinking them over time",
       "plain_english": "Some states pay hospitals and other providers extra Medicaid money on top of regular rates. This section caps those payments at 100% of the Medicare rate in states that have expanded Medicaid, which includes New Jersey. Non-expansion states get a higher 110% cap. Existing payments are grandfathered at first, then cut by 10 percentage points each year starting in 2028 until they reach the cap, which could reduce what local hospitals and nursing homes receive for Medicaid patients.",
-      "who_in_district": "Local hospitals, nursing homes and the roughly 41,192 residents on Medicaid or similar coverage are most exposed, and the district's large senior population may feel any strain on nursing and hospital care.",
+      "who_in_district": "Local hospitals, nursing homes and the roughly 66,878 residents on Medicaid or similar coverage are most exposed, and the district's large senior population may feel any strain on nursing and hospital care.",
       "district_facts": [
         "medicaid_coverage_pct",
         "seniors_voting_age_pct",
@@ -420,7 +420,7 @@
       "importance": 4,
       "headline": "Limits state Medicaid provider taxes that charge Medicaid-heavy providers more",
       "plain_english": "The section bars states from taxing hospitals, nursing homes, or other providers at higher rates because they serve more Medicaid patients, or from taxing Medicaid business more heavily than non-Medicaid business. Taxes like that would no longer count as acceptable for federal Medicaid matching purposes. States may get up to 3 fiscal years to adjust. The section doesn't say how New Jersey's taxes would be affected, so any effect on local hospitals and nursing homes depends on how the state's current taxes are built.",
-      "who_in_district": "Local hospitals, nursing homes, and the roughly 41,192 residents on Medicaid or similar coverage could be affected if New Jersey has to restructure its provider taxes and that changes the money available to providers.",
+      "who_in_district": "Local hospitals, nursing homes, and the roughly 66,878 residents on Medicaid or similar coverage could be affected if New Jersey has to restructure its provider taxes and that changes the money available to providers.",
       "district_facts": [
         "medicaid_coverage_pct",
         "seniors_voting_age_pct",
@@ -439,7 +439,7 @@
       "importance": 4,
       "headline": "Pauses Biden-era Medicaid enrollment simplification rules through 2034",
       "plain_english": "The section blocks the federal government from putting into effect parts of a 2024 rule that made it easier to apply for and stay enrolled in Medicaid, CHIP, and the Basic Health Program. These parts stay on hold until September 30, 2034. Fewer eligible people may be enrolled, and the paperwork burden on states stays as it is.",
-      "who_in_district": "Roughly 41,192 residents on Medicaid or similar coverage, plus the families, hospitals, and nursing homes that depend on them, are the people most likely to notice any change.",
+      "who_in_district": "Roughly 66,878 residents on Medicaid or similar coverage, plus the families, hospitals, and nursing homes that depend on them, are the people most likely to notice any change.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -459,7 +459,7 @@
       "importance": 4,
       "headline": "Medicaid expansion adults must renew coverage every six months starting 2027",
       "plain_english": "Adults covered through Medicaid expansion would have to prove they still qualify twice a year instead of once. More paperwork means some people who still qualify may lose coverage because of missed notices or forms. The bill does not say how many people in the district this would affect.",
-      "who_in_district": "Low-income working-age adults on expansion Medicaid, a small group in a district where 5.3% of residents (41,192 people) have Medicaid or other means-tested coverage.",
+      "who_in_district": "Low-income working-age adults on expansion Medicaid, a small group in a district where 8.5% of residents (66,878 people) have Medicaid or other means-tested coverage.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -479,7 +479,7 @@
       "importance": 4,
       "headline": "Shorter back-coverage window for new Medicaid enrollees leaves some medical bills uncovered",
       "plain_english": "Today Medicaid can pay for care received up to three months before someone applies. For applications made after 2026, that drops to one month for people covered under the Affordable Care Act's Medicaid expansion and two months for everyone else, with a two-month limit for CHIP too. Residents who sign up late, such as after a sudden illness or hospital stay, could be left with bills Medicaid would once have paid. Hospitals and nursing homes could also absorb more unpaid care.",
-      "who_in_district": "The roughly 41,192 residents on Medicaid or similar coverage, and low-income families or seniors who apply only after an emergency or nursing home stay, would be most affected.",
+      "who_in_district": "The roughly 66,878 residents on Medicaid or similar coverage, and low-income families or seniors who apply only after an emergency or nursing home stay, would be most affected.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -520,7 +520,7 @@
       "importance": 4,
       "headline": "Federal Medicaid and CHIP money cut off for many lawfully present immigrants",
       "plain_english": "Starting October 1, 2026, the federal government would pay a state for Medicaid or CHIP only for U.S. citizens, green card holders, Cuban and Haitian entrants, and residents covered by Compact of Free Association agreements. Lawfully present immigrants in other categories, such as refugees and asylees, would lose federal matching funds. New Jersey would either have to cover them with its own money or drop their coverage. People here illegally are already barred, so this section does not change their status.",
-      "who_in_district": "Lawfully present non-citizens outside the listed groups, and the clinics and hospitals that treat them, would be most affected in a district where 5.3% of residents (41,192 people) have Medicaid or similar coverage.",
+      "who_in_district": "Lawfully present non-citizens outside the listed groups, and the clinics and hospitals that treat them, would be most affected in a district where 8.5% of residents (66,878 people) have Medicaid or similar coverage.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct"
@@ -801,7 +801,7 @@
       "importance": 4,
       "headline": "Medicaid eligibility-error penalties could pressure New Jersey's budget starting in 2030",
       "plain_english": "Starting in fiscal year 2030, the federal government could cut its Medicaid payments to a state when payments made for ineligible people, or without enough information to confirm eligibility, exceed 3% of payments. Limiting waivers and counting missing-paperwork cases make a penalty more likely. That could strain New Jersey's budget, and it could also lead to more paperwork checks that cause eligible people to lose coverage.",
-      "who_in_district": "The roughly 41,192 residents on Medicaid or similar coverage, along with the hospitals and nursing homes that serve them, would be most exposed, though the district's Medicaid share is small.",
+      "who_in_district": "The roughly 66,878 residents on Medicaid or similar coverage, along with the hospitals and nursing homes that serve them, would be most exposed, though the district's Medicaid share is small.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -821,7 +821,7 @@
       "importance": 4,
       "headline": "One-year Medicaid payment ban on certain abortion-providing family planning clinics",
       "plain_english": "For one year after enactment, Medicaid cannot pay certain nonprofit family planning and reproductive health providers that offer abortions beyond the rape, incest and life-endangering exceptions. The ban applies to providers that received more than $800,000 in Medicaid payments in fiscal year 2023. The section does not name any provider, and it gives no data on whether any are in the district. Medicaid patients who use a covered provider would have to go elsewhere for that care, or the provider would have to cover the loss.",
-      "who_in_district": "The people most affected are Medicaid enrollees, about 41,192 residents, who get family planning or reproductive health care from a covered provider, along with any such clinics serving the district.",
+      "who_in_district": "The people most affected are Medicaid enrollees, about 66,878 residents, who get family planning or reproductive health care from a covered provider, along with any such clinics serving the district.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct"
@@ -839,7 +839,7 @@
       "importance": 4,
       "headline": "Medicaid waivers must be cost-neutral to Washington starting 2027",
       "plain_english": "Starting in 2027, CMS can approve, renew, or change a state's Medicaid waiver project only if its chief actuary certifies the project won't raise federal spending. Spending on services a state could already cover under its regular Medicaid plan counts as the baseline, which makes it harder for a waiver to clear the test. Waivers that fail could be blocked or scaled back, while any savings a state achieves would be taken into account in the next approval period.",
-      "who_in_district": "The roughly 41,192 residents on Medicaid or similar coverage, and the hospitals and providers serving them, would be affected only if New Jersey's waiver programs can't meet the cost-neutrality test.",
+      "who_in_district": "The roughly 66,878 residents on Medicaid or similar coverage, and the hospitals and providers serving them, would be affected only if New Jersey's waiver programs can't meet the cost-neutrality test.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -1191,7 +1191,7 @@
       "importance": 3,
       "headline": "Caps federal share of emergency Medicaid for certain immigrants starting October 2026",
       "plain_english": "Starting October 1, 2026, the federal government would pay no more than the state's regular Medicaid share for emergency care given to certain non-citizens. Currently, states that expanded Medicaid, as New Jersey did, can get a higher federal share for this care. Citizens' benefits do not change directly, but New Jersey may have to cover more of these costs or pass them on to hospitals.",
-      "who_in_district": "The most exposed are local hospitals and the state budget, since emergency care for these patients would still be provided but with less federal money behind it; the roughly 5.3% of residents on Medicaid or similar coverage are not directly affected.",
+      "who_in_district": "The most exposed are local hospitals and the state budget, since emergency care for these patients would still be provided but with less federal money behind it; the roughly 8.5% of residents on Medicaid or similar coverage are not directly affected.",
       "district_facts": [
         "medicaid_coverage_pct"
       ],
@@ -1302,7 +1302,7 @@
       "importance": 2,
       "headline": "Medicaid duplicate-enrollment checks start 2027; little direct effect expected in NJ-7",
       "plain_english": "Starting in 2027, states must regularly check enrollees' addresses against sources like the Postal Service change-of-address list and health plan records. By October 2029, states must also use a new federal system to catch people enrolled in Medicaid or CHIP in more than one state, and drop them from a state where they no longer live. Most people are unaffected, though anyone who moves out of state without updating their address could lose coverage in the old state.",
-      "who_in_district": "The roughly 41,192 residents on Medicaid or other means-tested coverage could be affected, mainly those who recently moved or whose address records are out of date, but most should see no change.",
+      "who_in_district": "The roughly 66,878 residents on Medicaid or other means-tested coverage could be affected, mainly those who recently moved or whose address records are out of date, but most should see no change.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",

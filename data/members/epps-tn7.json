@@ -1,0 +1,24 @@
+{
+  "id": "epps-tn7",
+  "name": "Matt Van Epps",
+  "title": "Rep.",
+  "honorific": "Congressman",
+  "party": "R",
+  "district": "TN-7",
+  "congress": "119th",
+  "bioguide_id": "V000139",
+  "note": "Joined the House after the 2025 H.R. 1 roll calls, so has no H.R. 1 votes.",
+  "votes_on_bill": [],
+  "promises": [],
+  "sources": [
+    {
+      "name": "Clerk of the House, roll calls 145 and 190 (2025)",
+      "url": "https://clerk.house.gov/Votes"
+    },
+    {
+      "name": "unitedstates/congress-legislators (public domain)",
+      "url": "https://github.com/unitedstates/congress-legislators"
+    }
+  ],
+  "built_by": "scripts/build-members.js"
+}

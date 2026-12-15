@@ -1,0 +1,429 @@
+{
+  "id": "NY-3",
+  "state": "New York",
+  "lines_note": null,
+  "facts": [
+    {
+      "key": "population",
+      "label": "Total population",
+      "value": 775796,
+      "display": "775,796",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_age",
+      "label": "Median age",
+      "value": 45.1,
+      "display": "45.1 years",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_household_income",
+      "label": "Median household income",
+      "value": 138234,
+      "display": "$138,234",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "avg_household_size",
+      "label": "Average household size",
+      "value": 2.79,
+      "display": "2.79",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_property_tax",
+      "label": "Median annual real estate taxes (owner-occupied homes)",
+      "value": 10000,
+      "display": "$10,000 or more (the Census top bracket)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "owner_occupied_pct",
+      "label": "Homes that are owner-occupied",
+      "value": 79.4,
+      "display": "79.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "snap_households_pct",
+      "label": "Households receiving SNAP",
+      "value": 5.1,
+      "display": "5.1% (13,977 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicaid_coverage_pct",
+      "label": "Residents with Medicaid or other means-tested coverage",
+      "value": 16.2,
+      "display": "16.2% (125,116 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "poverty_pct",
+      "label": "Residents below the poverty line",
+      "value": 6,
+      "display": "6.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "seniors_voting_age_pct",
+      "label": "Citizens of voting age who are 65 or older",
+      "value": 30.2,
+      "display": "30.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "veterans_pct",
+      "label": "Civilian adults who are veterans",
+      "value": 2.8,
+      "display": "2.8% (17,658 veterans)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_white_pct",
+      "label": "White, non-Hispanic",
+      "value": 50.6,
+      "display": "50.6%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_asian_pct",
+      "label": "Asian, non-Hispanic",
+      "value": 25.2,
+      "display": "25.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_black_pct",
+      "label": "Black, non-Hispanic",
+      "value": 4.2,
+      "display": "4.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_hispanic_pct",
+      "label": "Hispanic or Latino, any race",
+      "value": 16.1,
+      "display": "16.1%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_management_pct",
+      "label": "Workers in management, business, science and arts",
+      "value": 55.2,
+      "display": "55.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_service_pct",
+      "label": "Workers in service occupations",
+      "value": 13.4,
+      "display": "13.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_sales_office_pct",
+      "label": "Workers in sales and office occupations",
+      "value": 19,
+      "display": "19.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_construction_pct",
+      "label": "Workers in construction and maintenance",
+      "value": 4.8,
+      "display": "4.8%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_production_pct",
+      "label": "Workers in production and transportation",
+      "value": 7.5,
+      "display": "7.5%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_transit_pct",
+      "label": "Commuters using public transit",
+      "value": 18.4,
+      "display": "18.4% (69,050 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_rail_pct",
+      "label": "Commuters using commuter rail",
+      "value": 9,
+      "display": "9.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "work_from_home_pct",
+      "label": "Workers who work from home",
+      "value": 12.5,
+      "display": "12.5%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "foreign_born_pct",
+      "label": "Residents born outside the U.S.",
+      "value": 29.4,
+      "display": "29.4% (228,355 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "noncitizen_pct",
+      "label": "Residents who are not U.S. citizens",
+      "value": 8.6,
+      "display": "8.6% (67,033 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "other_language_pct",
+      "label": "Residents 5 and older who speak a language other than English at home",
+      "value": 39.5,
+      "display": "39.5% (292,595 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "limited_english_pct",
+      "label": "Residents 5 and older who speak English less than \"very well\"",
+      "value": 16.1,
+      "display": "16.1% (119,754 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "social_security_households_pct",
+      "label": "Households receiving Social Security",
+      "value": 40.1,
+      "display": "40.1% (109,814 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicare_coverage_pct",
+      "label": "Residents with Medicare coverage",
+      "value": 23.4,
+      "display": "23.4% (180,288 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "uninsured_pct",
+      "label": "Residents without health insurance",
+      "value": 3.3,
+      "display": "3.3% (25,287 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "bachelors_pct",
+      "label": "Adults 25 and older with a bachelor's degree or higher",
+      "value": 54.8,
+      "display": "54.8% (309,353 adults)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "unemployment_pct",
+      "label": "Unemployment rate (civilian labor force)",
+      "value": 3.7,
+      "display": "3.7%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_home_value",
+      "label": "Median home value (owner-occupied)",
+      "value": 786200,
+      "display": "$786,200",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_gross_rent",
+      "label": "Median gross rent",
+      "value": 2427,
+      "display": "$2,427 a month",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "student_debt_pct",
+      "label": "Residents with student loan debt (estimate)",
+      "value": 13.7,
+      "display": "13.7%",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population"
+    },
+    {
+      "key": "student_debt_median",
+      "label": "Typical student loan balance, among borrowers (estimate)",
+      "value": 25300,
+      "display": "$25,300",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population"
+    },
+    {
+      "key": "student_debt_behind_pct",
+      "label": "Student loan borrowers behind on payments (estimate)",
+      "value": 12.2,
+      "display": "12.2%",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population"
+    },
+    {
+      "key": "margin_2024",
+      "label": "2024 House race margin",
+      "value": 3.6,
+      "display": "Suozzi (D) +3.6 points",
+      "source": "MIT Election Lab, U.S. House 1976-2024"
+    },
+    {
+      "key": "turnout_2024",
+      "label": "2024 House votes as a share of citizens of voting age",
+      "value": 65.1,
+      "display": "65.1% (363,124 votes)",
+      "source": "MIT Election Lab, U.S. House 1976-2024; ACS 2024 citizen voting-age population"
+    }
+  ],
+  "elections": [
+    {
+      "year": 2006,
+      "dem": "David L. Mejias",
+      "dem_votes": 79843,
+      "rep": "Peter T. King",
+      "rep_votes": 101787,
+      "other_votes": 11289,
+      "total_votes": 192919,
+      "dem_pct": 41.4,
+      "rep_pct": 52.8,
+      "margin_pts": -11.4,
+      "new_lines": false
+    },
+    {
+      "year": 2008,
+      "dem": "Graham E. Long",
+      "dem_votes": 97525,
+      "rep": "Peter T. King",
+      "rep_votes": 172774,
+      "other_votes": 50038,
+      "total_votes": 320337,
+      "dem_pct": 30.4,
+      "rep_pct": 53.9,
+      "margin_pts": -23.5,
+      "new_lines": false
+    },
+    {
+      "year": 2010,
+      "dem": "Howard A. Kudler",
+      "dem_votes": 51346,
+      "rep": "Peter T. King",
+      "rep_votes": 131674,
+      "other_votes": 2748,
+      "total_votes": 185768,
+      "dem_pct": 27.6,
+      "rep_pct": 70.9,
+      "margin_pts": -43.3,
+      "new_lines": false
+    },
+    {
+      "year": 2012,
+      "dem": "Steve Israel",
+      "dem_votes": 157602,
+      "rep": "Stephen A. Labate",
+      "rep_votes": 113021,
+      "other_votes": 35651,
+      "total_votes": 306274,
+      "dem_pct": 51.5,
+      "rep_pct": 36.9,
+      "margin_pts": 14.6,
+      "new_lines": true
+    },
+    {
+      "year": 2014,
+      "dem": "Steve Israel",
+      "dem_votes": 90032,
+      "rep": "Grant M. Lally",
+      "rep_votes": 74269,
+      "other_votes": 6862,
+      "total_votes": 171163,
+      "dem_pct": 52.6,
+      "rep_pct": 43.4,
+      "margin_pts": 9.2,
+      "new_lines": false
+    },
+    {
+      "year": 2016,
+      "dem": "Thomas R. Suozzi",
+      "dem_votes": 171775,
+      "rep": "Jack M. Martins",
+      "rep_votes": 152304,
+      "other_votes": 26887,
+      "total_votes": 350966,
+      "dem_pct": 48.9,
+      "rep_pct": 43.4,
+      "margin_pts": 5.5,
+      "new_lines": false
+    },
+    {
+      "year": 2018,
+      "dem": "Thomas R. Suozzi",
+      "dem_votes": 157456,
+      "rep": "Dan P. Debono",
+      "rep_votes": 109514,
+      "other_votes": 92,
+      "total_votes": 267062,
+      "dem_pct": 59,
+      "rep_pct": 41,
+      "margin_pts": 18,
+      "new_lines": false
+    },
+    {
+      "year": 2020,
+      "dem": "Thomas R. Suozzi",
+      "dem_votes": 208555,
+      "rep": "George Ad Santos",
+      "rep_votes": 161931,
+      "other_votes": 2295,
+      "total_votes": 372781,
+      "dem_pct": 55.9,
+      "rep_pct": 43.4,
+      "margin_pts": 12.5,
+      "new_lines": false
+    },
+    {
+      "year": 2022,
+      "dem": "Robert P. Zimmerman",
+      "dem_votes": 125404,
+      "rep": "George A. D. Santos",
+      "rep_votes": 145824,
+      "other_votes": 103,
+      "total_votes": 271331,
+      "dem_pct": 46.2,
+      "rep_pct": 53.7,
+      "margin_pts": -7.5,
+      "new_lines": true
+    },
+    {
+      "year": 2024,
+      "dem": "Thomas R. Suozzi",
+      "dem_votes": 187651,
+      "rep": "Michael J. Lipetri, Jr.",
+      "rep_votes": 174693,
+      "other_votes": 780,
+      "total_votes": 363124,
+      "dem_pct": 51.7,
+      "rep_pct": 48.1,
+      "margin_pts": 3.6,
+      "new_lines": true
+    }
+  ],
+  "infrastructure": [],
+  "sources": [
+    {
+      "name": "Census ACS 2024 1-year, via Census Reporter",
+      "url": "https://censusreporter.org/profiles/50000US3603/"
+    },
+    {
+      "name": "MIT Election Lab, U.S. House 1976-2024 (CC0), general elections 2006-2024",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2"
+    },
+    {
+      "name": "Urban Institute, Debt in America (student debt, credit data Aug. 2026), weighted to the district with Census tract populations",
+      "url": "https://apps.urban.org/features/debt-interactive-map/"
+    }
+  ],
+  "built_by": "scripts/build-districts.js",
+  "built": "2026-12-15"
+}

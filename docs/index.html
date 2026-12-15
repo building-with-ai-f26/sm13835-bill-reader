@@ -180,11 +180,11 @@
       <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
       <p>
         <strong>Live app (public demo):</strong> <a href="https://sm13835-bill-reader.onrender.com" target="_blank" rel="noopener">sm13835-bill-reader.onrender.com</a>. Works on a phone.
-        Sign in with anything, choose New Jersey, a member and their district, then open H.R. 1 to read that member's brief: bill overview, district impact, promise alerts, district profile and votes.
+        Sign in with anything, choose a state and a member, and open District Info. For a full brief, choose New Jersey, then Josh Gottheimer (NJ-5), then H.R. 1: bill overview, district impact, promise alerts, district profile and votes.
         The public demo is read-only, so it never spends money or saves anything; uploading bills and running new AI analyses work in the local app. Hosted on Render's free plan, so the first visit after a quiet period can take up to a minute to load.
       </p>
       <p>
-        <strong>Current Status (Build 5, December 7, 2026):</strong> Live on Render as a read-only public demo, and a full local app that uploads and analyzes new bills. It covers all 12 New Jersey House members of the 119th Congress, H.R. 1 and any bill a user uploads; the setup map shows every current House member. An independent student project, not affiliated with or endorsed by any member of Congress or their office.
+        <strong>Current Status (December 14, 2026):</strong> Live on Render as a read-only public demo, and a full local app that uploads and analyzes new bills. It covers New Jersey's House delegation and the 303 members in other states who serve in both the 119th and 120th Congress, with H.R. 1 briefs for two New Jersey members and any bill a user uploads; the setup map shows every current House member. An independent student project, not affiliated with or endorsed by any member of Congress or their office.
       </p>
 
       <h3>2-Minute Video</h3>
@@ -287,7 +287,7 @@
 
       <h3>1. Target User & The Job to Be Done</h3>
       <p class="meta"><strong>PRD v5 (final for the course)</strong>, December 7, 2026. v1 (Nov 9): one member, one bill. v2 (Nov 16): all 12 New Jersey districts, uploads of new bills, and a cost estimate and consent step before every AI run. v3 (Nov 23): public commitments from TV appearances, each quote checked word for word and approved by a person. v4 (Nov 30): a 10-input evaluation and warnings in code for suspicious or incomplete files. v5 (Dec 7): a live public demo, launch safety checks and workflow analytics.</p>
-      <p><strong>Who is this for?</strong> Members of the U.S. House and their legislative staff. The app covers all 12 New Jersey House districts of the 119th Congress, and its setup map shows every current House member. No congressional office has tested it yet.</p>
+      <p><strong>Who is this for?</strong> Members of the U.S. House and their legislative staff. The app covers New Jersey's 12 districts and the 303 districts elsewhere whose member returns in the 120th Congress, and its setup map shows every current House member. No congressional office has tested it yet.</p>
       <p><strong>The painful "Before" workflow:</strong> Bills can run to thousands of pages and often reach the floor with little time to read them. Members rely on staff memos and party summaries, and someone has to work out by hand how each provision lands in the district and whether it matches what the member has said publicly.</p>
       <p><strong>The "After" workflow with this product:</strong> The member opens one brief that explains the bill without jargon, ranks the provisions most helpful and most harmful to their district with evidence, and flags any conflict with a public commitment, quoting both the commitment and the bill text.</p>
 
@@ -313,7 +313,7 @@
       <p><strong>Build 4 evidence:</strong> scoring whole briefs against a 4-rule rubric on 10 inputs (5 normal, 3 messy, 2 adversarial) raised the total from 55/80 to 77/80. The brief now warns about planted instructions, missing cover pages and text that stops mid-sentence. It also uses the district's own numbers and explains why a bill doesn't affect the district. Still open: alert sensitivity on a member's own bill, and no small-business data by district. See <a href="#evaluation">Evaluation</a> below.</p>
       <p><strong>How the app works:</strong></p>
       <ol>
-        <li><strong>Sign in and set up.</strong> A prototype sign-in, then the user chooses one of the 12 New Jersey members and the district they represent.</li>
+        <li><strong>Sign in and set up.</strong> A prototype sign-in, then the user chooses a state and one of its members (New Jersey's delegation, or a member returning in the 120th Congress) and the district they represent.</li>
         <li><strong>Choose or upload a bill.</strong> H.R. 1 is preloaded. A new bill can be dropped in as a PDF or Word file. The browser reads its text and splits it into sections, and the file is saved only on this computer.</li>
         <li><strong>Estimate and consent.</strong> The server estimates the cost from the bill's length, sets a hard cap and checks the OpenRouter balance. The user agrees to the cap and to sending the text to OpenRouter and Anthropic.</li>
         <li><strong>Screen.</strong> Claude Haiku reads every section and flags the ones that matter for this district.</li>
@@ -340,7 +340,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-label">Sponsor Call (Week 6)</div>
-          <div class="stat-value"><strong>Continue.</strong> Read the <a href="https://github.com/building-with-ai-f26/sm13835-bill-reader/blob/main/SPONSOR_MEMO.md">Sponsor Memo</a>: what it needs, its fixed and variable costs, and the next 3 months.</div>
+          <div class="stat-value"><strong>Continue.</strong> Read the <a href="https://github.com/building-with-ai-f26/sm13835-bill-reader/blob/main/Mueller_SPONSOR_MEMO.md">Sponsor Memo</a>: what it needs, its fixed and variable costs, and the next 3 months.</div>
         </div>
       </div>
 
@@ -519,6 +519,15 @@
           <li><strong>Final polish:</strong> a quieter "briefing" look (serif headings, a paper background, flat ruled panels) with the liquid glass tab bar kept. Analysis progress shows four steps and a live log. Deleting an upload now removes it from the list, kept in a recovery folder. The Upload New Bill box's title grows into the next page's heading, and the home page boxes were rearranged.</li>
           <li><strong>2-Minute Video:</strong> in the <a href="#live-demo">Product Showcase</a>.</li>
           <li><strong>Cost & time this week:</strong> $0.78 OpenRouter, excluding coding agent ($8.34 total), and $0 hosting on Render's free plan · 13 hours for Builds 4 and 5 together</li>
+        </ul>
+      </div>
+      <div class="log-entry">
+        <h3>Week 6 · Beyond New Jersey: Every Returning Member (Dec 14)</h3>
+        <ul>
+          <li><strong>What shipped:</strong> Bill Reader now opens for the 303 voting members who serve in the 119th Congress and won re-election to the same district in the 120th, in 47 states, alongside New Jersey's delegation. Each has the same pages as the New Jersey members: a home page with their state map, District Info (Census facts, student-loan estimates, House elections from 2006 to 2024, the 2024 margin and turnout), H.R. 1 votes from the Clerk's roll calls and a Media Panel that starts empty. Party colours follow the same rule everywhere. Small city districts zoom in on the map. Districts in the nine states that redrew their lines for 2026 say the figures describe today's lines. H.R. 1 is now listed only for members with a saved brief; everyone else starts with "No bills yet".</li>
+          <li><strong>Data checks:</strong> the new Census formulas reproduce every New Jersey figure exactly except Medicaid, where the New Jersey files were low; those and seven wrong New Jersey election rows (for example NJ-10 in 2018 and 2024) were corrected from the sources, and the two saved H.R. 1 briefs were updated to the corrected Medicaid numbers. Two public copies of MIT Election Lab's results were compared race by race before use, which caught a 1,000,000-vote typo (Maine-2, 2022) and garbled accented names.</li>
+          <li><strong>What broke / changed in PRD:</strong> MIT's dataset asks for an email before download, so public copies were used and cross-checked. Census Reporter rate-limited the first run and has no 1-year commuting or language figures for AL-4 (the 5-year figures stand in, labelled). Left out for now: the 10 re-elected members whose district number changes in January, the 3 delegates, and party registration outside New Jersey. Freshmen are added after January 3, once the House publishes their IDs and portraits.</li>
+          <li><strong>Cost & time this week:</strong> $0 OpenRouter (public data only, no AI runs)</li>
         </ul>
       </div>
     </section>

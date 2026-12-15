@@ -219,7 +219,7 @@
       "importance": 7,
       "headline": "Medicaid work requirements could cost some district adults their coverage",
       "plain_english": "Starting around January 2027, adults 19-64 in the Medicaid expansion group must show 80 hours a month of work, community service, job programs, or school, or meet an income test, or they can lose coverage. Many people are exempt, including parents of children 13 and under, people who are medically frail, and people already meeting SNAP work rules. Others could be dropped over paperwork or verification problems even if they qualify.",
-      "who_in_district": "Low-income working-age adults on Medicaid, part of the 8.1% of residents (63,942 people) with Medicaid or other means-tested coverage, would face new reporting rules and some risk of losing coverage.",
+      "who_in_district": "Low-income working-age adults on Medicaid, part of the 11.8% of residents (92,531 people) with Medicaid or other means-tested coverage, would face new reporting rules and some risk of losing coverage.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -321,7 +321,7 @@
       "importance": 6,
       "headline": "Medicaid expansion adults must reverify eligibility every six months, not yearly",
       "plain_english": "Starting with redeterminations scheduled after 2026, New Jersey must recheck eligibility every 6 months for adults covered under the Medicaid expansion. More frequent paperwork means some people who are still eligible may lose coverage because they miss a notice or can't submit documents in time. The section also gives $75,000,000 to federal Medicaid officials to carry out the change.",
-      "who_in_district": "Low-income adults in the district's roughly 63,942 residents on Medicaid or other means-tested coverage, a share of whom are expansion adults, would face twice-yearly renewals.",
+      "who_in_district": "Low-income adults in the district's roughly 92,531 residents on Medicaid or other means-tested coverage, a share of whom are expansion adults, would face twice-yearly renewals.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -341,7 +341,7 @@
       "importance": 6,
       "headline": "Caps extra Medicaid hospital payments, phased down over time for existing ones",
       "plain_english": "The bill limits the extra payments states direct to hospitals through Medicaid managed care plans. States that cover the expansion population (adults with low incomes) are capped at 100 percent of Medicare rates, and other states at 110 percent. Payments already approved before May 1, 2025 are kept at first, then cut by 10 percentage points a year starting in 2028 until they reach the cap. This could squeeze hospital finances over time, but the section does not say how much any hospital would lose.",
-      "who_in_district": "Medicaid enrollees (8.1% of residents, 63,942 people) and the local hospitals that serve them are most exposed, while the district's higher-income majority is affected only indirectly.",
+      "who_in_district": "Medicaid enrollees (11.8% of residents, 92,531 people) and the local hospitals that serve them are most exposed, while the district's higher-income majority is affected only indirectly.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -361,7 +361,7 @@
       "importance": 6,
       "headline": "Caps and phases down state health-care taxes that help fund Medicaid",
       "plain_english": "States like New Jersey that expanded Medicaid currently can tax hospitals and other providers up to 6% of their patient revenue to help pay for Medicaid. Starting in fiscal year 2028, that ceiling drops by half a point a year to 3.5% in 2032, and states cannot add new taxes or raise existing ones. Nursing home and similar facility taxes are kept at their current level. With less of this money available, the state may have to cut Medicaid spending, including payments to providers, or find other money.",
-      "who_in_district": "The 63,942 residents on Medicaid or other means-tested coverage, and the hospitals and other providers that serve them, are most exposed to any state cuts or funding gaps.",
+      "who_in_district": "The 92,531 residents on Medicaid or other means-tested coverage, and the hospitals and other providers that serve them, are most exposed to any state cuts or funding gaps.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -621,7 +621,7 @@
       "importance": 5,
       "headline": "Pauses Medicaid and CHIP sign-up simplification rules through 2034",
       "plain_english": "The section blocks the federal government from putting into effect parts of a 2024 rule that made it easier to enroll in and renew Medicaid, CHIP, and the Basic Health Program. The pause runs from enactment until September 30, 2034. Eligible people could face more paperwork and be more likely to lose coverage at renewal.",
-      "who_in_district": "The roughly 63,942 residents on Medicaid or other means-tested coverage, along with low-income families with children and seniors who depend on those programs, would be most affected.",
+      "who_in_district": "The roughly 92,531 residents on Medicaid or other means-tested coverage, along with low-income families with children and seniors who depend on those programs, would be most affected.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -738,7 +738,7 @@
       "importance": 4,
       "headline": "Medicaid expansion adults above poverty line face required copays starting 2028",
       "plain_english": "Starting October 1, 2028, states must charge copays to expansion adults with incomes above the poverty line, up to $35 per service. Primary care, mental health, substance use care, and community health center visits are exempt. Total cost sharing is capped at 5 percent of family income, and providers may refuse care if the copay isn't paid.",
-      "who_in_district": "Working-age adults in the district's Medicaid population (63,942 people on Medicaid or other means-tested coverage) with incomes just above the poverty line would face new out-of-pocket costs.",
+      "who_in_district": "Working-age adults in the district's Medicaid population (92,531 people on Medicaid or other means-tested coverage) with incomes just above the poverty line would face new out-of-pocket costs.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -1004,7 +1004,7 @@
       "importance": 4,
       "headline": "Shortens Medicaid retroactive coverage, leaving some new enrollees with unpaid bills",
       "plain_english": "Today Medicaid can cover medical bills from up to three months before someone applies. This section cuts that to one month for people covered under the expansion (adults who qualify mainly because of income), and to two months for everyone else. People who sign up late, such as after a sudden hospital stay, could be left with bills from the earlier months. The change applies to applications made after 2026, and the CHIP (children's health insurance) rules are cut to two months as well.",
-      "who_in_district": "The roughly 63,942 residents on Medicaid or other means-tested coverage, plus the hospitals and providers that treat patients who apply for Medicaid after care has already been delivered.",
+      "who_in_district": "The roughly 92,531 residents on Medicaid or other means-tested coverage, plus the hospitals and providers that treat patients who apply for Medicaid after care has already been delivered.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",
@@ -1024,7 +1024,7 @@
       "importance": 4,
       "headline": "One-year Medicaid funding ban on Planned Parenthood-type providers",
       "plain_english": "For one year, federal Medicaid money cannot pay certain nonprofit family planning providers that perform abortions beyond rape, incest, or life-threatening cases. The ban covers large providers that received over $800,000 in Medicaid payments in fiscal year 2023. Medicaid patients who use these clinics would need to go elsewhere or pay on their own.",
-      "who_in_district": "Medicaid enrollees in the district, about 63,942 people on Medicaid or other means-tested coverage, who use these clinics for family planning and related care.",
+      "who_in_district": "Medicaid enrollees in the district, about 92,531 people on Medicaid or other means-tested coverage, who use these clinics for family planning and related care.",
       "district_facts": [
         "medicaid_coverage_pct",
         "poverty_pct",

@@ -315,7 +315,27 @@
     @media (max-width: 480px) { .state-button .state-name { font-size: 24px; } .state-list .state-name { font-size: 19px; } }
     @media (prefers-reduced-motion: reduce) { .state-chevron, .state-button { transition: none; } }
     .member-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-    @media (max-width: 480px) { .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .member-grid .member-box img, .member-grid .member-box-photo { width: 84px; height: 84px; } .member-grid .member-box-name { font-size: 14px; } }
+    /* Phones keep 3 across (the 3 x 3 page), with smaller photos and text. */
+    @media (max-width: 480px) { .member-grid { gap: 8px; } .member-box { padding: 6px; gap: 3px; border-radius: 10px; } .member-grid .member-box img, .member-grid .member-box-photo { width: 48px; height: 48px; }
+      .member-grid .member-box-district { font-size: 11px; } .member-grid .member-box-name, .member-grid .member-box-name.long { font-size: 11px; } }
+    /* Members are shown 9 at a time (3 rows of 3); the arrows above the grid move between pages. */
+    /* Above the grid, so the arrows are in view without scrolling: the count on the left, arrows on the right. */
+    .member-pager { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; }
+    .member-pager .pager-count { margin-right: auto; }
+    .member-pager[hidden] { display: none; }
+    .pager-btn { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--border); border-radius: 50%;
+      background: var(--card); color: var(--text); cursor: pointer; transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s ease; }
+    .pager-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (hover: hover) and (pointer: fine) { .pager-btn:not(:disabled):hover { transform: translateY(-1px); border-color: var(--accent); } }
+    .pager-btn:not(:disabled):active { transform: scale(0.985); transition-duration: 0.09s; }
+    .pager-btn:disabled { opacity: 0.35; cursor: default; }
+    .pager-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pager-count { margin: 0; font-variant-numeric: tabular-nums; }
+    .member-box.from-right, .member-box.from-left { animation: member-in-right 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 25ms) backwards; }
+    .member-box.from-left { animation-name: member-in-left; }
+    @keyframes member-in-right { from { opacity: 0; transform: translateX(12px); } }
+    @keyframes member-in-left { from { opacity: 0; transform: translateX(-12px); } }
+    @media (prefers-reduced-motion: reduce) { .member-box.from-right, .member-box.from-left { animation: none; } .pager-btn { transition: none; } }
     .member-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; aspect-ratio: 1;
       padding: 10px; border: 1px solid var(--border); border-radius: 14px; color: var(--text); text-decoration: none; text-align: center;
       transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.15s ease, box-shadow 0.15s ease; }
@@ -333,7 +353,8 @@
     .member-box img, .member-box-photo { width: 60px; height: 60px; flex: none; border-radius: 50%; object-fit: cover; background: #e4e7ec; box-shadow: 0 0 0 2px #fff; }
     .member-box-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
     .member-grid .member-box-name.long { font-size: 12px; } /* e.g. Debbie Wasserman Schultz: stays on two lines */
-    .member-key { grid-column: 1 / -1; margin: 4px 0 0; }
+    .member-key { margin: 10px 0 0; }
+    .member-key:empty { display: none; }
     @media (prefers-reduced-motion: reduce) { .member-box { transition: none; } }
     .us-map { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; }
     .us-map-card figcaption { margin-top: 8px; }
@@ -489,6 +510,9 @@
       animation: fade-in 0.35s ease-out calc(var(--lead, 0s) + 0.3s) backwards; }
     .list-tools .filter-label { margin: 0 4px 0 0; }
     .bill-list.arrive { overflow-x: clip; border-top: 1px solid var(--border); }
+    .bill-list.arrive:empty { border-top: 0; }
+    .card.list-empty { margin-top: 18px; animation: fade-in 0.35s ease-out calc(var(--lead, 0s) + 0.3s) backwards; }
+    @media (prefers-reduced-motion: reduce) { .list-empty { animation: none; } }
     .bill-list.arrive .bill-row { animation: slide-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
       animation-delay: calc(var(--lead, 0s) + 0.4s + var(--i, 0) * 0.07s); }
     @media (prefers-reduced-motion: reduce) { .title-rule, .list-tools, .bill-list.arrive .bill-row { animation: none; } }
@@ -1002,20 +1026,23 @@
           <td>${esc(e.rep || 'No candidate')}</td><td class="num">${e.rep ? e.rep_pct + '%' : '—'}</td><td class="num">${e.total_votes.toLocaleString()}</td>
           <td class="num">D ${sign(e.margin_pts)}</td><td class="num">${change === '' ? '' : (e.new_lines ? 'n/a' : sign(Number(change)))}</td></tr>`;
       }).join('');
+      // Races the Democrat/Republican columns can't show (two candidates of one party), said under the table.
+      const raceNotes = district.elections.filter((e) => e.note).map((e) => `<p class="meta">${e.year}: ${esc(e.note)}</p>`).join('');
       // The election results are one more closed box, like the fact topics.
       const elections = `<details class="card fact-group elections-group"><summary><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18" /><path d="M6 20v-6" /><path d="M11 20V8" /><path d="M16 20v-9" /><path d="M21 20V5" /></svg>House Elections, 2006–2024</h3>
           <svg class="fact-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
         <div class="elections-body"><div class="scroll"><table><thead><tr><th>Year</th><th>Democrat</th><th class="num">%</th><th>Republican</th><th class="num">%</th>
           <th class="num">Total votes</th><th class="num">Margin</th><th class="num">Change</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="meta">District lines were redrawn for 2012 and 2022, so changes across those years are not like-for-like and are not calculated.</p></div></details>`;
+        ${raceNotes}<p class="meta">District lines were redrawn in the years marked "new lines", so changes across those years are not like-for-like and are not calculated.</p></div></details>`;
       const profile = `<h2>District profile: ${esc(district.id)}</h2>
+        ${district.lines_note ? `<div class="card notice">${esc(district.lines_note)}</div>` : ''}
         ${factGroupsHtml(district.facts)}
         ${elections}
         <p class="meta">Sources: ${district.sources.map((s) => link(s.url, s.name)).join(' · ')}</p>`;
       // District Info page: a large map on the left (from the U.S. map data, so the home map can fly
       // onto it), the boxes stacked one per row on the right. The brief's tab keeps the small map on top.
       const bigMap = usmap && mapBackdrop(usmap, member, 'district-map', `Map of ${member.district.split('-')[0]} with ${district.id} highlighted`);
-      if (!bigMap) return `${mapHtml(map, member, district)}${profile}`;
+      if (!bigMap) return `${map ? mapHtml(map, member, district) : ''}${profile}`;
       return `<div class="district-page">
         <div class="district-map-col"><div class="district-map-card">${bigMap}
           <div class="map-text"><strong>${esc(district.id)}</strong><p>${esc(memberLabel(member))}</p>
@@ -1039,7 +1066,7 @@
       if (tab === 'overview') return overviewHtml(data);
       if (tab === 'impact') return `${incompleteHtml(data.brief)}${filterHtml(data.brief, '')}<div id="findings">${findingsHtml(data, '')}</div>`;
       if (tab === 'promises') return `${filterHtml(data.brief, '')}<div id="alerts">${alertsHtml(data, '')}</div>`;
-      if (tab === 'district') return districtProfileHtml(data);
+      if (tab === 'district') return districtProfileHtml(data, data.map ? null : data.usmap); // NJ has its own small map
       return votesHtml(data);
     }
 
@@ -1048,10 +1075,11 @@
     function mapHtml(map, member, district) {
       const party = { D: ['dem', 'Democrat'], R: ['rep', 'Republican'] }[member.party] || ['ind', 'Independent'];
       const current = map.districts.find((d) => d.id === district.id);
+      if (!current) return '';
       const others = map.districts.filter((d) => d !== current);
       const path = (d, cls) => `<path class="${cls}" d="${esc(d.path)}"><title>${esc(d.id)}</title></path>`;
       return `<div class="card map-card">
-        <svg viewBox="${esc(map.viewBox)}" role="img" aria-label="Map of New Jersey with ${esc(district.id)} highlighted">
+        <svg viewBox="${esc(map.viewBox)}" role="img" aria-label="Map of ${esc(district.state)} with ${esc(district.id)} highlighted">
           <path class="state" d="${esc(map.state_path)}" />
           ${others.map((d) => path(d, 'district')).join('')}
           ${path(current, `district current ${party[0]}`)}
@@ -1374,8 +1402,8 @@
         <div class="kicker">Bill Reader</div>
         <h1>Sign in</h1>
         <p class="meta">Plain-English briefs on House bills, personalized to your district and public commitments.</p>
-        ${readOnly ? `<div class="card notice"><strong>Public demo.</strong> Sign in with anything, choose New Jersey and a member, then open H.R. 1
-          to read their brief. This demo is read-only: uploading bills and running new AI analyses work only in the local app.</div>` : ''}
+        ${readOnly ? `<div class="card notice"><strong>Public demo.</strong> Sign in with anything, then choose a state and a member.
+          Josh Gottheimer (NJ-5) has a saved H.R. 1 brief to read; every member has District Info. This demo is read-only: uploading bills and running new AI analyses work only in the local app.</div>` : ''}
         <div class="card alert possible"><strong>Prototype only.</strong> There is no real sign-in yet. Anything you type is accepted,
           and it is not checked, saved or sent anywhere.</div>
         <form id="login" class="card form" novalidate>
@@ -1398,6 +1426,19 @@
     // the chosen state (shaded light gray) and outlines the chosen district in black.
     const parseBox = (v) => (typeof v === 'string' ? v.split(/\s+/).map(Number) : v);
     // `done` runs once the zoom has finished (never, if another zoom replaces this one first).
+    // The view around a small district (under 6% of its state's size, e.g. New York City's), as
+    // [x, y, width, height] in map units, or null when the whole-state view shows it well enough.
+    // Used by the setup map and the District Info map.
+    function districtCloseUp(usmap, id) {
+      const d = id && usmap && usmap.districts.find((x) => x.id === id);
+      const state = d && usmap.states.find((s) => s.abbr === d.state);
+      if (!state) return null;
+      const side = ([x0, y0, x1, y1]) => Math.max(x1 - x0, y1 - y0);
+      if (side(d.bbox) / side(state.bbox) >= 0.06) return null;
+      const cx = (d.bbox[0] + d.bbox[2]) / 2, cy = (d.bbox[1] + d.bbox[3]) / 2;
+      const size = Math.max(side(state.bbox) * 0.08, side(d.bbox) * 3); // about 50 km across in New York City
+      return [cx - size / 2, cy - size / 2, size, size];
+    }
     function zoomMap(svg, target, done) {
       const from = parseBox(svg.getAttribute('viewBox'));
       const to = parseBox(target);
@@ -1653,11 +1694,16 @@
       const congress = roster && roster.congress ? `${roster.congress}th Congress` : 'House';
       const pendingSeats = (roster && roster.pending_seats) || [];
       const stateOf = (m) => m.district.split('-')[0];
-      // States Bill Reader covers use its own member files (their boxes open briefs); every other
-      // state shows its current House members from the roster, for viewing only.
+      // Members with a Bill Reader file (New Jersey, and every member who serves in both the 119th and the
+      // 120th Congress) have boxes that open their briefs. Every other current member comes from the House
+      // roster and is shown for viewing only (members leaving in January, delegates, and members whose
+      // district number changes), so each state still shows its whole delegation.
+      const filed = new Set(members.map((m) => m.district));
+      const filedIds = new Set(members.map((m) => m.bioguide_id).filter(Boolean));
+      const everyone = [...members.map((m) => ({ ...m, opens: true })),
+        ...house.filter((m) => !filed.has(m.district) && !filedIds.has(m.bioguide_id)).map((m) => ({ ...m, opens: false }))];
       const covered = new Set(members.map(stateOf));
-      const perState = [...members, ...house.filter((m) => !covered.has(m.state))]
-        .reduce((n, m) => ({ ...n, [stateOf(m)]: (n[stateOf(m)] || 0) + 1 }), {});
+      const perState = everyone.reduce((n, m) => ({ ...n, [stateOf(m)]: (n[stateOf(m)] || 0) + 1 }), {});
       const states = usmap ? usmap.states : [{ abbr: 'NJ', name: 'New Jersey' }];
       app.innerHTML = `<div class="setup">
         <div>
@@ -1682,7 +1728,13 @@
             </div>
           </div>
           <p id="member-status" class="meta" aria-live="polite"></p>
+          <div class="member-pager" id="member-pager" hidden>
+            <p class="meta pager-count" id="pager-count" aria-live="polite"></p>
+            <button type="button" class="pager-btn" id="pager-prev" aria-label="Previous members"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
+            <button type="button" class="pager-btn" id="pager-next" aria-label="Next members"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+          </div>
           <div id="member-grid" class="member-grid"></div>
+          <p class="meta member-key" id="member-key"></p>
           <p class="meta"><a href="#/">Sign out</a></p>
         </div>
         ${usmap ? `<figure class="card us-map-card">
@@ -1696,6 +1748,12 @@
       const stateSelect = document.getElementById('state');
       const picker = wireStatePicker(stateSelect, perState);
       const grid = document.getElementById('member-grid');
+      const pager = document.getElementById('member-pager');
+      const pagerCount = document.getElementById('pager-count');
+      const prevBtn = document.getElementById('pager-prev'), nextBtn = document.getElementById('pager-next');
+      const keyLine = document.getElementById('member-key');
+      const PER_PAGE = 9; // 3 rows of 3
+      let paging = null; // the chosen state's pages: { count, page, show(page, direction) }
       const status = document.getElementById('member-status');
       const svg = document.getElementById('us-map');
       const mark = (selector, cls, test) => svg && svg.querySelectorAll(selector).forEach((el) => el.classList.toggle(cls, test(el)));
@@ -1707,18 +1765,14 @@
       // zooms back out to the state for a large district or when the pointer leaves the boxes.
       let closeUp = null; // the zoomed-in view box, or null when showing the whole state
       const viewFor = (id) => {
-        const d = id && usmap && usmap.districts.find((x) => x.id === id);
-        const state = d && usmap.states.find((s) => s.abbr === d.state);
-        if (!state) return null;
-        const side = ([x0, y0, x1, y1]) => Math.max(x1 - x0, y1 - y0);
-        if (side(d.bbox) / side(state.bbox) >= 0.06) return null;
-        const cx = (d.bbox[0] + d.bbox[2]) / 2, cy = (d.bbox[1] + d.bbox[3]) / 2;
+        const box = districtCloseUp(usmap, id);
+        if (!box) return null;
+        const [bx, by, size] = box, cx = bx + size / 2, cy = by + size / 2;
         if (closeUp) {
           const [x, y, w, h] = closeUp;
           if (cx > x + w * 0.2 && cx < x + w * 0.8 && cy > y + h * 0.2 && cy < y + h * 0.8) return closeUp;
         }
-        const size = Math.max(side(state.bbox) * 0.08, side(d.bbox) * 3); // about 50 km across in New York City
-        return [cx - size / 2, cy - size / 2, size, size];
+        return box;
       };
       const outlineDistrict = (id) => {
         const current = svg && svg.querySelector('.us-district.selected');
@@ -1747,9 +1801,10 @@
         const abbr = stateSelect.value;
         const linked = covered.has(abbr);
         const drawn = new Set(usmap ? usmap.district_states || [] : []);
-        const here = (linked ? members.filter((m) => stateOf(m) === abbr) : house.filter((m) => m.state === abbr)).sort((a, b) => seatOf(a) - seatOf(b));
+        const here = everyone.filter((m) => stateOf(m) === abbr).sort((a, b) => seatOf(a) - seatOf(b));
+        const closed = here.filter((m) => !m.opens).length;
         const parties = new Set(here.map((m) => m.party));
-        grid.innerHTML = here.map((m) => {
+        const boxHtml = (m) => {
           const [cls, word] = PARTY[m.party] || ['ind', 'Independent'];
           const yours = signedUp && signedUp.district === m.district;
           const label = `${districtText(m.district)}: ${m.title} ${m.name}, ${word}${yours ? ', your office' : ''}`;
@@ -1760,21 +1815,45 @@
           const inner = `<span class="member-box-district">${esc(districtText(m.district))}</span>
             ${src ? `<img src="${src}" alt="" width="60" height="60" loading="lazy">` : '<span class="member-box-photo" aria-hidden="true"></span>'}
             <span class="member-box-name${m.name.length > 19 ? ' long' : ''}">${esc(m.name)}</span>`;
-          return linked
+          return m.opens
             ? `<a class="member-box ${cls}${yours ? ' yours' : ''}" href="#/bills/${encodeURIComponent(m.id)}/${encodeURIComponent(m.district)}" data-district="${esc(m.district)}" aria-label="${esc(label)}">${inner}</a>`
-            // A state with district lines on the map (DISTRICT_STATES in scripts/build-us-map.js) but no briefs yet:
-            // the box still outlines its district when pointed at or focused, but doesn't open anything.
+            // A member without a Bill Reader file: the box still outlines their district when pointed at or
+            // focused (every state's lines are on the map), but doesn't open anything.
             : drawn.has(abbr)
             ? `<div class="member-box static ${cls}${yours ? ' yours' : ''}" role="group" tabindex="0" data-district="${esc(m.district)}" aria-label="${esc(label)}">${inner}</div>`
             : `<div class="member-box static ${cls}${yours ? ' yours' : ''}" role="group" aria-label="${esc(label)}">${inner}</div>`;
-        }).join('') + (here.length ? `<p class="meta member-key">${[['D', 'Blue: Democrat'], ['R', 'Red: Republican'], ['I', 'Gray: Independent']].filter(([p]) => parties.has(p)).map(([, t]) => t).join(' · ')}</p>` : '');
+        };
+        // Nine boxes a page. Start on the page with the signed-up person's office, if it is in this state.
+        const count = Math.ceil(here.length / PER_PAGE);
+        const showPage = (n, direction = 0) => {
+          paging.page = n;
+          grid.innerHTML = here.slice(n * PER_PAGE, (n + 1) * PER_PAGE).map(boxHtml).join('');
+          // Boxes slide in from the side the person is moving toward.
+          if (direction) grid.querySelectorAll('.member-box').forEach((box, i) => { box.classList.add(direction > 0 ? 'from-right' : 'from-left'); box.style.setProperty('--i', i); });
+          pagerCount.textContent = `${n * PER_PAGE + 1}–${Math.min((n + 1) * PER_PAGE, here.length)} of ${here.length}`;
+          prevBtn.disabled = n === 0;
+          nextBtn.disabled = n === count - 1;
+        };
+        paging = { count, page: 0, show: showPage };
+        grid.style.minHeight = '';
+        const mine = signedUp ? here.findIndex((m) => m.district === signedUp.district) : -1;
+        showPage(mine >= 0 ? Math.floor(mine / PER_PAGE) : 0);
+        pager.hidden = count <= 1;
+        // A last page with fewer boxes keeps the full page's height, so the arrows don't jump.
+        if (count > 1) grid.style.minHeight = `${grid.offsetHeight}px`;
+        keyLine.textContent = here.length ? [['D', 'Blue: Democrat'], ['R', 'Red: Republican'], ['I', 'Gray: Independent']].filter(([p]) => parties.has(p)).map(([, t]) => t).join(' · ') : '';
         const welcome = signedUp && here.some((m) => m.district === signedUp.district) ? `Welcome, ${signedUp.first}. Your office is outlined. ` : '';
+        // Why some boxes don't open: Bill Reader covers members returning in January (plus New Jersey's).
+        const closedNote = closed === 0 ? ''
+          : closed === here.length ? ` Bill Reader covers members who return in January; ${here.length === 1 ? 'this box doesn\'t' : 'these boxes don\'t'} open yet.`
+          : ` ${closed} ${closed === 1 ? 'box' : 'boxes'} for members not returning to the same seat in January ${closed === 1 ? 'doesn\'t' : 'don\'t'} open.`;
+        const yoursOpens = welcome && here.find((m) => m.district === signedUp.district).opens;
         status.textContent = !abbr ? ''
           : !here.length ? 'No House members listed for this state.'
-          : welcome ? `${welcome}${linked ? 'Choose it to open its briefs.' : 'Briefs cover New Jersey for now, so these boxes don\'t open yet.'}`
-          : linked ? `${plural(here.length, 'member')}. Choose one to open their briefs; pointing at one outlines their district on the map.`
-          : drawn.has(abbr) ? `${plural(here.length, 'member')} of the ${congress}. Pointing at one outlines their district on the map. Briefs cover New Jersey for now, so these boxes don't open yet.`
-          : `${plural(here.length, 'member')} of the ${congress}. Briefs cover New Jersey for now, so these boxes don't open yet.`;
+          : welcome ? `${welcome}${yoursOpens ? 'Choose it to open its briefs.' : 'Bill Reader covers members who return in January, so it doesn\'t open yet.'}`
+          : linked ? `${plural(here.length, 'member')}. Choose one to open their briefs; pointing at one outlines their district on the map.${closedNote}`
+          : drawn.has(abbr) ? `${plural(here.length, 'member')} of the ${congress}. Pointing at one outlines their district on the map.${closedNote}`
+          : `${plural(here.length, 'member')} of the ${congress}.${closedNote}`;
         // Seats still undecided (e.g. a runoff) have no box yet; say so rather than leave a silent gap.
         const undecided = pendingSeats.filter((p) => p.state === abbr);
         if (undecided.length) status.textContent += ` ${undecided.map((p) => p.district).join(' and ')}: ${undecided[0].note.toLowerCase()}, so no member is shown yet.`;
@@ -1786,6 +1865,24 @@
         closeUp = null;
         svg.querySelectorAll('.us-district[style]').forEach((p) => { p.style.visibility = ''; });
         zoomMap(svg, state ? boxAround(state.bbox) : usmap.viewBox);
+      });
+      // The arrows (and a swipe on a touch screen) move between pages of members.
+      const turn = (step) => {
+        if (!paging) return;
+        const n = paging.page + step;
+        if (n < 0 || n >= paging.count) return;
+        paging.show(n, step);
+        outlineDistrict(null);
+      };
+      prevBtn.addEventListener('click', () => turn(-1));
+      nextBtn.addEventListener('click', () => turn(1));
+      let swipeX = null;
+      grid.addEventListener('touchstart', (event) => { swipeX = event.touches.length === 1 ? event.touches[0].clientX : null; }, { passive: true });
+      grid.addEventListener('touchend', (event) => {
+        if (swipeX === null) return;
+        const dx = event.changedTouches[0].clientX - swipeX;
+        swipeX = null;
+        if (Math.abs(dx) > 50) turn(dx < 0 ? 1 : -1);
       });
       // Pointing at or tabbing to a box outlines that district; leaving the boxes clears it.
       grid.addEventListener('pointerover', (event) => { const box = event.target.closest('.member-box[data-district]'); if (box) outlineDistrict(box.dataset.district); });
@@ -2105,7 +2202,7 @@
           ${member.honorific ? `<p class="member-welcome" style="--delay:${(nameTiming(member.name).after + 1.2).toFixed(3)}s">Welcome, ${esc(member.honorific)}</p>` : ''}
           <div class="tiles home-tiles">
             ${tile(`${home}/upload`, HOME_ICONS.upload, 'Upload New Bill', readOnly ? 'Local app only' : 'PDF or Word', 'upload-tile')}
-            ${tile(`${home}/list`, HOME_ICONS.list, 'Review Uploaded Bills', `${plural(bills.length, 'bill')} · ${ready} ready`, 'list-tile')}
+            ${tile(`${home}/list`, HOME_ICONS.list, 'Review Uploaded Bills', `${bills.length ? `${plural(bills.length, 'bill')} · ${ready} ready` : 'No bills yet'}`, 'list-tile')}
             ${tile(`${home}/district`, HOME_ICONS.district, 'District Info', member.district, 'district-tile wide-tile')}
             ${tile(`${home}/model`, HOME_ICONS.media, 'Media Panel', 'Commitments & TV', 'wide-tile')}
           </div></div>`;
@@ -2129,10 +2226,14 @@
           az: { label: 'A–Z', order: (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true }) },
         };
         app.innerHTML = `<div class="bills">${head('Review Uploaded Bills')}<div class="title-rule" aria-hidden="true"></div>
-          <div class="list-tools" role="group" aria-label="Sort bills"><span class="filter-label">Sort by</span>
-            ${Object.entries(SORTS).map(([key, s]) => `<button type="button" class="filter-btn" data-sort="${key}" aria-pressed="${key === 'date'}">${esc(s.label)}</button>`).join('')}</div>
+          ${bills.length ? `<div class="list-tools" role="group" aria-label="Sort bills"><span class="filter-label">Sort by</span>
+            ${Object.entries(SORTS).map(([key, s]) => `<button type="button" class="filter-btn" data-sort="${key}" aria-pressed="${key === 'date'}">${esc(s.label)}</button>`).join('')}</div>`
+          // No bills yet (H.R. 1 is listed only for members with a saved H.R. 1 brief): say why and what to do.
+          : `<div class="card notice list-empty"><strong>No bills yet.</strong> ${readOnly
+            ? 'Uploading bills is off in this public demo. To read a finished brief, open Josh Gottheimer (NJ-5) and choose H.R. 1.'
+            : `<a href="${home}/upload">Upload a bill</a> to get a brief for ${esc(member.district)}.`}</div>`}
           <div class="bill-list arrive"></div>
-          <p class="meta">New bill? <a href="${home}/upload">Upload it</a>.</p></div>`;
+          ${bills.length && !readOnly ? `<p class="meta">New bill? <a href="${home}/upload">Upload it</a>.</p>` : ''}</div>`;
         const list = app.querySelector('.bill-list');
         const showRows = (key) => {
           list.innerHTML = [...bills].sort(SORTS[key].order).map((b) => billRowHtml(b, member, base, readOnly)).join('');
@@ -2141,7 +2242,7 @@
         showRows('date');
         if (titleFlight) app.querySelector('.bills').style.setProperty('--lead', '0.75s'); // wait for the title to land
         landTitle(app.querySelector('.bills h1'));
-        app.querySelector('.list-tools').addEventListener('click', (event) => {
+        if (bills.length) app.querySelector('.list-tools').addEventListener('click', (event) => {
           const button = event.target.closest('[data-sort]');
           if (!button || button.getAttribute('aria-pressed') === 'true') return;
           app.querySelectorAll('[data-sort]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
@@ -2159,10 +2260,20 @@
         if (!response.ok) { app.innerHTML = `<div class="auth"><div class="card alert possible">${esc(data.error)}</div></div>`; return; }
         app.innerHTML = `<header class="page-head">${head('District Info')}</header>${districtProfileHtml(data, usmap)}`;
         app.querySelectorAll('.district-stack .fact-group').forEach((box, i) => box.style.setProperty('--i', i));
+        const bigMap = app.querySelector('.district-map');
+        const wholeState = bigMap && bigMap.getAttribute('viewBox');
+        const flying = !!mapFlight;
         landMap('.district-map');
-        // Going back Home: the same flight in reverse, from this large map to the home page's small one.
-        app.querySelector('a.back').addEventListener('click', () =>
-          takeOffMap(app.querySelector('.district-map'), member.district.split('-')[0], { from: '.state', above: true }));
+        // A small district (a city seat) would be a speck on the whole state, so once the map has landed
+        // showing the state, it zooms in to the district and its surroundings.
+        const close = districtCloseUp(usmap, member.district);
+        if (bigMap && close) setTimeout(() => { if (bigMap.isConnected) zoomMap(bigMap, close.join(' ')); }, flying ? 1300 : 400);
+        // Going back Home: the same flight in reverse, from this large map to the home page's small one
+        // (from the whole-state view, which is what the home map shows).
+        app.querySelector('a.back').addEventListener('click', () => {
+          if (bigMap) { cancelAnimationFrame(bigMap._zoom); bigMap.setAttribute('viewBox', wholeState); }
+          takeOffMap(bigMap, member.district.split('-')[0], { from: '.state', above: true });
+        });
         return;
       }
 
@@ -2282,6 +2393,8 @@
         return;
       }
       currentBill = data.bill;
+      // Members outside New Jersey have no small state map of their own; their District tab uses the U.S. map.
+      if (!data.map) data.usmap = await getUsMap();
       // Hide the whole page from session replay when it shows an uploaded (possibly unreleased) bill.
       app.classList.toggle('ph-no-capture', data.bill.kind === 'upload');
       const base = `#/brief/${encodeURIComponent(memberId)}/${encodeURIComponent(districtId)}/${encodeURIComponent(data.bill.id)}`;
@@ -2308,6 +2421,10 @@
       if (!current && !data.brief) wireAnalyze(data);
       wireTabGlass(document.querySelector('.tabs'));
       if (tab === 'impact' || tab === 'promises') wireFilter(data);
+      // Outside New Jersey the District tab uses the U.S. map; zoom it to a small (city) district.
+      const close = tab === 'district' && data.usmap && districtCloseUp(data.usmap, data.member.district);
+      const tabMap = close && app.querySelector('.district-map');
+      if (tabMap) setTimeout(() => { if (tabMap.isConnected) zoomMap(tabMap, close.join(' ')); }, 400);
       if (pendingSection) { const id = pendingSection; pendingSection = null; openSection(id); }
     }
 

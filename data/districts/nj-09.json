@@ -54,8 +54,8 @@
     {
       "key": "medicaid_coverage_pct",
       "label": "Residents with Medicaid or other means-tested coverage",
-      "value": 19.2,
-      "display": "19.2% (147,884 people)",
+      "value": 24.1,
+      "display": "24.1% (185,455 people)",
       "source": "ACS 2024 1-year estimates"
     },
     {
@@ -408,28 +408,28 @@
     },
     {
       "year": 2014,
-      "dem": ".",
-      "dem_votes": 1715,
+      "dem": "Bill Pascrell",
+      "dem_votes": 82498,
       "rep": "Dierdre G. Paul",
       "rep_votes": 36246,
-      "other_votes": 82525,
-      "total_votes": 120486,
-      "dem_pct": 1.4,
+      "other_votes": 1715,
+      "total_votes": 120459,
+      "dem_pct": 68.5,
       "rep_pct": 30.1,
-      "margin_pts": -28.7,
+      "margin_pts": 38.4,
       "new_lines": false
     },
     {
       "year": 2016,
       "dem": "Bill Pascrell, Jr.",
-      "dem_votes": 65376,
+      "dem_votes": 162642,
       "rep": "Hector L. Castillo",
-      "rep_votes": 911,
-      "other_votes": 165969,
-      "total_votes": 232256,
-      "dem_pct": 28.1,
-      "rep_pct": 0.4,
-      "margin_pts": 27.8,
+      "rep_votes": 65376,
+      "other_votes": 5224,
+      "total_votes": 233242,
+      "dem_pct": 69.7,
+      "rep_pct": 28,
+      "margin_pts": 41.7,
       "new_lines": false
     },
     {

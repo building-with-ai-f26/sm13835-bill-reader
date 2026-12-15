@@ -1,0 +1,429 @@
+{
+  "id": "PA-5",
+  "state": "Pennsylvania",
+  "lines_note": null,
+  "facts": [
+    {
+      "key": "population",
+      "label": "Total population",
+      "value": 768273,
+      "display": "768,273",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_age",
+      "label": "Median age",
+      "value": 39,
+      "display": "39.0 years",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_household_income",
+      "label": "Median household income",
+      "value": 85873,
+      "display": "$85,873",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "avg_household_size",
+      "label": "Average household size",
+      "value": 2.52,
+      "display": "2.52",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_property_tax",
+      "label": "Median annual real estate taxes (owner-occupied homes)",
+      "value": 5664,
+      "display": "$5,664",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "owner_occupied_pct",
+      "label": "Homes that are owner-occupied",
+      "value": 66.6,
+      "display": "66.6%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "snap_households_pct",
+      "label": "Households receiving SNAP",
+      "value": 16.5,
+      "display": "16.5% (48,499 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicaid_coverage_pct",
+      "label": "Residents with Medicaid or other means-tested coverage",
+      "value": 21.2,
+      "display": "21.2% (161,135 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "poverty_pct",
+      "label": "Residents below the poverty line",
+      "value": 11.3,
+      "display": "11.3%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "seniors_voting_age_pct",
+      "label": "Citizens of voting age who are 65 or older",
+      "value": 23.3,
+      "display": "23.3%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "veterans_pct",
+      "label": "Civilian adults who are veterans",
+      "value": 4.3,
+      "display": "4.3% (26,011 veterans)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_white_pct",
+      "label": "White, non-Hispanic",
+      "value": 57,
+      "display": "57.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_asian_pct",
+      "label": "Asian, non-Hispanic",
+      "value": 7.2,
+      "display": "7.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_black_pct",
+      "label": "Black, non-Hispanic",
+      "value": 23.5,
+      "display": "23.5%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_hispanic_pct",
+      "label": "Hispanic or Latino, any race",
+      "value": 7.4,
+      "display": "7.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_management_pct",
+      "label": "Workers in management, business, science and arts",
+      "value": 48.8,
+      "display": "48.8%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_service_pct",
+      "label": "Workers in service occupations",
+      "value": 16.3,
+      "display": "16.3%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_sales_office_pct",
+      "label": "Workers in sales and office occupations",
+      "value": 18.1,
+      "display": "18.1%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_construction_pct",
+      "label": "Workers in construction and maintenance",
+      "value": 5.2,
+      "display": "5.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_production_pct",
+      "label": "Workers in production and transportation",
+      "value": 11.6,
+      "display": "11.6%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_transit_pct",
+      "label": "Commuters using public transit",
+      "value": 7.7,
+      "display": "7.7% (28,884 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_rail_pct",
+      "label": "Commuters using commuter rail",
+      "value": 1.7,
+      "display": "1.7%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "work_from_home_pct",
+      "label": "Workers who work from home",
+      "value": 16.1,
+      "display": "16.1%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "foreign_born_pct",
+      "label": "Residents born outside the U.S.",
+      "value": 12.8,
+      "display": "12.8% (98,583 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "noncitizen_pct",
+      "label": "Residents who are not U.S. citizens",
+      "value": 4.8,
+      "display": "4.8% (37,197 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "other_language_pct",
+      "label": "Residents 5 and older who speak a language other than English at home",
+      "value": 15.3,
+      "display": "15.3% (111,054 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "limited_english_pct",
+      "label": "Residents 5 and older who speak English less than \"very well\"",
+      "value": 6.7,
+      "display": "6.7% (48,600 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "social_security_households_pct",
+      "label": "Households receiving Social Security",
+      "value": 31.7,
+      "display": "31.7% (93,089 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicare_coverage_pct",
+      "label": "Residents with Medicare coverage",
+      "value": 18.5,
+      "display": "18.5% (141,022 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "uninsured_pct",
+      "label": "Residents without health insurance",
+      "value": 4.6,
+      "display": "4.6% (35,026 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "bachelors_pct",
+      "label": "Adults 25 and older with a bachelor's degree or higher",
+      "value": 44.3,
+      "display": "44.3% (232,234 adults)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "unemployment_pct",
+      "label": "Unemployment rate (civilian labor force)",
+      "value": 5.1,
+      "display": "5.1%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_home_value",
+      "label": "Median home value (owner-occupied)",
+      "value": 362600,
+      "display": "$362,600",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_gross_rent",
+      "label": "Median gross rent",
+      "value": 1502,
+      "display": "$1,502 a month",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "student_debt_pct",
+      "label": "Residents with student loan debt (estimate)",
+      "value": 20.2,
+      "display": "20.2%",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population"
+    },
+    {
+      "key": "student_debt_median",
+      "label": "Typical student loan balance, among borrowers (estimate)",
+      "value": 24800,
+      "display": "$24,800",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population"
+    },
+    {
+      "key": "student_debt_behind_pct",
+      "label": "Student loan borrowers behind on payments (estimate)",
+      "value": 16.4,
+      "display": "16.4%",
+      "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population"
+    },
+    {
+      "key": "margin_2024",
+      "label": "2024 House race margin",
+      "value": 30.6,
+      "display": "Scanlon (D) +30.6 points",
+      "source": "MIT Election Lab, U.S. House 1976-2024"
+    },
+    {
+      "key": "turnout_2024",
+      "label": "2024 House votes as a share of citizens of voting age",
+      "value": 72.3,
+      "display": "72.3% (410,109 votes)",
+      "source": "MIT Election Lab, U.S. House 1976-2024; ACS 2024 citizen voting-age population"
+    }
+  ],
+  "elections": [
+    {
+      "year": 2006,
+      "dem": "Donald L. Hilliard",
+      "dem_votes": 76456,
+      "rep": "John E. Peterson",
+      "rep_votes": 115126,
+      "other_votes": 145,
+      "total_votes": 191727,
+      "dem_pct": 39.9,
+      "rep_pct": 60,
+      "margin_pts": -20.1,
+      "new_lines": false
+    },
+    {
+      "year": 2008,
+      "dem": "Mark B. McCracken",
+      "dem_votes": 112509,
+      "rep": "Glenn W. Thompson",
+      "rep_votes": 155513,
+      "other_votes": 6155,
+      "total_votes": 274177,
+      "dem_pct": 41,
+      "rep_pct": 56.7,
+      "margin_pts": -15.7,
+      "new_lines": false
+    },
+    {
+      "year": 2010,
+      "dem": "Michael Pipe",
+      "dem_votes": 52375,
+      "rep": "Glenn Thompson",
+      "rep_votes": 127427,
+      "other_votes": 5710,
+      "total_votes": 185512,
+      "dem_pct": 28.2,
+      "rep_pct": 68.7,
+      "margin_pts": -40.5,
+      "new_lines": false
+    },
+    {
+      "year": 2012,
+      "dem": "Charles Dumas",
+      "dem_votes": 104725,
+      "rep": "Glenn Thompson",
+      "rep_votes": 177740,
+      "other_votes": 0,
+      "total_votes": 282465,
+      "dem_pct": 37.1,
+      "rep_pct": 62.9,
+      "margin_pts": -25.8,
+      "new_lines": true
+    },
+    {
+      "year": 2014,
+      "dem": "Kerith Strano Taylor",
+      "dem_votes": 65839,
+      "rep": "Glenn Thompson",
+      "rep_votes": 115018,
+      "other_votes": 0,
+      "total_votes": 180857,
+      "dem_pct": 36.4,
+      "rep_pct": 63.6,
+      "margin_pts": -27.2,
+      "new_lines": false
+    },
+    {
+      "year": 2016,
+      "dem": "Kerith Strano Taylor",
+      "dem_votes": 101082,
+      "rep": "Glenn Thompson",
+      "rep_votes": 206761,
+      "other_votes": 0,
+      "total_votes": 307843,
+      "dem_pct": 32.8,
+      "rep_pct": 67.2,
+      "margin_pts": -34.4,
+      "new_lines": false
+    },
+    {
+      "year": 2018,
+      "dem": "Mary Gay Scanlon",
+      "dem_votes": 198639,
+      "rep": "Pearl Kim",
+      "rep_votes": 106075,
+      "other_votes": 0,
+      "total_votes": 304714,
+      "dem_pct": 65.2,
+      "rep_pct": 34.8,
+      "margin_pts": 30.4,
+      "new_lines": true
+    },
+    {
+      "year": 2020,
+      "dem": "Mary Gay Scanlon",
+      "dem_votes": 255743,
+      "rep": "Dasha Pruett",
+      "rep_votes": 139552,
+      "other_votes": 0,
+      "total_votes": 395295,
+      "dem_pct": 64.7,
+      "rep_pct": 35.3,
+      "margin_pts": 29.4,
+      "new_lines": false
+    },
+    {
+      "year": 2022,
+      "dem": "Mary Gay Scanlon",
+      "dem_votes": 205128,
+      "rep": "David Galluch",
+      "rep_votes": 110058,
+      "other_votes": 0,
+      "total_votes": 315186,
+      "dem_pct": 65.1,
+      "rep_pct": 34.9,
+      "margin_pts": 30.2,
+      "new_lines": true
+    },
+    {
+      "year": 2024,
+      "dem": "Mary Gay Scanlon",
+      "dem_votes": 267754,
+      "rep": "Alfeia Goodwin",
+      "rep_votes": 142355,
+      "other_votes": 0,
+      "total_votes": 410109,
+      "dem_pct": 65.3,
+      "rep_pct": 34.7,
+      "margin_pts": 30.6,
+      "new_lines": false
+    }
+  ],
+  "infrastructure": [],
+  "sources": [
+    {
+      "name": "Census ACS 2024 1-year, via Census Reporter",
+      "url": "https://censusreporter.org/profiles/50000US4205/"
+    },
+    {
+      "name": "MIT Election Lab, U.S. House 1976-2024 (CC0), general elections 2006-2024",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2"
+    },
+    {
+      "name": "Urban Institute, Debt in America (student debt, credit data Aug. 2026), weighted to the district with Census tract populations",
+      "url": "https://apps.urban.org/features/debt-interactive-map/"
+    }
+  ],
+  "built_by": "scripts/build-districts.js",
+  "built": "2026-12-15"
+}

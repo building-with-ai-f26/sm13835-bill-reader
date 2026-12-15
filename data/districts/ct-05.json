@@ -1,0 +1,404 @@
+{
+  "id": "CT-5",
+  "state": "Connecticut",
+  "lines_note": null,
+  "facts": [
+    {
+      "key": "population",
+      "label": "Total population",
+      "value": 728034,
+      "display": "728,034",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_age",
+      "label": "Median age",
+      "value": 43.1,
+      "display": "43.1 years",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_household_income",
+      "label": "Median household income",
+      "value": 92097,
+      "display": "$92,097",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "avg_household_size",
+      "label": "Average household size",
+      "value": 2.45,
+      "display": "2.45",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_property_tax",
+      "label": "Median annual real estate taxes (owner-occupied homes)",
+      "value": 6350,
+      "display": "$6,350",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "owner_occupied_pct",
+      "label": "Homes that are owner-occupied",
+      "value": 68.3,
+      "display": "68.3%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "snap_households_pct",
+      "label": "Households receiving SNAP",
+      "value": 12.9,
+      "display": "12.9% (37,485 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicaid_coverage_pct",
+      "label": "Residents with Medicaid or other means-tested coverage",
+      "value": 23.3,
+      "display": "23.3% (167,190 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "poverty_pct",
+      "label": "Residents below the poverty line",
+      "value": 10.4,
+      "display": "10.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "seniors_voting_age_pct",
+      "label": "Citizens of voting age who are 65 or older",
+      "value": 27.3,
+      "display": "27.3%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "veterans_pct",
+      "label": "Civilian adults who are veterans",
+      "value": 4.4,
+      "display": "4.4% (25,658 veterans)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_white_pct",
+      "label": "White, non-Hispanic",
+      "value": 60,
+      "display": "60.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_asian_pct",
+      "label": "Asian, non-Hispanic",
+      "value": 4,
+      "display": "4.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_black_pct",
+      "label": "Black, non-Hispanic",
+      "value": 8.5,
+      "display": "8.5%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_hispanic_pct",
+      "label": "Hispanic or Latino, any race",
+      "value": 21,
+      "display": "21.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_management_pct",
+      "label": "Workers in management, business, science and arts",
+      "value": 44.7,
+      "display": "44.7%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_service_pct",
+      "label": "Workers in service occupations",
+      "value": 17,
+      "display": "17.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_sales_office_pct",
+      "label": "Workers in sales and office occupations",
+      "value": 19.4,
+      "display": "19.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_construction_pct",
+      "label": "Workers in construction and maintenance",
+      "value": 7.1,
+      "display": "7.1%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_production_pct",
+      "label": "Workers in production and transportation",
+      "value": 11.9,
+      "display": "11.9%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_transit_pct",
+      "label": "Commuters using public transit",
+      "value": 1.8,
+      "display": "1.8% (6,722 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_rail_pct",
+      "label": "Commuters using commuter rail",
+      "value": 0.5,
+      "display": "0.5%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "work_from_home_pct",
+      "label": "Workers who work from home",
+      "value": 12.2,
+      "display": "12.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "foreign_born_pct",
+      "label": "Residents born outside the U.S.",
+      "value": 15.2,
+      "display": "15.2% (110,844 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "noncitizen_pct",
+      "label": "Residents who are not U.S. citizens",
+      "value": 6.5,
+      "display": "6.5% (47,464 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "other_language_pct",
+      "label": "Residents 5 and older who speak a language other than English at home",
+      "value": 25.2,
+      "display": "25.2% (175,177 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "limited_english_pct",
+      "label": "Residents 5 and older who speak English less than \"very well\"",
+      "value": 10.3,
+      "display": "10.3% (71,491 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "social_security_households_pct",
+      "label": "Households receiving Social Security",
+      "value": 34.2,
+      "display": "34.2% (99,428 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicare_coverage_pct",
+      "label": "Residents with Medicare coverage",
+      "value": 21.6,
+      "display": "21.6% (155,230 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "uninsured_pct",
+      "label": "Residents without health insurance",
+      "value": 5.9,
+      "display": "5.9% (42,714 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "bachelors_pct",
+      "label": "Adults 25 and older with a bachelor's degree or higher",
+      "value": 38.9,
+      "display": "38.9% (205,646 adults)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "unemployment_pct",
+      "label": "Unemployment rate (civilian labor force)",
+      "value": 4.6,
+      "display": "4.6%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_home_value",
+      "label": "Median home value (owner-occupied)",
+      "value": 388900,
+      "display": "$388,900",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_gross_rent",
+      "label": "Median gross rent",
+      "value": 1433,
+      "display": "$1,433 a month",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "margin_2024",
+      "label": "2024 House race margin",
+      "value": 4.2,
+      "display": "Hayes (D) +4.2 points",
+      "source": "MIT Election Lab, U.S. House 1976-2024"
+    },
+    {
+      "key": "turnout_2024",
+      "label": "2024 House votes as a share of citizens of voting age",
+      "value": 62.5,
+      "display": "62.5% (337,605 votes)",
+      "source": "MIT Election Lab, U.S. House 1976-2024; ACS 2024 citizen voting-age population"
+    }
+  ],
+  "elections": [
+    {
+      "year": 2006,
+      "dem": "Chris Murphy",
+      "dem_votes": 122980,
+      "rep": "Nancy L. Johnson",
+      "rep_votes": 94824,
+      "other_votes": 0,
+      "total_votes": 217804,
+      "dem_pct": 56.5,
+      "rep_pct": 43.5,
+      "margin_pts": 13,
+      "new_lines": false
+    },
+    {
+      "year": 2008,
+      "dem": "Christopher S. Murphy",
+      "dem_votes": 179327,
+      "rep": "David J. Cappiello",
+      "rep_votes": 117914,
+      "other_votes": 5416,
+      "total_votes": 302657,
+      "dem_pct": 59.3,
+      "rep_pct": 39,
+      "margin_pts": 20.3,
+      "new_lines": false
+    },
+    {
+      "year": 2010,
+      "dem": "Christopher S. Murphy",
+      "dem_votes": 122879,
+      "rep": "Sam S. F. Caligiuri",
+      "rep_votes": 104402,
+      "other_votes": 22,
+      "total_votes": 227303,
+      "dem_pct": 54.1,
+      "rep_pct": 45.9,
+      "margin_pts": 8.2,
+      "new_lines": false
+    },
+    {
+      "year": 2012,
+      "dem": "Elizabeth Esty",
+      "dem_votes": 146098,
+      "rep": "Andrew Roraback",
+      "rep_votes": 138637,
+      "other_votes": 22,
+      "total_votes": 284757,
+      "dem_pct": 51.3,
+      "rep_pct": 48.7,
+      "margin_pts": 2.6,
+      "new_lines": true
+    },
+    {
+      "year": 2014,
+      "dem": "Elizabeth H. Esty",
+      "dem_votes": 113564,
+      "rep": "Mark Greenberg",
+      "rep_votes": 97767,
+      "other_votes": 1970,
+      "total_votes": 213301,
+      "dem_pct": 53.2,
+      "rep_pct": 45.8,
+      "margin_pts": 7.4,
+      "new_lines": false
+    },
+    {
+      "year": 2016,
+      "dem": "Elizabeth H. Etsy",
+      "dem_votes": 179252,
+      "rep": "Clay Cope",
+      "rep_votes": 129801,
+      "other_votes": 29,
+      "total_votes": 309082,
+      "dem_pct": 58,
+      "rep_pct": 42,
+      "margin_pts": 16,
+      "new_lines": false
+    },
+    {
+      "year": 2018,
+      "dem": "Jahana Hayes",
+      "dem_votes": 151225,
+      "rep": "Manny Santos",
+      "rep_votes": 119426,
+      "other_votes": 13,
+      "total_votes": 270664,
+      "dem_pct": 55.9,
+      "rep_pct": 44.1,
+      "margin_pts": 11.8,
+      "new_lines": false
+    },
+    {
+      "year": 2020,
+      "dem": "Jahana Hayes",
+      "dem_votes": 192484,
+      "rep": "David X. Sullivan",
+      "rep_votes": 151988,
+      "other_votes": 5052,
+      "total_votes": 349524,
+      "dem_pct": 55.1,
+      "rep_pct": 43.5,
+      "margin_pts": 11.6,
+      "new_lines": false
+    },
+    {
+      "year": 2022,
+      "dem": "Jahana Hayes",
+      "dem_votes": 123818,
+      "rep": "George Logan",
+      "rep_votes": 123342,
+      "other_votes": 6512,
+      "total_votes": 253672,
+      "dem_pct": 48.8,
+      "rep_pct": 48.6,
+      "margin_pts": 0.2,
+      "new_lines": true
+    },
+    {
+      "year": 2024,
+      "dem": "Jahana Hayes",
+      "dem_votes": 171337,
+      "rep": "George Logan",
+      "rep_votes": 157258,
+      "other_votes": 9010,
+      "total_votes": 337605,
+      "dem_pct": 50.8,
+      "rep_pct": 46.6,
+      "margin_pts": 4.2,
+      "new_lines": false
+    }
+  ],
+  "infrastructure": [],
+  "sources": [
+    {
+      "name": "Census ACS 2024 1-year, via Census Reporter",
+      "url": "https://censusreporter.org/profiles/50000US0905/"
+    },
+    {
+      "name": "MIT Election Lab, U.S. House 1976-2024 (CC0), general elections 2006-2024",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2"
+    }
+  ],
+  "built_by": "scripts/build-districts.js",
+  "built": "2026-12-15"
+}

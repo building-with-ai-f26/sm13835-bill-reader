@@ -54,8 +54,8 @@
     {
       "key": "medicaid_coverage_pct",
       "label": "Residents with Medicaid or other means-tested coverage",
-      "value": 20.9,
-      "display": "20.9% (165,383 people)",
+      "value": 26.5,
+      "display": "26.5% (209,583 people)",
       "source": "ACS 2024 1-year estimates"
     },
     {
@@ -341,15 +341,15 @@
     {
       "key": "margin_2024",
       "label": "2024 House race margin",
-      "value": 21.3,
-      "display": "McIver (D) +21.3 points",
+      "value": 52.2,
+      "display": "McIver (D) +52.2 points",
       "source": "Clerk of the House"
     },
     {
       "key": "turnout_2024",
       "label": "2024 House votes as a share of citizens of voting age",
-      "value": 47.7,
-      "display": "47.7% (245,465 votes)",
+      "value": 47.5,
+      "display": "47.5% (244,577 votes)",
       "source": "Clerk of the House; ACS 2024 citizen voting-age population"
     }
   ],
@@ -435,14 +435,14 @@
     {
       "year": 2018,
       "dem": "Donald M. Payne, Jr.",
-      "dem_votes": 2018,
+      "dem_votes": 175253,
       "rep": "Agha Khan",
-      "rep_votes": 175253,
-      "other_votes": 24299,
-      "total_votes": 201570,
-      "dem_pct": 1,
-      "rep_pct": 86.9,
-      "margin_pts": -85.9,
+      "rep_votes": 20191,
+      "other_votes": 4715,
+      "total_votes": 200159,
+      "dem_pct": 87.6,
+      "rep_pct": 10.1,
+      "margin_pts": 77.5,
       "new_lines": false
     },
     {
@@ -474,14 +474,14 @@
     {
       "year": 2024,
       "dem": "LaMonica McIver",
-      "dem_votes": 54405,
+      "dem_votes": 182020,
       "rep": "Carmen Bucco",
-      "rep_votes": 2024,
-      "other_votes": 189036,
-      "total_votes": 245465,
-      "dem_pct": 22.2,
-      "rep_pct": 0.8,
-      "margin_pts": 21.3,
+      "rep_votes": 54405,
+      "other_votes": 8152,
+      "total_votes": 244577,
+      "dem_pct": 74.4,
+      "rep_pct": 22.2,
+      "margin_pts": 52.2,
       "new_lines": false
     }
   ],

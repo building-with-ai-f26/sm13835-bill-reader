@@ -4,12 +4,12 @@
 //
 // Run: node scripts/build-us-map.js
 // The Census zip files are read in memory only; nothing but data/us-map.json is written.
-// To add districts for more states, add their two-letter codes to DISTRICT_STATES and re-run.
+// Districts are drawn for every state (DISTRICT_STATES = 'ALL'), or only the listed two-letter codes.
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const DISTRICT_STATES = ['NJ', 'NY'];
+const DISTRICT_STATES = 'ALL';
 const BASE = 'https://www2.census.gov/geo/tiger/GENZ2024/shp/';
 const STATES_ZIP = 'cb_2024_us_state_5m.zip'; // 1:5,000,000: enough detail to zoom to one state
 const DISTRICTS_ZIP = 'cb_2024_us_cd119_500k.zip'; // 1:500,000, the same detail as the NJ map
@@ -177,10 +177,14 @@ async function main() {
   const cd = await load(DISTRICTS_ZIP);
   const districts = cd.rows
     .map((row, i) => ({ row, rings: cd.shapes[i] }))
-    .filter(({ row }) => DISTRICT_STATES.includes(abbrByFips[row.STATEFP]) && /^\d+$/.test(row.CD119FP) && row.CD119FP !== 'ZZ')
+    .filter(({ row }) => abbrByFips[row.STATEFP] && (DISTRICT_STATES === 'ALL' || DISTRICT_STATES.includes(abbrByFips[row.STATEFP])) && /^\d+$/.test(row.CD119FP) && row.CD119FP !== 'ZZ')
     .map(({ row, rings }) => {
       const num = Number(row.CD119FP);
-      return { id: `${abbrByFips[row.STATEFP]}-${num === 0 ? 'AL' : num}`, state: abbrByFips[row.STATEFP], ...toPath(rings, projectionFor(row.STATEFP), 0.008, 2) }; // fine: districts are only shown zoomed in
+      // Districts are only shown zoomed to their state, so detail follows the state's size: New Jersey
+      // and smaller keep the original fine 0.008 spacing; a big state like Texas gets proportionally less.
+      const state = states.find((x) => x.fips === row.STATEFP);
+      const tol = Math.max(0.008, Math.max(state.bbox[2] - state.bbox[0], state.bbox[3] - state.bbox[1]) / 3500);
+      return { id: `${abbrByFips[row.STATEFP]}-${num === 0 ? 'AL' : num}`, state: abbrByFips[row.STATEFP], ...toPath(rings, projectionFor(row.STATEFP), tol, 2) };
     })
     .sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
 
@@ -192,7 +196,7 @@ async function main() {
     projection: 'Albers equal-area (Albers USA layout: Alaska and Hawaii inset)',
     source: 'U.S. Census Bureau cartographic boundary files, 2024: states 1:5,000,000; 119th Congress districts 1:500,000',
     source_url: 'https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html',
-    district_states: DISTRICT_STATES,
+    district_states: [...new Set(districts.map((d) => d.state))].sort(),
     states,
     districts,
   };

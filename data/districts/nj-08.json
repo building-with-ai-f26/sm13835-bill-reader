@@ -54,8 +54,8 @@
     {
       "key": "medicaid_coverage_pct",
       "label": "Residents with Medicaid or other means-tested coverage",
-      "value": 18.5,
-      "display": "18.5% (143,285 people)",
+      "value": 23.6,
+      "display": "23.6% (183,369 people)",
       "source": "ACS 2024 1-year estimates"
     },
     {

@@ -1,0 +1,404 @@
+{
+  "id": "MT-2",
+  "state": "Montana",
+  "lines_note": null,
+  "facts": [
+    {
+      "key": "population",
+      "label": "Total population",
+      "value": 558158,
+      "display": "558,158",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_age",
+      "label": "Median age",
+      "value": 41.5,
+      "display": "41.5 years",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_household_income",
+      "label": "Median household income",
+      "value": 73599,
+      "display": "$73,599",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "avg_household_size",
+      "label": "Average household size",
+      "value": 2.37,
+      "display": "2.37",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_property_tax",
+      "label": "Median annual real estate taxes (owner-occupied homes)",
+      "value": 2655,
+      "display": "$2,655",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "owner_occupied_pct",
+      "label": "Homes that are owner-occupied",
+      "value": 70.8,
+      "display": "70.8%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "snap_households_pct",
+      "label": "Households receiving SNAP",
+      "value": 7.4,
+      "display": "7.4% (17,073 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicaid_coverage_pct",
+      "label": "Residents with Medicaid or other means-tested coverage",
+      "value": 19.5,
+      "display": "19.5% (106,817 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "poverty_pct",
+      "label": "Residents below the poverty line",
+      "value": 10.3,
+      "display": "10.3%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "seniors_voting_age_pct",
+      "label": "Citizens of voting age who are 65 or older",
+      "value": 27.2,
+      "display": "27.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "veterans_pct",
+      "label": "Civilian adults who are veterans",
+      "value": 8.9,
+      "display": "8.9% (38,394 veterans)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_white_pct",
+      "label": "White, non-Hispanic",
+      "value": 81.5,
+      "display": "81.5%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_asian_pct",
+      "label": "Asian, non-Hispanic",
+      "value": 0.5,
+      "display": "0.5%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_black_pct",
+      "label": "Black, non-Hispanic",
+      "value": 0.4,
+      "display": "0.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_hispanic_pct",
+      "label": "Hispanic or Latino, any race",
+      "value": 5,
+      "display": "5.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_management_pct",
+      "label": "Workers in management, business, science and arts",
+      "value": 40.9,
+      "display": "40.9%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_service_pct",
+      "label": "Workers in service occupations",
+      "value": 16.6,
+      "display": "16.6%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_sales_office_pct",
+      "label": "Workers in sales and office occupations",
+      "value": 19.9,
+      "display": "19.9%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_construction_pct",
+      "label": "Workers in construction and maintenance",
+      "value": 11.9,
+      "display": "11.9%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_production_pct",
+      "label": "Workers in production and transportation",
+      "value": 10.7,
+      "display": "10.7%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_transit_pct",
+      "label": "Commuters using public transit",
+      "value": 0.9,
+      "display": "0.9% (2,568 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_rail_pct",
+      "label": "Commuters using commuter rail",
+      "value": 0,
+      "display": "0.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "work_from_home_pct",
+      "label": "Workers who work from home",
+      "value": 10.4,
+      "display": "10.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "foreign_born_pct",
+      "label": "Residents born outside the U.S.",
+      "value": 1.7,
+      "display": "1.7% (9,236 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "noncitizen_pct",
+      "label": "Residents who are not U.S. citizens",
+      "value": 0.8,
+      "display": "0.8% (4,527 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "other_language_pct",
+      "label": "Residents 5 and older who speak a language other than English at home",
+      "value": 4.5,
+      "display": "4.5% (23,821 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "limited_english_pct",
+      "label": "Residents 5 and older who speak English less than \"very well\"",
+      "value": 0.7,
+      "display": "0.7% (3,777 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "social_security_households_pct",
+      "label": "Households receiving Social Security",
+      "value": 36.1,
+      "display": "36.1% (82,770 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicare_coverage_pct",
+      "label": "Residents with Medicare coverage",
+      "value": 22.3,
+      "display": "22.3% (122,432 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "uninsured_pct",
+      "label": "Residents without health insurance",
+      "value": 8.7,
+      "display": "8.7% (47,421 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "bachelors_pct",
+      "label": "Adults 25 and older with a bachelor's degree or higher",
+      "value": 31.5,
+      "display": "31.5% (124,016 adults)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "unemployment_pct",
+      "label": "Unemployment rate (civilian labor force)",
+      "value": 3.4,
+      "display": "3.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_home_value",
+      "label": "Median home value (owner-occupied)",
+      "value": 349600,
+      "display": "$349,600",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_gross_rent",
+      "label": "Median gross rent",
+      "value": 1028,
+      "display": "$1,028 a month",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "margin_2024",
+      "label": "2024 House race margin",
+      "value": -32,
+      "display": "Downing (R) +32.0 points",
+      "source": "MIT Election Lab, U.S. House 1976-2024"
+    },
+    {
+      "key": "turnout_2024",
+      "label": "2024 House votes as a share of citizens of voting age",
+      "value": 63.7,
+      "display": "63.7% (275,545 votes)",
+      "source": "MIT Election Lab, U.S. House 1976-2024; ACS 2024 citizen voting-age population"
+    }
+  ],
+  "elections": [
+    {
+      "year": 2006,
+      "dem": "Monica J. Lindeen",
+      "dem_votes": 158916,
+      "rep": "Dennis R. Rehberg",
+      "rep_votes": 239124,
+      "other_votes": 8085,
+      "total_votes": 406125,
+      "dem_pct": 39.1,
+      "rep_pct": 58.9,
+      "margin_pts": -19.8,
+      "new_lines": false
+    },
+    {
+      "year": 2008,
+      "dem": "John Driscoll",
+      "dem_votes": 155930,
+      "rep": "Dennis R. Rehberg",
+      "rep_votes": 308470,
+      "other_votes": 16500,
+      "total_votes": 480900,
+      "dem_pct": 32.4,
+      "rep_pct": 64.1,
+      "margin_pts": -31.7,
+      "new_lines": false
+    },
+    {
+      "year": 2010,
+      "dem": "Dennis McDonald",
+      "dem_votes": 121954,
+      "rep": "Denny Rehberg",
+      "rep_votes": 217696,
+      "other_votes": 20691,
+      "total_votes": 360341,
+      "dem_pct": 33.8,
+      "rep_pct": 60.4,
+      "margin_pts": -26.6,
+      "new_lines": false
+    },
+    {
+      "year": 2012,
+      "dem": "Kim Gillan",
+      "dem_votes": 204939,
+      "rep": "Steve Daines",
+      "rep_votes": 255468,
+      "other_votes": 19333,
+      "total_votes": 479740,
+      "dem_pct": 42.7,
+      "rep_pct": 53.3,
+      "margin_pts": -10.6,
+      "new_lines": false
+    },
+    {
+      "year": 2014,
+      "dem": "John Lewis",
+      "dem_votes": 148690,
+      "rep": "Ryan Zinke",
+      "rep_votes": 203871,
+      "other_votes": 15402,
+      "total_votes": 367963,
+      "dem_pct": 40.4,
+      "rep_pct": 55.4,
+      "margin_pts": -15,
+      "new_lines": false
+    },
+    {
+      "year": 2016,
+      "dem": "Denise Juneau",
+      "dem_votes": 205919,
+      "rep": "Ryan K. Zinke",
+      "rep_votes": 285358,
+      "other_votes": 16554,
+      "total_votes": 507831,
+      "dem_pct": 40.5,
+      "rep_pct": 56.2,
+      "margin_pts": -15.7,
+      "new_lines": false
+    },
+    {
+      "year": 2018,
+      "dem": "Kathleen Williams",
+      "dem_votes": 233284,
+      "rep": "Greg Gianforte",
+      "rep_votes": 256661,
+      "other_votes": 14476,
+      "total_votes": 504421,
+      "dem_pct": 46.2,
+      "rep_pct": 50.9,
+      "margin_pts": -4.7,
+      "new_lines": false
+    },
+    {
+      "year": 2020,
+      "dem": "Kathleen Williams",
+      "dem_votes": 262340,
+      "rep": "Matt Rosendale",
+      "rep_votes": 339169,
+      "other_votes": 0,
+      "total_votes": 601509,
+      "dem_pct": 43.6,
+      "rep_pct": 56.4,
+      "margin_pts": -12.8,
+      "new_lines": false
+    },
+    {
+      "year": 2022,
+      "dem": "Penny Ronning",
+      "dem_votes": 43480,
+      "rep": "Matthew M. Rosendale, Sr.",
+      "rep_votes": 121979,
+      "other_votes": 50213,
+      "total_votes": 215672,
+      "dem_pct": 20.2,
+      "rep_pct": 56.6,
+      "margin_pts": -36.4,
+      "new_lines": true
+    },
+    {
+      "year": 2024,
+      "dem": "John B. Driscoll",
+      "dem_votes": 93713,
+      "rep": "Troy Downing",
+      "rep_votes": 181832,
+      "other_votes": 0,
+      "total_votes": 275545,
+      "dem_pct": 34,
+      "rep_pct": 66,
+      "margin_pts": -32,
+      "new_lines": false
+    }
+  ],
+  "infrastructure": [],
+  "sources": [
+    {
+      "name": "Census ACS 2024 1-year, via Census Reporter",
+      "url": "https://censusreporter.org/profiles/50000US3002/"
+    },
+    {
+      "name": "MIT Election Lab, U.S. House 1976-2024 (CC0), general elections 2006-2024",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2"
+    }
+  ],
+  "built_by": "scripts/build-districts.js",
+  "built": "2026-12-15"
+}

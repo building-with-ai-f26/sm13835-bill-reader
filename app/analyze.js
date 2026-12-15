@@ -334,12 +334,15 @@ const readData = (name) => JSON.parse(fs.readFileSync(path.join(DATA, name), 'ut
 
 // Member data (who they are, votes, commitments) and district data (Census, elections)
 // live in separate files. File names are built only from checked ids.
-const MEMBER_ID = /^[a-z][a-z-]{1,40}$/;
+// Member ids are a last name ("smith") or, outside NJ, last name plus district ("crenshaw-tx2").
+const MEMBER_ID = /^[a-z][a-z0-9-]{1,40}$/;
 const memberLabel = (m) => `${m.title} ${m.name} (${m.party})`;
+// "NJ-7" -> districts/nj-07.json; a state's only seat "DE-AL" -> districts/de-al.json.
 const districtFile = (id) => {
-  const match = /^([A-Z]{2})-(\d{1,2})$/.exec(id);
+  const match = /^([A-Z]{2})-(\d{1,2}|AL)$/.exec(id);
   if (!match) throw new Error(`Invalid district id: ${id}`);
-  return `districts/${match[1].toLowerCase()}-${match[2].padStart(2, '0')}.json`;
+  const seat = match[2] === 'AL' ? 'al' : match[2].padStart(2, '0');
+  return `districts/${match[1].toLowerCase()}-${seat}.json`;
 };
 
 function loadMember(memberId) {

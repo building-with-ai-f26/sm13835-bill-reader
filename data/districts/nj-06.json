@@ -54,8 +54,8 @@
     {
       "key": "medicaid_coverage_pct",
       "label": "Residents with Medicaid or other means-tested coverage",
-      "value": 12.6,
-      "display": "12.6% (98,615 people)",
+      "value": 18,
+      "display": "18.0% (140,210 people)",
       "source": "ACS 2024 1-year estimates"
     },
     {
@@ -408,15 +408,15 @@
     },
     {
       "year": 2014,
-      "dem": ".",
-      "dem_votes": 1376,
+      "dem": "Frank Pallone, Jr.",
+      "dem_votes": 72190,
       "rep": "Anthony E. Wilkinson",
       "rep_votes": 46891,
-      "other_votes": 72190,
+      "other_votes": 1376,
       "total_votes": 120457,
-      "dem_pct": 1.1,
+      "dem_pct": 59.9,
       "rep_pct": 38.9,
-      "margin_pts": -37.8,
+      "margin_pts": 21,
       "new_lines": false
     },
     {

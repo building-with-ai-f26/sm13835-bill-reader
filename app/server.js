@@ -2,9 +2,10 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const { getBill, listBills, visibleTo, saveUpload, deleteBill, MAX_FILE_BYTES } = require('./bills.js');
 const { serving, houseRoster } = require('./congress.js');
-const { estimateFor, runAnalysis, loadKey, checkAvailableCredits, checkKeyLimitRemaining, NOT_A_BILL } = require('./analyze.js');
+const { estimateFor, runAnalysis, loadKey, checkAvailableCredits, checkKeyLimitRemaining, NOT_A_BILL, districtFile } = require('./analyze.js');
 const { createLimiter, bucketsFor, visitorOf } = require('./rate-limit.js');
 
 // Public demo mode. On a public host (Render sets RENDER automatically) or with READ_ONLY=1, the app
@@ -36,7 +37,6 @@ const listJson = (dir) => fs.readdirSync(path.join(DATA, dir)).filter((f) => f.e
 // Only members serving today (see app/congress.js): someone who has left, or a member-elect before
 // January 3, 2027, is not listed and their pages and briefs can't be opened.
 const members = () => listJson('members').map((f) => readJson(path.join(DATA, 'members', f))).filter((m) => serving(m));
-const districts = () => listJson('districts').map((f) => readJson(path.join(DATA, 'districts', f)));
 
 // Sent with every response: browsers must not guess file types, must not show the app inside
 // another site's frame (clickjacking), and should not pass full addresses to other sites.
@@ -49,6 +49,21 @@ const SECURITY_HEADERS = {
 function send(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify(body));
+}
+
+// The U.S. map (every state's district lines) is about 4 MB as text and under 1 MB compressed, so it
+// is sent gzipped to browsers that accept it (all current ones). Compressed once per file version.
+const gzipped = new Map();
+function sendJsonFile(req, res, file) {
+  const stat = fs.statSync(file);
+  const key = `${file}:${stat.mtimeMs}`;
+  if (!gzipped.has(key)) gzipped.set(key, zlib.gzipSync(fs.readFileSync(file)));
+  if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
+    return res.end(gzipped.get(key));
+  }
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(fs.readFileSync(file));
 }
 
 function readBody(req) {
@@ -159,7 +174,8 @@ async function handle(req, res) {
   if (req.method === 'GET' && url.pathname === '/api/members') {
     const list = members()
       .map((m) => ({ id: m.id, name: m.name, title: m.title, honorific: m.honorific, party: m.party, district: m.district, bioguide_id: m.bioguide_id, photo: m.photo }))
-      .sort((a, b) => Number(a.district.split('-')[1]) - Number(b.district.split('-')[1]));
+      // By state, then seat (an at-large seat counts as 0).
+      .sort((a, b) => a.district.split('-')[0].localeCompare(b.district.split('-')[0]) || (Number(a.district.split('-')[1]) || 0) - (Number(b.district.split('-')[1]) || 0));
     return send(res, 200, { members: list });
   }
 
@@ -178,7 +194,7 @@ async function handle(req, res) {
   // U.S. map for the setup screen: every state, plus district lines for states with members
   // (built by scripts/build-us-map.js from Census boundary files).
   if (req.method === 'GET' && url.pathname === '/api/usmap') {
-    return send(res, 200, readJson(path.join(DATA, 'us-map.json')));
+    return sendJsonFile(req, res, path.join(DATA, 'us-map.json'));
   }
 
   // The "Media Panel" page (/api/datamodel): the member's public commitments and record claims, where
@@ -351,7 +367,10 @@ async function handle(req, res) {
   if (req.method === 'GET' && url.pathname === '/api/brief') {
     const member = members().find((m) => m.id === url.searchParams.get('member'));
     if (!member) return send(res, 404, { error: 'Unknown member' });
-    const district = districts().find((d) => d.id === url.searchParams.get('district'));
+    // Only the requested district's file is read (there are 300+); districtFile refuses any id that
+    // isn't a plain district like "NJ-5" or "DE-AL", so the id can't reach another path.
+    let district = null;
+    try { district = readJson(path.join(DATA, districtFile(url.searchParams.get('district') || ''))); } catch { district = null; }
     if (!district) return send(res, 404, { error: 'Unknown district' });
     if (member.district !== district.id) {
       return send(res, 400, { error: `${member.name} represents ${member.district}, not ${district.id}` });
@@ -368,7 +387,8 @@ async function handle(req, res) {
         sections: bill.kind === 'upload' ? bill.loadSections() : undefined,
       },
       brief: readJson(bill.briefFile(member.id)),
-      map: readJson(path.join(DATA, 'nj-map.json')),
+      // New Jersey has its own small map for the brief's District tab; other states use the U.S. map.
+      map: district.id.startsWith('NJ-') ? readJson(path.join(DATA, 'nj-map.json')) : null,
     });
   }
 

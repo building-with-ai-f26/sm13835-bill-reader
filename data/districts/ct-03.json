@@ -1,0 +1,404 @@
+{
+  "id": "CT-3",
+  "state": "Connecticut",
+  "lines_note": null,
+  "facts": [
+    {
+      "key": "population",
+      "label": "Total population",
+      "value": 741529,
+      "display": "741,529",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_age",
+      "label": "Median age",
+      "value": 40.2,
+      "display": "40.2 years",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_household_income",
+      "label": "Median household income",
+      "value": 91435,
+      "display": "$91,435",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "avg_household_size",
+      "label": "Average household size",
+      "value": 2.39,
+      "display": "2.39",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_property_tax",
+      "label": "Median annual real estate taxes (owner-occupied homes)",
+      "value": 6591,
+      "display": "$6,591",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "owner_occupied_pct",
+      "label": "Homes that are owner-occupied",
+      "value": 63.2,
+      "display": "63.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "snap_households_pct",
+      "label": "Households receiving SNAP",
+      "value": 12.5,
+      "display": "12.5% (37,352 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicaid_coverage_pct",
+      "label": "Residents with Medicaid or other means-tested coverage",
+      "value": 23.7,
+      "display": "23.7% (174,726 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "poverty_pct",
+      "label": "Residents below the poverty line",
+      "value": 10.9,
+      "display": "10.9%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "seniors_voting_age_pct",
+      "label": "Citizens of voting age who are 65 or older",
+      "value": 24.3,
+      "display": "24.3%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "veterans_pct",
+      "label": "Civilian adults who are veterans",
+      "value": 4.3,
+      "display": "4.3% (25,892 veterans)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_white_pct",
+      "label": "White, non-Hispanic",
+      "value": 58.5,
+      "display": "58.5%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_asian_pct",
+      "label": "Asian, non-Hispanic",
+      "value": 4.1,
+      "display": "4.1%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_black_pct",
+      "label": "Black, non-Hispanic",
+      "value": 13.2,
+      "display": "13.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "race_hispanic_pct",
+      "label": "Hispanic or Latino, any race",
+      "value": 19.6,
+      "display": "19.6%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_management_pct",
+      "label": "Workers in management, business, science and arts",
+      "value": 47.2,
+      "display": "47.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_service_pct",
+      "label": "Workers in service occupations",
+      "value": 15.6,
+      "display": "15.6%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_sales_office_pct",
+      "label": "Workers in sales and office occupations",
+      "value": 19.2,
+      "display": "19.2%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_construction_pct",
+      "label": "Workers in construction and maintenance",
+      "value": 7,
+      "display": "7.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "occ_production_pct",
+      "label": "Workers in production and transportation",
+      "value": 10.9,
+      "display": "10.9%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_transit_pct",
+      "label": "Commuters using public transit",
+      "value": 3,
+      "display": "3.0% (11,364 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "commute_rail_pct",
+      "label": "Commuters using commuter rail",
+      "value": 1.1,
+      "display": "1.1%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "work_from_home_pct",
+      "label": "Workers who work from home",
+      "value": 11.4,
+      "display": "11.4%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "foreign_born_pct",
+      "label": "Residents born outside the U.S.",
+      "value": 15.1,
+      "display": "15.1% (111,816 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "noncitizen_pct",
+      "label": "Residents who are not U.S. citizens",
+      "value": 6.8,
+      "display": "6.8% (50,459 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "other_language_pct",
+      "label": "Residents 5 and older who speak a language other than English at home",
+      "value": 22.8,
+      "display": "22.8% (160,659 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "limited_english_pct",
+      "label": "Residents 5 and older who speak English less than \"very well\"",
+      "value": 8.4,
+      "display": "8.4% (59,026 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "social_security_households_pct",
+      "label": "Households receiving Social Security",
+      "value": 31.8,
+      "display": "31.8% (95,043 households)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "medicare_coverage_pct",
+      "label": "Residents with Medicare coverage",
+      "value": 19.4,
+      "display": "19.4% (142,749 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "uninsured_pct",
+      "label": "Residents without health insurance",
+      "value": 5,
+      "display": "5.0% (36,686 people)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "bachelors_pct",
+      "label": "Adults 25 and older with a bachelor's degree or higher",
+      "value": 40.6,
+      "display": "40.6% (212,839 adults)",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "unemployment_pct",
+      "label": "Unemployment rate (civilian labor force)",
+      "value": 6,
+      "display": "6.0%",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_home_value",
+      "label": "Median home value (owner-occupied)",
+      "value": 378400,
+      "display": "$378,400",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "median_gross_rent",
+      "label": "Median gross rent",
+      "value": 1600,
+      "display": "$1,600 a month",
+      "source": "ACS 2024 1-year estimates"
+    },
+    {
+      "key": "margin_2024",
+      "label": "2024 House race margin",
+      "value": 19.3,
+      "display": "Delauro (D) +19.3 points",
+      "source": "MIT Election Lab, U.S. House 1976-2024"
+    },
+    {
+      "key": "turnout_2024",
+      "label": "2024 House votes as a share of citizens of voting age",
+      "value": 58.7,
+      "display": "58.7% (328,923 votes)",
+      "source": "MIT Election Lab, U.S. House 1976-2024; ACS 2024 citizen voting-age population"
+    }
+  ],
+  "elections": [
+    {
+      "year": 2006,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 150436,
+      "rep": "Joseph Vollano",
+      "rep_votes": 44386,
+      "other_votes": 3089,
+      "total_votes": 197911,
+      "dem_pct": 76,
+      "rep_pct": 22.4,
+      "margin_pts": 53.6,
+      "new_lines": false
+    },
+    {
+      "year": 2008,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 230172,
+      "rep": "Bo Itshaky",
+      "rep_votes": 58583,
+      "other_votes": 8613,
+      "total_votes": 297368,
+      "dem_pct": 77.4,
+      "rep_pct": 19.7,
+      "margin_pts": 57.7,
+      "new_lines": false
+    },
+    {
+      "year": 2010,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 143565,
+      "rep": "Jerry Labriola Jr.",
+      "rep_votes": 74107,
+      "other_votes": 2989,
+      "total_votes": 220661,
+      "dem_pct": 65.1,
+      "rep_pct": 33.6,
+      "margin_pts": 31.5,
+      "new_lines": false
+    },
+    {
+      "year": 2012,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 217573,
+      "rep": "Wayne Winsley",
+      "rep_votes": 73726,
+      "other_votes": 1,
+      "total_votes": 291300,
+      "dem_pct": 74.7,
+      "rep_pct": 25.3,
+      "margin_pts": 49.4,
+      "new_lines": true
+    },
+    {
+      "year": 2014,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 140485,
+      "rep": "James E. Brown",
+      "rep_votes": 69454,
+      "other_votes": 0,
+      "total_votes": 209939,
+      "dem_pct": 66.9,
+      "rep_pct": 33.1,
+      "margin_pts": 33.8,
+      "new_lines": false
+    },
+    {
+      "year": 2016,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 213572,
+      "rep": "Angel Cadena",
+      "rep_votes": 95786,
+      "other_votes": 21,
+      "total_votes": 309379,
+      "dem_pct": 69,
+      "rep_pct": 31,
+      "margin_pts": 38,
+      "new_lines": false
+    },
+    {
+      "year": 2018,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 174572,
+      "rep": "Angel Cadena",
+      "rep_votes": 95667,
+      "other_votes": 0,
+      "total_votes": 270239,
+      "dem_pct": 64.6,
+      "rep_pct": 35.4,
+      "margin_pts": 29.2,
+      "new_lines": false
+    },
+    {
+      "year": 2020,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 203265,
+      "rep": "Margaret Streicker",
+      "rep_votes": 137598,
+      "other_votes": 5240,
+      "total_votes": 346103,
+      "dem_pct": 58.7,
+      "rep_pct": 39.8,
+      "margin_pts": 18.9,
+      "new_lines": false
+    },
+    {
+      "year": 2022,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 137924,
+      "rep": "Lesley Denardis",
+      "rep_votes": 98704,
+      "other_votes": 6023,
+      "total_votes": 242651,
+      "dem_pct": 56.8,
+      "rep_pct": 40.7,
+      "margin_pts": 16.1,
+      "new_lines": true
+    },
+    {
+      "year": 2024,
+      "dem": "Rosa L. Delauro",
+      "dem_votes": 193684,
+      "rep": "Michael Massey",
+      "rep_votes": 130095,
+      "other_votes": 5144,
+      "total_votes": 328923,
+      "dem_pct": 58.9,
+      "rep_pct": 39.6,
+      "margin_pts": 19.3,
+      "new_lines": false
+    }
+  ],
+  "infrastructure": [],
+  "sources": [
+    {
+      "name": "Census ACS 2024 1-year, via Census Reporter",
+      "url": "https://censusreporter.org/profiles/50000US0903/"
+    },
+    {
+      "name": "MIT Election Lab, U.S. House 1976-2024 (CC0), general elections 2006-2024",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2"
+    }
+  ],
+  "built_by": "scripts/build-districts.js",
+  "built": "2026-12-15"
+}

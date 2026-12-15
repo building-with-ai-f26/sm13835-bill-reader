@@ -1,0 +1,24 @@
+{
+  "id": "wahab-ca14",
+  "name": "Aisha Wahab",
+  "title": "Rep.",
+  "honorific": "Congresswoman",
+  "party": "D",
+  "district": "CA-14",
+  "congress": "119th",
+  "bioguide_id": "W000832",
+  "note": "Joined the House after the 2025 H.R. 1 roll calls, so has no H.R. 1 votes.",
+  "votes_on_bill": [],
+  "promises": [],
+  "sources": [
+    {
+      "name": "Clerk of the House, roll calls 145 and 190 (2025)",
+      "url": "https://clerk.house.gov/Votes"
+    },
+    {
+      "name": "unitedstates/congress-legislators (public domain)",
+      "url": "https://github.com/unitedstates/congress-legislators"
+    }
+  ],
+  "built_by": "scripts/build-members.js"
+}

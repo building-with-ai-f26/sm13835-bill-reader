@@ -77,12 +77,14 @@ function getBill(id) {
   return upload(id);
 }
 
-// The bills one member sees: H.R. 1, then that member's own uploads, newest first.
+// The bills one member sees: H.R. 1 only if that member has a saved H.R. 1 brief (it is a
+// demonstration, not something every member needs), then the member's own uploads, newest first.
 function listBills(memberId) {
   const uploads = fs.existsSync(UPLOADS)
     ? fs.readdirSync(UPLOADS).map(upload).filter((b) => b && visibleTo(b, memberId)).sort((a, b) => b.created_at.localeCompare(a.created_at))
     : [];
-  return [hr1(), ...uploads];
+  const official = hr1();
+  return [...(memberId && fs.existsSync(official.briefFile(memberId)) ? [official] : []), ...uploads];
 }
 
 // Checks an upload and saves it. The browser extracted the text (the server has no PDF or
