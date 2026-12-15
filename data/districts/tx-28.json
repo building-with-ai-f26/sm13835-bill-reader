@@ -263,6 +263,209 @@
       "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population; covers the 96% of residents in counties Urban reports"
     },
     {
+      "key": "ind_education_health_pct",
+      "label": "Workers in education, health care and social assistance",
+      "value": 22.2,
+      "display": "22.2% (81,127 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_retail_pct",
+      "label": "Workers in retail trade",
+      "value": 12.8,
+      "display": "12.8% (46,653 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_transport_pct",
+      "label": "Workers in transportation, warehousing and utilities",
+      "value": 10.3,
+      "display": "10.3% (37,458 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_professional_pct",
+      "label": "Workers in professional, scientific and administrative services",
+      "value": 10.3,
+      "display": "10.3% (37,621 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_leisure_pct",
+      "label": "Workers in arts, entertainment, lodging and food service",
+      "value": 9.5,
+      "display": "9.5% (34,791 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_construction_pct",
+      "label": "Workers in construction",
+      "value": 8.3,
+      "display": "8.3% (30,466 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_public_admin_pct",
+      "label": "Workers in public administration (government)",
+      "value": 5.6,
+      "display": "5.6% (20,469 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_manufacturing_pct",
+      "label": "Workers in manufacturing",
+      "value": 5.5,
+      "display": "5.5% (20,044 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_other_services_pct",
+      "label": "Workers in other services",
+      "value": 5.2,
+      "display": "5.2% (19,141 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_finance_pct",
+      "label": "Workers in finance, insurance and real estate",
+      "value": 4.6,
+      "display": "4.6% (16,873 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_agriculture_pct",
+      "label": "Workers in agriculture, forestry, fishing and mining",
+      "value": 2.4,
+      "display": "2.4% (8,934 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_wholesale_pct",
+      "label": "Workers in wholesale trade",
+      "value": 2,
+      "display": "2.0% (7,233 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_information_pct",
+      "label": "Workers in information",
+      "value": 1.2,
+      "display": "1.2% (4,323 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "jobs_chg_private",
+      "label": "All private-sector jobs, 2019–2025 (estimate)",
+      "value": 6.3,
+      "display": "+6.3% (223,568 → 237,721 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations"
+    },
+    {
+      "key": "jobs_chg_manufacturing",
+      "label": "Manufacturing jobs, 2019–2025 (estimate)",
+      "value": 20,
+      "display": "+20.0% (10,628 → 12,757 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations; covers counties with 90% of residents (others not disclosed)"
+    },
+    {
+      "key": "jobs_chg_construction",
+      "label": "Construction jobs, 2019–2025 (estimate)",
+      "value": 25.3,
+      "display": "+25.3% (9,691 → 12,144 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations; covers counties with 98% of residents (others not disclosed)"
+    },
+    {
+      "key": "jobs_chg_health",
+      "label": "Health care and social assistance jobs, 2019–2025 (estimate)",
+      "value": 9.4,
+      "display": "+9.4% (37,914 → 41,461 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations; covers counties with 92% of residents (others not disclosed)"
+    },
+    {
+      "key": "jobs_chg_retail",
+      "label": "Retail jobs, 2019–2025 (estimate)",
+      "value": 6.6,
+      "display": "+6.6% (31,031 → 33,078 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations"
+    },
+    {
+      "key": "jobs_chg_federal",
+      "label": "Federal government jobs, 2019–2025 (estimate)",
+      "value": 6.9,
+      "display": "+6.9% (9,705 → 10,370 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations"
+    },
+    {
+      "key": "power_plants",
+      "label": "Power plants in the district",
+      "value": 39,
+      "display": "39 (8,559 MW: natural gas 3,591, wind 2,579, coal 1,736, solar 421, batteries 200, hydroelectric 33)",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "largest_power_plants",
+      "label": "Largest power plants",
+      "value": 39,
+      "display": "J K Spruce (coal, 1,345 MW; then V H Braunig, natural gas, 1,050 MW; Guadalupe Generating Station, natural gas, 1,005 MW; and 36 more)",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "nuclear_mw",
+      "label": "Nuclear power plants",
+      "value": 0,
+      "display": "None in the district",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "military_sites",
+      "label": "Military installations and ranges",
+      "value": 3,
+      "display": "3 (Ng Martindale - Aasf (Army National Guard); Yankee Target Range (Navy); Dixie Target Range (Navy))",
+      "source": "Defense Department, Military Installations, Ranges and Training Areas (MIRTA), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "hospitals",
+      "label": "Hospitals (Medicare-certified)",
+      "value": 6,
+      "display": "6 (5 acute care, 1 psychiatric; 4 with emergency rooms: Laredo Medical Center; Methodist Hospital Atascosa; Doctors Hospital Of Laredo; Starr County Memorial Hospital; San Antonio State Hosp  State School; and 1 more)",
+      "source": "CMS Hospital General Information; placed by ZIP code"
+    },
+    {
+      "key": "superfund_sites",
+      "label": "Superfund sites on the National Priorities List",
+      "value": 0,
+      "display": "None",
+      "source": "EPA, Superfund National Priorities List (current and proposed sites)"
+    },
+    {
+      "key": "brownfield_sites",
+      "label": "Properties in EPA's brownfields program",
+      "value": 31,
+      "display": "31",
+      "source": "EPA Facility Registry Service, brownfields program (ACRES) properties"
+    },
+    {
+      "key": "lihtc_properties",
+      "label": "Affordable-housing tax credit (LIHTC) properties",
+      "value": 68,
+      "display": "68 (5,487 low-income units, placed in service 1987–2017)",
+      "source": "HUD, Low-Income Housing Tax Credit database"
+    },
+    {
+      "key": "fed_contracts",
+      "label": "Federal contracts performed in the district (FY2025)",
+      "value": 55158454,
+      "display": "$55 million (Defense $29M, Homeland Security $21M, General Services Administration $2M; largest contractors: Sentrillion Corporation, Ocean Ships, Inc., Strategic Communications LLC)",
+      "source": "USAspending.gov, FY2025 obligations by place of performance"
+    },
+    {
+      "key": "fed_grants",
+      "label": "Federal grants to the district (FY2025)",
+      "value": 236713137,
+      "display": "$237 million (Transportation $169M, HHS $64M, Housing and Urban Development $2M)",
+      "source": "USAspending.gov, FY2025 obligations by place of performance"
+    },
+    {
       "key": "margin_2024",
       "label": "2024 House race margin",
       "value": 5.6,
@@ -409,6 +612,34 @@
     {
       "name": "Urban Institute, Debt in America (student debt, credit data Aug. 2026), weighted to the district with Census tract populations",
       "url": "https://apps.urban.org/features/debt-interactive-map/"
+    },
+    {
+      "name": "EIA power plants (EIA-860), via Esri U.S. Federal Datasets",
+      "url": "https://www.eia.gov/electricity/data/eia860/"
+    },
+    {
+      "name": "DoD Military Installations, Ranges and Training Areas",
+      "url": "https://www.acq.osd.mil/eie/imr/rpid/"
+    },
+    {
+      "name": "EPA Superfund National Priorities List and brownfields (ACRES)",
+      "url": "https://www.epa.gov/superfund/search-superfund-sites-where-you-live"
+    },
+    {
+      "name": "HUD Low-Income Housing Tax Credit database",
+      "url": "https://www.huduser.gov/portal/datasets/lihtc.html"
+    },
+    {
+      "name": "CMS Hospital General Information",
+      "url": "https://data.cms.gov/provider-data/dataset/xubh-q36u"
+    },
+    {
+      "name": "USAspending.gov federal awards by congressional district",
+      "url": "https://www.usaspending.gov/search"
+    },
+    {
+      "name": "BLS Quarterly Census of Employment and Wages (county)",
+      "url": "https://www.bls.gov/cew/"
     }
   ],
   "built_by": "scripts/build-districts.js",

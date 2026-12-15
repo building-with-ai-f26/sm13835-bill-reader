@@ -263,6 +263,202 @@
       "source": "Estimate: Urban Institute Debt in America (credit records, Aug. 2026), county figures weighted by population; covers the 99% of residents in counties Urban reports"
     },
     {
+      "key": "ind_education_health_pct",
+      "label": "Workers in education, health care and social assistance",
+      "value": 30.8,
+      "display": "30.8% (108,355 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_manufacturing_pct",
+      "label": "Workers in manufacturing",
+      "value": 14.1,
+      "display": "14.1% (49,545 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_retail_pct",
+      "label": "Workers in retail trade",
+      "value": 11.5,
+      "display": "11.5% (40,382 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_leisure_pct",
+      "label": "Workers in arts, entertainment, lodging and food service",
+      "value": 7.8,
+      "display": "7.8% (27,462 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_professional_pct",
+      "label": "Workers in professional, scientific and administrative services",
+      "value": 6.8,
+      "display": "6.8% (24,004 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_construction_pct",
+      "label": "Workers in construction",
+      "value": 6.6,
+      "display": "6.6% (23,100 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_transport_pct",
+      "label": "Workers in transportation, warehousing and utilities",
+      "value": 5.5,
+      "display": "5.5% (19,417 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_other_services_pct",
+      "label": "Workers in other services",
+      "value": 5.1,
+      "display": "5.1% (17,917 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_public_admin_pct",
+      "label": "Workers in public administration (government)",
+      "value": 4.2,
+      "display": "4.2% (14,825 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_finance_pct",
+      "label": "Workers in finance, insurance and real estate",
+      "value": 3,
+      "display": "3.0% (10,397 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_agriculture_pct",
+      "label": "Workers in agriculture, forestry, fishing and mining",
+      "value": 2.3,
+      "display": "2.3% (8,016 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_wholesale_pct",
+      "label": "Workers in wholesale trade",
+      "value": 1.4,
+      "display": "1.4% (4,750 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_information_pct",
+      "label": "Workers in information",
+      "value": 0.9,
+      "display": "0.9% (3,075 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "jobs_chg_private",
+      "label": "All private-sector jobs, 2019–2025 (estimate)",
+      "value": -4.8,
+      "display": "-4.8% (231,989 → 220,755 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations; covers counties with 99% of residents (others not disclosed)"
+    },
+    {
+      "key": "jobs_chg_manufacturing",
+      "label": "Manufacturing jobs, 2019–2025 (estimate)",
+      "value": -8,
+      "display": "-8.0% (43,580 → 40,112 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations"
+    },
+    {
+      "key": "jobs_chg_construction",
+      "label": "Construction jobs, 2019–2025 (estimate)",
+      "value": 3.2,
+      "display": "+3.2% (10,576 → 10,911 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations; covers counties with 99% of residents (others not disclosed)"
+    },
+    {
+      "key": "jobs_chg_retail",
+      "label": "Retail jobs, 2019–2025 (estimate)",
+      "value": -2.1,
+      "display": "-2.1% (34,204 → 33,479 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations; covers counties with 99% of residents (others not disclosed)"
+    },
+    {
+      "key": "jobs_chg_federal",
+      "label": "Federal government jobs, 2019–2025 (estimate)",
+      "value": -1.4,
+      "display": "-1.4% (3,859 → 3,806 jobs)",
+      "source": "Estimate: BLS Quarterly Census of Employment and Wages, 2019 and 2025 annual averages by county, weighted to the district by Census tract populations"
+    },
+    {
+      "key": "power_plants",
+      "label": "Power plants in the district",
+      "value": 33,
+      "display": "33 (5,487 MW: natural gas 2,729, coal 1,794, pumped storage 463, wind 247, hydroelectric 85, solar 67, biomass 55, petroleum 46)",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "largest_power_plants",
+      "label": "Largest power plants",
+      "value": 33,
+      "display": "Keystone (coal, 1,711 MW; then Hummel Station LLC, natural gas, 1,084 MW; Armstrong, natural gas, 671 MW; and 30 more)",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "nuclear_mw",
+      "label": "Nuclear power plants",
+      "value": 0,
+      "display": "None in the district",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "military_sites",
+      "label": "Military installations and ranges",
+      "value": 1,
+      "display": "1 (Lock Haven Usarc (Army Reserve))",
+      "source": "Defense Department, Military Installations, Ranges and Training Areas (MIRTA), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "hospitals",
+      "label": "Hospitals (Medicare-certified)",
+      "value": 19,
+      "display": "19 (7 acute care, 9 critical access, 3 psychiatric; 18 with emergency rooms: Wellspan Evangelical Community Hospital; Penn Highlands Dubois; Upmc Northwest; Independence Health System Clarion Hospital; Acmh Hospital; and 14 more)",
+      "source": "CMS Hospital General Information; placed by ZIP code"
+    },
+    {
+      "key": "superfund_sites",
+      "label": "Superfund sites on the National Priorities List",
+      "value": 3,
+      "display": "3 (Jackson Ceramix; Centre County Kepone; Drake Chemical)",
+      "source": "EPA, Superfund National Priorities List (current and proposed sites)"
+    },
+    {
+      "key": "brownfield_sites",
+      "label": "Properties in EPA's brownfields program",
+      "value": 58,
+      "display": "58",
+      "source": "EPA Facility Registry Service, brownfields program (ACRES) properties"
+    },
+    {
+      "key": "lihtc_properties",
+      "label": "Affordable-housing tax credit (LIHTC) properties",
+      "value": 83,
+      "display": "83 (2,092 low-income units, placed in service 1987–2018)",
+      "source": "HUD, Low-Income Housing Tax Credit database"
+    },
+    {
+      "key": "fed_contracts",
+      "label": "Federal contracts performed in the district (FY2025)",
+      "value": 42979495,
+      "display": "$43 million (Veterans Affairs $20M, Defense $12M, NASA $3M; largest contractors: Serviam Construction LLC, The Pennsylvania State University, Draeger Inc)",
+      "source": "USAspending.gov, FY2025 obligations by place of performance"
+    },
+    {
+      "key": "fed_grants",
+      "label": "Federal grants to the district (FY2025)",
+      "value": 289017818,
+      "display": "$289 million (Transportation $141M, Housing and Urban Development $78M, HHS $26M)",
+      "source": "USAspending.gov, FY2025 obligations by place of performance"
+    },
+    {
       "key": "margin_2024",
       "label": "2024 House race margin",
       "value": -43,
@@ -422,6 +618,34 @@
     {
       "name": "Urban Institute, Debt in America (student debt, credit data Aug. 2026), weighted to the district with Census tract populations",
       "url": "https://apps.urban.org/features/debt-interactive-map/"
+    },
+    {
+      "name": "EIA power plants (EIA-860), via Esri U.S. Federal Datasets",
+      "url": "https://www.eia.gov/electricity/data/eia860/"
+    },
+    {
+      "name": "DoD Military Installations, Ranges and Training Areas",
+      "url": "https://www.acq.osd.mil/eie/imr/rpid/"
+    },
+    {
+      "name": "EPA Superfund National Priorities List and brownfields (ACRES)",
+      "url": "https://www.epa.gov/superfund/search-superfund-sites-where-you-live"
+    },
+    {
+      "name": "HUD Low-Income Housing Tax Credit database",
+      "url": "https://www.huduser.gov/portal/datasets/lihtc.html"
+    },
+    {
+      "name": "CMS Hospital General Information",
+      "url": "https://data.cms.gov/provider-data/dataset/xubh-q36u"
+    },
+    {
+      "name": "USAspending.gov federal awards by congressional district",
+      "url": "https://www.usaspending.gov/search"
+    },
+    {
+      "name": "BLS Quarterly Census of Employment and Wages (county)",
+      "url": "https://www.bls.gov/cew/"
     }
   ],
   "built_by": "scripts/build-districts.js",

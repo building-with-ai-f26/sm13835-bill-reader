@@ -242,6 +242,167 @@
       "source": "ACS 2024 1-year estimates"
     },
     {
+      "key": "ind_education_health_pct",
+      "label": "Workers in education, health care and social assistance",
+      "value": 23.7,
+      "display": "23.7% (89,650 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_professional_pct",
+      "label": "Workers in professional, scientific and administrative services",
+      "value": 17.5,
+      "display": "17.5% (66,296 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_finance_pct",
+      "label": "Workers in finance, insurance and real estate",
+      "value": 12.3,
+      "display": "12.3% (46,591 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_retail_pct",
+      "label": "Workers in retail trade",
+      "value": 8.5,
+      "display": "8.5% (32,234 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_leisure_pct",
+      "label": "Workers in arts, entertainment, lodging and food service",
+      "value": 7.4,
+      "display": "7.4% (28,129 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_manufacturing_pct",
+      "label": "Workers in manufacturing",
+      "value": 7.2,
+      "display": "7.2% (27,353 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_construction_pct",
+      "label": "Workers in construction",
+      "value": 6.7,
+      "display": "6.7% (25,349 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_other_services_pct",
+      "label": "Workers in other services",
+      "value": 5.5,
+      "display": "5.5% (20,812 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_transport_pct",
+      "label": "Workers in transportation, warehousing and utilities",
+      "value": 3.5,
+      "display": "3.5% (13,350 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_information_pct",
+      "label": "Workers in information",
+      "value": 3.1,
+      "display": "3.1% (11,751 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_public_admin_pct",
+      "label": "Workers in public administration (government)",
+      "value": 2.4,
+      "display": "2.4% (9,057 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_wholesale_pct",
+      "label": "Workers in wholesale trade",
+      "value": 1.9,
+      "display": "1.9% (7,075 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "ind_agriculture_pct",
+      "label": "Workers in agriculture, forestry, fishing and mining",
+      "value": 0.3,
+      "display": "0.3% (1,092 workers)",
+      "source": "ACS 2024 1-year estimates (industry of residents' jobs)"
+    },
+    {
+      "key": "power_plants",
+      "label": "Power plants in the district",
+      "value": 15,
+      "display": "15 (2,093 MW: natural gas 1,823, petroleum 184, biomass 58, hydroelectric 29)",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "largest_power_plants",
+      "label": "Largest power plants",
+      "value": 15,
+      "display": "Cpv Towantic Energy Center (natural gas, 776 MW; then Bridgeport Energy Project, natural gas, 538 MW; Bridgeport Station, natural gas, 483 MW; and 12 more)",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "nuclear_mw",
+      "label": "Nuclear power plants",
+      "value": 0,
+      "display": "None in the district",
+      "source": "EIA-860/860M/923 power plant list (02/2025), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "military_sites",
+      "label": "Military installations and ranges",
+      "value": 0,
+      "display": "None",
+      "source": "Defense Department, Military Installations, Ranges and Training Areas (MIRTA), via Esri U.S. Federal Datasets"
+    },
+    {
+      "key": "hospitals",
+      "label": "Hospitals (Medicare-certified)",
+      "value": 5,
+      "display": "5 (3 acute care, 2 psychiatric; 3 with emergency rooms: Bridgeport Hospital; Greenwich Hospital Association -; St Vincent'S Medical Center; Southwest Connecticut Mental Health System; Silver Hill Hospital Inc)",
+      "source": "CMS Hospital General Information; placed by ZIP code"
+    },
+    {
+      "key": "superfund_sites",
+      "label": "Superfund sites on the National Priorities List",
+      "value": 1,
+      "display": "1 (Kellogg-Deering Well Field)",
+      "source": "EPA, Superfund National Priorities List (current and proposed sites)"
+    },
+    {
+      "key": "brownfield_sites",
+      "label": "Properties in EPA's brownfields program",
+      "value": 100,
+      "display": "100",
+      "source": "EPA Facility Registry Service, brownfields program (ACRES) properties"
+    },
+    {
+      "key": "lihtc_properties",
+      "label": "Affordable-housing tax credit (LIHTC) properties",
+      "value": 86,
+      "display": "86 (3,837 low-income units, placed in service 1988–2018)",
+      "source": "HUD, Low-Income Housing Tax Credit database"
+    },
+    {
+      "key": "fed_contracts",
+      "label": "Federal contracts performed in the district (FY2025)",
+      "value": 109696849,
+      "display": "$110 million (Defense $54M, Veterans Affairs $46M, Homeland Security $4M; largest contractors: Sikorsky Aircraft Corporation, Rtx Corporation, Ironclad Services Inc)",
+      "source": "USAspending.gov, FY2025 obligations by place of performance"
+    },
+    {
+      "key": "fed_grants",
+      "label": "Federal grants to the district (FY2025)",
+      "value": 4243770795,
+      "display": "$4.2 billion (HHS $3.7B, Transportation $472M, Agriculture $43M)",
+      "source": "USAspending.gov, FY2025 obligations by place of performance"
+    },
+    {
       "key": "margin_2024",
       "label": "2024 House race margin",
       "value": 23.8,
@@ -397,6 +558,34 @@
     {
       "name": "MIT Election Lab, U.S. House 1976-2024 (CC0), general elections 2006-2024",
       "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IG0UN2"
+    },
+    {
+      "name": "EIA power plants (EIA-860), via Esri U.S. Federal Datasets",
+      "url": "https://www.eia.gov/electricity/data/eia860/"
+    },
+    {
+      "name": "DoD Military Installations, Ranges and Training Areas",
+      "url": "https://www.acq.osd.mil/eie/imr/rpid/"
+    },
+    {
+      "name": "EPA Superfund National Priorities List and brownfields (ACRES)",
+      "url": "https://www.epa.gov/superfund/search-superfund-sites-where-you-live"
+    },
+    {
+      "name": "HUD Low-Income Housing Tax Credit database",
+      "url": "https://www.huduser.gov/portal/datasets/lihtc.html"
+    },
+    {
+      "name": "CMS Hospital General Information",
+      "url": "https://data.cms.gov/provider-data/dataset/xubh-q36u"
+    },
+    {
+      "name": "USAspending.gov federal awards by congressional district",
+      "url": "https://www.usaspending.gov/search"
+    },
+    {
+      "name": "BLS Quarterly Census of Employment and Wages (county)",
+      "url": "https://www.bls.gov/cew/"
     }
   ],
   "built_by": "scripts/build-districts.js",

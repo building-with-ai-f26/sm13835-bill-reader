@@ -125,11 +125,14 @@ test('built district files have the same facts as New Jersey (minus party regist
   const nj = JSON.parse(fs.readFileSync(path.join(DATA, 'districts', 'nj-05.json'), 'utf8'));
   const expected = nj.facts.map((f) => f.key).filter((k) => !k.startsWith('reg_'));
   const optional = new Set(['student_debt_pct', 'student_debt_median', 'student_debt_behind_pct', 'margin_2024', 'turnout_2024']);
+  // Facts from scripts/add-place-facts.js (industries, job trends, places, federal money) are added district
+  // by district, so a built file may not have them yet.
+  const placeFact = /^(ind_|jobs_chg_|fed_)|^(power_plants|largest_power_plants|nuclear_mw|military_sites|hospitals|superfund_sites|brownfield_sites|lihtc_properties)$/;
   const built = fs.readdirSync(path.join(DATA, 'districts')).map((f) => JSON.parse(fs.readFileSync(path.join(DATA, 'districts', f), 'utf8'))).filter((d) => d.built_by);
   assert.ok(built.length > 0, 'no built district files');
   for (const d of built) {
     const keys = d.facts.map((f) => f.key);
-    for (const k of expected) if (!optional.has(k)) assert.ok(keys.includes(k), `${d.id}: missing ${k}`);
+    for (const k of expected) if (!optional.has(k) && !placeFact.test(k)) assert.ok(keys.includes(k), `${d.id}: missing ${k}`);
     for (const f of d.facts) assert.ok(Number.isFinite(f.value) && f.display && f.source, `${d.id}: ${f.key}`);
     assert.ok(d.elections.length >= 1, `${d.id}: no elections`);
     for (const e of d.elections) {
