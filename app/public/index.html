@@ -883,7 +883,7 @@
       impact: '<path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" />', // chart-column
       promises: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" />', // triangle-alert
       district: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" />', // map-pin
-      votes: ISSUE_ICONS['Campaign Finance'], // vote
+      votes: '<path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />', // book-open (the Bill Text tab; its id stays "votes" so saved links keep working)
     };
     const tabIcon = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[id]}</svg>`;
 
@@ -892,23 +892,17 @@
       { id: 'impact', title: 'District Impact', needsBrief: true, desc: () => 'The provisions that most help or hurt this district, with evidence. Filter by issue.' },
       { id: 'promises', title: 'Promise Alerts', needsBrief: true, desc: () => "Where a yes vote may conflict with the member's public commitments." },
       { id: 'district', title: 'District Profile', desc: () => 'Census facts, a district map and House election results since 2006.' },
-      { id: 'votes', title: 'Votes & Bill Text', desc: (bill) => (bill.kind === 'official'
-        ? "The member's recorded votes on this bill, with links to the official text."
-        : 'Not yet voted on. Read the uploaded bill section by section.') },
+      { id: 'votes', title: 'Bill Text', desc: (bill) => (bill.kind === 'official'
+        ? 'The official text of the bill on GovInfo.'
+        : 'Read the uploaded bill section by section.') },
     ];
 
     const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-    const yesNo = (vote) => (/^(yea|aye|yes)$/i.test(vote) ? 'Yes' : /^(nay|no)$/i.test(vote) ? 'No' : vote);
 
     // The headline number on each card.
-    function tabStat(id, { brief, member, district, bill }) {
+    function tabStat(id, { brief, district, bill }) {
       if (id === 'district') return `${plural(district.facts.length, 'fact')} · ${plural(district.elections.length, 'election')}`;
-      if (id === 'votes') {
-        if (bill.kind !== 'official') return 'Not yet voted on';
-        const votes = (member.votes_on_bill || []).map((v) => yesNo(v.vote));
-        if (!votes.length) return 'No recorded vote';
-        return new Set(votes).size === 1 ? `Voted ${votes[0]} · ${plural(votes.length, 'roll call')}` : votes.join(', then ');
-      }
+      if (id === 'votes') return bill.sections ? plural(bill.sections.length, 'section') : 'Official text (PDF)';
       if (!brief) return 'Not analyzed yet';
       if (id === 'overview') return plural(brief.overview.what_it_does.length, 'key point');
       if (id === 'impact') {
@@ -968,7 +962,7 @@
         <div class="card"><ul>${brief.overview.what_it_does.map((b) => `<li>${esc(b.text)}
           <span class="sources">${b.sources.map((s) => sectionRef(s.section_id, s.page)).join(' ')}</span></li>`).join('')}</ul>
           <p class="meta">${bill.kind === 'official' ? 'Links open the official bill text on GovInfo at the page where each section begins.'
-            : bill.pdf_url ? 'Links open your uploaded PDF at the page where each section begins.' : 'Links open each section\'s text under Votes & Bill Text.'}</p></div>
+            : bill.pdf_url ? 'Links open your uploaded PDF at the page where each section begins.' : 'Links open each section\'s text under Bill Text.'}</p></div>
         <h2>Constituent Impact: ${esc(district.id)}</h2>
         <div class="card"><p>${esc(brief.overview.district_bottom_line)}</p></div>
         <h2>What was reviewed</h2>
@@ -1067,15 +1061,11 @@
         <div class="district-stack">${profile}</div></div>`;
     }
 
-    function votesHtml({ member, bill }) {
-      const votes = bill.kind === 'official'
-        ? (member.votes_on_bill || []).map((v) => `<p>${esc(v.date)} · ${esc(v.question)}: <strong>${esc(v.vote)}</strong> (${link(v.url, 'Roll Call ' + v.roll)})</p>`).join('') || '<p>No recorded vote.</p>'
-        : '<p>Not yet voted on.</p>';
-      return `<h2>${esc(member.name)}'s votes on this bill</h2>
-        <div class="card">${votes}</div>
-        ${bill.kind === 'official' && bill.pdf_url ? `<h2>Bill text</h2><div class="card"><p>${link(bill.pdf_url, 'Read the official text on GovInfo (PDF)')}</p></div>` : ''}
-        ${billTextHtml(bill)}
-        <p class="meta">Sources: ${member.sources.map((s) => link(s.url, s.name)).join(' · ')}</p>`;
+    // The Bill Text tab (route id "votes"). Bill Reader is for the decision before a vote, so it shows
+    // the text only, not how the member voted.
+    function billPageHtml({ bill }) {
+      return `${bill.kind === 'official' && bill.pdf_url ? `<div class="card"><p>${link(bill.pdf_url, 'Read the official text on GovInfo (PDF)')}</p></div>` : ''}
+        ${billTextHtml(bill)}`;
     }
 
     function sectionHtml(tab, data) {
@@ -1083,7 +1073,7 @@
       if (tab === 'impact') return `${incompleteHtml(data.brief)}${filterHtml(data.brief, '')}<div id="findings">${findingsHtml(data, '')}</div>`;
       if (tab === 'promises') return `${filterHtml(data.brief, '')}<div id="alerts">${alertsHtml(data, '')}</div>`;
       if (tab === 'district') return districtProfileHtml(data, data.map ? null : data.usmap); // NJ has its own small map
-      return votesHtml(data);
+      return billPageHtml(data);
     }
 
     const memberLabel = (m) => `${m.title} ${m.name} (${m.party})`;
@@ -1126,7 +1116,7 @@
           <pre class="bill-text">${esc(s.text)}</pre></details>`).join('')}</div>`;
     }
 
-    // A section link on a Word upload opens that section's text, which lives on the Votes & bill text page.
+    // A section link on a Word upload opens that section's text, which lives on the Bill Text page.
     let currentBase = null;
     let pendingSection = null;
     function openSection(id) {
