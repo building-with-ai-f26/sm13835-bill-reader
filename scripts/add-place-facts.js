@@ -5,8 +5,16 @@
 //   node scripts/add-place-facts.js --districts NJ-5,NY-15,AL-5     only these districts (the pilot)
 //   node scripts/add-place-facts.js --all                           every district file
 //   node scripts/add-place-facts.js --all --missing                 only districts that don't have them yet
+//   node scripts/add-place-facts.js --all --only safety [--ffl <ATF list .txt>]   only the Public Safety facts
 // Run it after scripts/build-districts.js (which rewrites the built files). Safe to re-run: facts with the
 // same key are replaced. Back up data/districts/ first (AGENTS.md rule 7).
+//
+// Public Safety: firearm deaths, homicides and drug overdose deaths (County Health Rankings, CDC mortality
+// files, per 100,000) are county rates weighted to the district by resident counts: ESTIMATES. Police
+// stations, fire/EMS stations and prisons come from the USGS National Structures Dataset (points inside the
+// boundary; USGS notes coverage varies). Licensed gun dealers come from ATF's monthly list of federal firearms
+// licensees, placed by premise ZIP code; ATF's site refuses automated downloads, so the file is downloaded by
+// hand and passed with --ffl (read where it is, never copied). Without --ffl an existing dealer count is kept.
 //
 // How each place is assigned to a district:
 //   points with coordinates (plants, installations, cleanup sites, housing) fall inside the district's
@@ -25,13 +33,25 @@ const CD_ZIP = 'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cd119_
 const FED = 'https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services'; // Esri U.S. Federal Datasets (mirrors of agency data)
 const EPA = 'https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services'; // U.S. EPA
 const HUD = 'https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services'; // U.S. HUD
+const USGS = 'https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer'; // USGS National Structures Dataset
 const LAYERS = {
   plants: `${FED}/Power_Plants_in_the_US/FeatureServer/0`,
   military: `${FED}/MIRTA_Points_A_view/FeatureServer/0`,
   superfund: `${EPA}/Superfund_National_Priorities_List_(NPL)_Sites_with_Status_Information/FeatureServer/0`,
   brownfields: `${EPA}/FRS_INTERESTS_ACRES/FeatureServer/0`,
   housing: `${HUD}/LIHTC/FeatureServer/0`,
+  fire: `${USGS}/16`,
+  police: `${USGS}/18`,
+  prisons: `${USGS}/19`,
 };
+// County Health Rankings, Supplemental Data Release of March 25, 2026 (codebook: firearm fatalities
+// 2019-2023, homicides 2017-2023, drug overdose deaths 2021-2023; NCHS mortality files, per 100,000).
+const CHR_CSV = 'https://www.countyhealthrankings.org/sites/default/files/media/document/analytic_supplement_20260325%5B1%5D.csv';
+const CHR_RATES = [
+  ['firearm_death_rate', 'v148_rawvalue', 'Firearm deaths (suicides, homicides and accidents) per 100,000 residents, 2019–2023 (estimate)'],
+  ['homicide_rate', 'v015_rawvalue', 'Homicides per 100,000 residents, 2017–2023 (estimate)'],
+  ['overdose_death_rate', 'v138_rawvalue', 'Drug overdose deaths per 100,000 residents, 2021–2023 (estimate)'],
+];
 const CMS_HOSPITALS = 'https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0';
 const ZCTA_TO_CD = 'https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_zcta520_natl.txt';
 const USASPENDING = 'https://api.usaspending.gov/api/v2/search/spending_by_category';
@@ -143,7 +163,7 @@ async function housingFacts(d) {
 
 let zipToCd = null;
 const hospitalsByState = new Map(); // one CMS download per state
-async function hospitalFacts(d) {
+async function loadZipToCd() {
   if (!zipToCd) {
     // Each ZIP code area goes to the district that holds most of its land.
     const text = await get(ZCTA_TO_CD, { as: 'text' });
@@ -158,6 +178,11 @@ async function hospitalFacts(d) {
     }
     zipToCd = new Map([...best].map(([zip, v]) => [zip, v.cd]));
   }
+  return zipToCd;
+}
+
+async function hospitalFacts(d) {
+  await loadZipToCd();
   if (!hospitalsByState.has(d.state)) {
     const rows = [];
     for (let offset = 0; ; offset += 1500) {
@@ -253,15 +278,31 @@ async function latestQcewYear() {
   throw new Error('No recent QCEW annual data found');
 }
 const tractsByState = new Map(); // one tract-to-district file and one tract population download per state
-async function countyWeights(d) {
-  const f = FIPS[d.state];
+async function loadTracts(f) {
   if (!tractsByState.has(f)) {
     tractsByState.set(f, await Promise.all([
       get(`https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_tract20_st${f}.txt`, { as: 'text' }),
       censusReporter(`${ACS}/acs2024_5yr?table_ids=B01003&geo_ids=140|04000US${f}`),
     ]));
   }
-  const [rel, pop] = tractsByState.get(f);
+  return tractsByState.get(f);
+}
+// Connecticut: ACS now codes tracts by planning region (09110...), the district file by the old counties
+// (09001...). Tract numbers carry over, so match on them where exactly one new tract has that number
+// (879 of 883; the few ambiguous ones are left out).
+function ctTracts(f, pop) {
+  const ctTract = new Map();
+  if (f === '09') {
+    const seenNo = new Map();
+    for (const g of Object.keys(pop.data)) { const no = g.slice(-6); seenNo.set(no, seenNo.has(no) ? null : g); }
+    for (const [no, g] of seenNo) if (g) ctTract.set(no, g);
+  }
+  return ctTract;
+}
+async function countyWeights(d) {
+  const f = FIPS[d.state];
+  const [rel, pop] = await loadTracts(f);
+  const ctTract = ctTracts(f, pop);
   const lines = rel.replace(/^﻿/, '').trim().split('\n');
   const col = Object.fromEntries(lines[0].trim().split('|').map((h, i) => [h, i]));
   const inDistrict = {}, countyPop = {};
@@ -269,7 +310,7 @@ async function countyWeights(d) {
   for (const line of lines.slice(1)) {
     const c = line.trim().split('|');
     const tract = c[col.GEOID_TRACT_20];
-    const people = pop.data[`14000US${tract}`]?.B01003.estimate.B01003001;
+    const people = (pop.data[`14000US${tract}`] || pop.data[ctTract.get(tract.slice(-6))])?.B01003.estimate.B01003001;
     if (people === undefined) continue;
     const county = tract.slice(0, 5);
     if (!seen.has(tract)) { seen.add(tract); countyPop[county] = (countyPop[county] || 0) + people; }
@@ -301,7 +342,282 @@ async function jobFacts(d, latest) {
   return facts;
 }
 
+// ---------- Public Safety ----------
+let chr = null; // fips -> row, plus the header
+async function loadChr() {
+  if (!chr) {
+    const lines = (await get(CHR_CSV, { as: 'text' })).replace(/^﻿/, '').split(/\r?\n/).filter(Boolean);
+    const header = lines[0].split(','); // no quoted commas in the columns used here (names come after them)
+    chr = { col: Object.fromEntries(header.map((h, i) => [h, i])), rows: new Map(lines.slice(1).map((l) => { const c = l.split(','); return [c[2], c]; })) };
+    for (const [, code] of CHR_RATES) if (!(code in chr.col)) throw new Error(`County Health Rankings file has no ${code}`);
+  }
+  return chr;
+}
+const rate1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+
+async function rateFacts(d, stateName) {
+  const { col, rows } = await loadChr();
+  const counties = await countyWeights(d);
+  const everyone = counties.reduce((t, c) => t + c.people, 0);
+  const facts = [];
+  for (const [key, code, label] of CHR_RATES) {
+    let sum = 0, covered = 0;
+    for (const c of counties) {
+      const v = rows.get(c.county)?.[col[code]];
+      if (v === undefined || v === '' || !Number.isFinite(Number(v))) continue; // suppressed: too few deaths to publish
+      sum += Number(v) * c.people; covered += c.people;
+    }
+    if (!covered || covered / everyone < 0.75) continue; // too little published data to estimate
+    const value = Math.round((sum / covered) * 10) / 10;
+    const st = rows.get(`${FIPS[d.state]}000`)?.[col[code]], us = rows.get('00000')?.[col[code]];
+    facts.push({ key, label, value,
+      display: `${rate1(value)} per 100,000${st || us ? ` (${[st ? `${stateName} ${rate1(Number(st))}` : '', us ? `U.S. ${rate1(Number(us))}` : ''].filter(Boolean).join(', ')})` : ''}`,
+      source: `Estimate: County Health Rankings (March 2026 release) from CDC/NCHS mortality files; county rates weighted to the district by Census tract populations${covered / everyone < 0.995 ? `; covers counties with ${Math.round((covered / everyone) * 100)}% of residents (others suppressed for small numbers)` : ''}` });
+  }
+  return facts;
+}
+
+async function structureFacts(d) {
+  const USGS_NOTE = 'USGS National Structures Dataset; coverage varies by place, so counts may be incomplete';
+  const [fire, police, prisons] = await Promise.all([pointsIn(LAYERS.fire, d, 'NAME'), pointsIn(LAYERS.police, d, 'NAME'), pointsIn(LAYERS.prisons, d, 'NAME')]);
+  const names = [...new Set(prisons.map((p) => String(p.NAME || p.name || '').trim()).filter(Boolean))];
+  return [
+    { key: 'police_stations', label: 'Police stations (as mapped by USGS)', value: police.length, display: police.length ? num(police.length) : 'None mapped', source: USGS_NOTE },
+    { key: 'fire_stations', label: 'Fire and EMS stations (as mapped by USGS)', value: fire.length, display: fire.length ? num(fire.length) : 'None mapped', source: USGS_NOTE },
+    { key: 'prisons', label: 'Prisons, jails and detention centers (as mapped by USGS)', value: prisons.length,
+      display: prisons.length ? `${prisons.length} (${list(names, 5)})` : 'None mapped', source: USGS_NOTE },
+  ];
+}
+
+// ATF license types: 01 dealer or gunsmith, 02 pawnbroker, 03 collector (left out: often a home collection),
+// 06/07/08/10/11 manufacturers and importers, 09 dealer in destructive devices.
+let ffl = null;
+function loadFfl(file) {
+  if (!ffl) {
+    const lines = fs.readFileSync(file, 'utf8').replace(/^﻿/, '').split(/\r?\n/).filter(Boolean);
+    const sep = lines[0].includes('\t') ? '\t' : lines[0].includes('|') ? '|' : ',';
+    // Names like "HERNANDEZ-MUNOZ, GILBERTO" are quoted and contain the separator, so split outside quotes.
+    const split = (l) => { const out = []; let cell = '', q = false;
+      for (const ch of l) { if (ch === '"') q = !q; else if (ch === sep && !q) { out.push(cell); cell = ''; } else cell += ch; }
+      out.push(cell); return out; };
+    const header = split(lines[0]).map((h) => h.trim().toUpperCase());
+    const at = (name) => { const i = header.findIndex((h) => h === name || h.replace(/\s+/g, '_') === name); if (i < 0) throw new Error(`ATF list has no ${name} column (found: ${header.join(', ')})`); return i; };
+    const type = at('LIC_TYPE'), zip = at('PREMISE_ZIP_CODE');
+    const rows = lines.slice(1).map(split);
+    const bad = rows.filter((c) => c.length !== header.length).length;
+    if (bad > rows.length * 0.001) throw new Error(`ATF list: ${bad} rows don't have ${header.length} columns; is the file complete?`);
+    // The list is sorted by ATF region, so a download cut short still parses but stops partway through the country.
+    const st = header.indexOf('PREMISE_STATE');
+    const states = st < 0 ? 51 : new Set(rows.map((c) => c[st])).size;
+    if (states < 51 || rows.length < 50000) throw new Error(`ATF list looks incomplete: ${rows.length.toLocaleString('en-US')} licenses in ${states} states (the full list, without collectors, has about 77,000 across every state). Download it again.`);
+    // The month comes from the file name: ATF's "1126-ffl-list-complete.txt" or a saved "ATFList_Nov26.csv".
+    const name = path.basename(file), mon = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const word = name.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[-_ ]?(\d\d)(?!\d)/i);
+    ffl = { rows: rows.map((c) => ({ type: String(c[type]).trim().padStart(2, '0'), zip: ((z) => z.padStart(z.length > 5 ? 9 : 5, '0').slice(0, 5))(String(c[zip]).trim().replace(/-/g, '')) })),
+      month: word ? [String(mon.indexOf(word[1].toLowerCase()) + 1).padStart(2, '0'), word[2]] : (name.match(/^(\d\d)(\d\d)/) || []).slice(1) };
+    console.log(`ATF list: ${ffl.rows.length.toLocaleString('en-US')} licenses read from ${path.basename(file)}.`);
+  }
+  return ffl;
+}
+async function dealerFacts(d, file) {
+  const { rows, month } = loadFfl(file);
+  const zips = await loadZipToCd();
+  const here = rows.filter((r) => zips.get(r.zip) === d.geoid);
+  const n = (types) => here.filter((r) => types.includes(r.type)).length;
+  const dealers = n(['01', '09']), pawn = n(['02']), makers = n(['06', '07', '08', '10', '11']);
+  const when = month.length ? ` (${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(month[0]) - 1]} 20${month[1]})` : '';
+  return [{ key: 'gun_dealers', label: 'Licensed gun dealers and pawnshops', value: dealers + pawn,
+    // Details go in one closing parenthesis, which District Info shows as small grey text under the number.
+    display: `${num(dealers + pawn)}${((parts) => parts.length ? ` (${parts.join('; ')})` : '')([
+      ...(dealers + pawn ? [`${num(dealers)} dealer${dealers === 1 ? '' : 's'}, ${num(pawn)} pawnshop${pawn === 1 ? '' : 's'}`] : []),
+      ...(makers ? [`plus ${num(makers)} gun or ammunition maker${makers === 1 ? '' : 's'} or importer${makers === 1 ? '' : 's'}`] : [])])}`,
+    source: `ATF Federal Firearms Licensees list${when}; placed by premise ZIP code; collectors' licenses left out` }];
+}
+
+// ---------- Police officers (FBI Law Enforcement Employees, hand-downloaded) ----------
+// The FBI counts officers by department, not by district. City and township departments are matched by name to
+// their Census place or county subdivision; one inside a single district counts there, one crossing district
+// lines (New York City, Los Angeles...) is split by where its residents live (Census tract centers inside its
+// boundary). Sheriffs, county police, campus, transit and other local departments, and any city department whose
+// name doesn't match, are split across their counties by residents. State police and federal agencies cover a
+// whole state or more, so they are left out.
+const REL = (kind, f) => `https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_${kind}20_st${f}.txt`;
+const GAZ_TRACTS = (f) => `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_gaz_tracts_${f}.txt`;
+const BOUNDS = (kind, f) => `https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_${f}_${kind}_500k.zip`;
+const LEFT_OUT = new Set(['State Police', 'Other State Agency', 'Federal']);
+const LEE_LINK = { name: 'FBI Crime Data Explorer, Law Enforcement Employees', url: 'https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads' };
+
+const relRows = (text) => {
+  const lines = text.replace(/^﻿/, '').trim().split(/\r?\n/);
+  const col = Object.fromEntries(lines[0].trim().split('|').map((h, i) => [h, i]));
+  return lines.slice(1).map((l) => { const c = l.trim().split('|'); return (name) => c[col[name]]; });
+};
+// "St. Louis city" and "ST LOUIS" both become "st louis"; "Cinnaminson township" and "Cinnaminson Township" match.
+const placeKey = (s) => String(s).toLowerCase().replace(/\(.*?\)/g, '').replace(/\bsaint\b/g, 'st').replace(/\bmount\b/g, 'mt')
+  .replace(/[.'’]/g, '').replace(/-/g, ' ').replace(/\s+(city|town|township|village|borough|cdp|municipality|charter township|plantation)$/, '')
+  .replace(/\s+/g, ' ').trim();
+const countyKey = (s) => String(s).toLowerCase().replace(/[.'’]/g, '').replace(/-/g, ' ')
+  .replace(/\s+(county|parish|borough|census area|city and borough|municipality)$/, '').replace(/\s+/g, ' ').trim();
+
+let lee = null;
+function loadLee(file) {
+  if (!lee) {
+    const lines = fs.readFileSync(file, 'utf8').replace(/^﻿/, '').split(/\r?\n/).filter(Boolean);
+    const split = (l) => { const out = []; let cell = '', q = false;
+      for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cell); cell = ''; } else cell += ch; }
+      out.push(cell); return out; };
+    const header = split(lines[0]);
+    const at = (n) => { const i = header.indexOf(n); if (i < 0) throw new Error(`FBI file has no ${n} column`); return i; };
+    const [yr, st, nm, cty, ty, off, civ] = ['data_year', 'state_abbr', 'pub_agency_name', 'county_name', 'agency_type_name', 'officer_ct', 'civilian_ct'].map(at);
+    const year = lines.slice(1).reduce((y, l) => Math.max(y, Number(l.slice(0, 4)) || 0), 0); // ~900,000 rows: too many to spread
+    // The FBI still writes Nebraska with its old abbreviation, NB.
+    const rows = lines.slice(1).filter((l) => l.startsWith(`${year},`)).map(split).map((c) => ({ state: c[st] === 'NB' ? 'NE' : c[st], name: c[nm],
+      counties: c[cty], type: c[ty], officers: Number(c[off]) || 0, civilians: Number(c[civ]) || 0 }));
+    const states = new Set(rows.map((r) => r.state)).size;
+    if (states < 50 || rows.length < 10000) throw new Error(`FBI file looks incomplete: ${rows.length} departments in ${states} states for ${year}`);
+    lee = { year, rows };
+    console.log(`FBI file: ${rows.length.toLocaleString('en-US')} departments reported for ${year}.`);
+  }
+  return lee;
+}
+
+// Every tract's residents in each district (split tracts divided by land area), with the tract's county.
+async function tractParts(f) {
+  const [rel, pop] = await loadTracts(f);
+  const ctTract = ctTracts(f, pop);
+  const parts = [];
+  for (const r of relRows(rel)) {
+    const tract = r('GEOID_TRACT_20'), land = Number(r('AREALAND_TRACT_20'));
+    const people = (pop.data[`14000US${tract}`] || pop.data[ctTract.get(tract.slice(-6))])?.B01003.estimate.B01003001;
+    if (people === undefined || !(land > 0) || !r('GEOID_CD119_20')) continue;
+    // Connecticut tracts also get their planning region (the FBI codes Connecticut departments by region).
+    const region = f === '09' && !pop.data[`14000US${tract}`] ? ctTract.get(tract.slice(-6))?.slice(7, 12) : null;
+    parts.push({ tract, county: tract.slice(0, 5), region, cd: r('GEOID_CD119_20'), people: people * (Number(r('AREALAND_PART')) / land) });
+  }
+  return parts;
+}
+// Shares of a set of tracts' residents by district.
+function sharesOf(parts) {
+  const by = new Map(); let all = 0;
+  for (const p of parts) { by.set(p.cd, (by.get(p.cd) || 0) + p.people); all += p.people; }
+  return all ? new Map([...by].map(([cd, n]) => [cd, n / all])) : null;
+}
+
+const policeByState = new Map();
+async function statePolice(f, abbr) {
+  if (policeByState.has(f)) return policeByState.get(f);
+  const { rows } = lee;
+  const [parts, placeRel, cousubRel, countyRel] = await Promise.all([tractParts(f),
+    get(REL('place', f), { as: 'text' }), get(REL('cousub', f), { as: 'text' }), get(REL('county', f), { as: 'text' })]);
+  // Places and county subdivisions with the land they have in each district.
+  const juris = new Map();
+  for (const [kind, text] of [['place', placeRel], ['cousub', cousubRel]]) {
+    for (const r of relRows(text)) {
+      const geoid = r(`GEOID_${kind.toUpperCase()}_20`), name = r(`NAMELSAD_${kind.toUpperCase()}_20`), cd = r('GEOID_CD119_20');
+      if (!geoid || !cd || /not defined/i.test(name)) continue;
+      const j = juris.get(kind + geoid) || { kind, geoid, name, key: placeKey(name), township: /township$/i.test(name), cdp: / CDP$/.test(name), land: new Map() };
+      j.land.set(cd, (j.land.get(cd) || 0) + Number(r('AREALAND_PART')));
+      juris.set(kind + geoid, j);
+    }
+  }
+  const byKey = new Map();
+  for (const j of juris.values()) byKey.set(j.key, [...(byKey.get(j.key) || []), j]);
+  const countyFips = new Map();
+  for (const r of relRows(countyRel)) countyFips.set(countyKey(r('NAMELSAD_COUNTY_20')), r('GEOID_COUNTY_20'));
+  // Connecticut's nine planning regions (Census codes 09110-09190, in alphabetical order).
+  if (f === '09') ['capitol', 'greater bridgeport', 'lower connecticut river valley', 'naugatuck valley', 'northeastern connecticut',
+    'northwest hills', 'south central connecticut', 'southeastern connecticut', 'western connecticut']
+    .forEach((n, i) => countyFips.set(`${n} planning region`, `091${i + 1}0`));
+
+  // Boundaries and tract centers, loaded only if a department's town crosses a district line.
+  let gaz = null; const bounds = {};
+  const splitByResidents = async (j) => {
+    if (!gaz) {
+      gaz = new Map();
+      const lines = (await get(GAZ_TRACTS(f), { as: 'text' })).trim().split(/\r?\n/);
+      const h = lines[0].split('\t').map((x) => x.trim());
+      for (const l of lines.slice(1)) { const c = l.split('\t'); gaz.set(c[h.indexOf('GEOID')].trim(), [Number(c[h.indexOf('INTPTLONG')]), Number(c[h.indexOf('INTPTLAT')])]); }
+    }
+    if (!bounds[j.kind]) bounds[j.kind] = await loadShapefile(BOUNDS(j.kind, f));
+    const i = bounds[j.kind].rows.findIndex((r) => r.GEOID === j.geoid);
+    if (i >= 0) {
+      const rings = bounds[j.kind].shapes[i], [x0, y0, x1, y1] = bboxOf(rings);
+      const inTown = parts.filter((p) => { const pt = gaz.get(p.tract); return pt && pt[0] >= x0 && pt[0] <= x1 && pt[1] >= y0 && pt[1] <= y1 && inside(pt, rings); });
+      const s = sharesOf(inTown);
+      if (s) return s;
+    }
+    const all = [...j.land.values()].reduce((a, b) => a + b, 0); // no tract center inside (a tiny town): use land area
+    return new Map([...j.land].map(([cd, n]) => [cd, n / all]));
+  };
+  const countyShares = (names) => {
+    const fips = new Set(String(names).split(/[,;]/).map((n) => countyFips.get(countyKey(n))).filter(Boolean));
+    return fips.size ? sharesOf(parts.filter((p) => fips.has(p.county) || fips.has(p.region))) : null;
+  };
+  const findTown = (a) => {
+    // "Hamilton Township, Mercer County": the county narrows it down. "Webster Town and Village" is the whole town.
+    let name = a.name.trim(), countyNames = String(a.counties);
+    const inCounty = name.match(/^(.*?),\s*(.+?) county$/i);
+    if (inCounty) { name = inCounty[1]; countyNames += `,${inCounty[2]}`; }
+    name = name.replace(/\s+town and village$/i, ' town');
+    const township = /township$/i.test(name), town = /\btown$/i.test(name);
+    // (Connecticut planning regions can't narrow townships, which still carry the old county codes.)
+    const counties = new Set(countyNames.split(/[,;]/).map((n) => countyFips.get(countyKey(n))).filter((c) => c && !/^091\d0$/.test(c)));
+    const pick = (list) => (list.length === 1 ? list[0] : null);
+    // "Jersey City" is the place "Jersey City city": try the name as written before dropping a last word like "City".
+    const full = String(name).toLowerCase().replace(/\bsaint\b/g, 'st').replace(/\bmount\b/g, 'mt').replace(/[.'’]/g, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+    for (const want of [full, placeKey(name)]) {
+      const cands = (byKey.get(want) || []).filter((j) => !j.cdp && (j.kind === 'place' || !counties.size || counties.has(j.geoid.slice(0, 5))));
+      if (!cands.length) continue;
+      if (township) return pick(cands.filter((j) => j.township));
+      if (town) return pick(cands.filter((j) => j.kind === 'cousub' && !j.township)) || pick(cands.filter((j) => j.kind === 'place'));
+      return pick(cands.filter((j) => j.kind === 'place')) || pick(cands.filter((j) => j.kind === 'cousub' && !j.township)) || pick(cands);
+    }
+    return null;
+  };
+
+  const byCd = new Map(), tally = { town: 0, county: 0, none: 0, leftOut: 0 };
+  const add = (shares, a) => { for (const [cd, s] of shares) { const t = byCd.get(cd) || { officers: 0, civilians: 0 }; t.officers += a.officers * s; t.civilians += a.civilians * s; byCd.set(cd, t); } };
+  for (const a of rows.filter((r) => r.state === abbr)) {
+    if (LEFT_OUT.has(a.type)) { tally.leftOut += a.officers; continue; }
+    const town = a.type === 'City' ? findTown(a) : null;
+    const shares = town ? (town.land.size === 1 ? new Map([[[...town.land.keys()][0], 1]]) : await splitByResidents(town)) : countyShares(a.counties);
+    if (!shares) { tally.none += a.officers; continue; }
+    tally[town ? 'town' : 'county'] += a.officers;
+    if (!town && a.type === 'City') (tally.unmatched ||= []).push(a);
+    add(shares, a);
+  }
+  const placed = [...byCd.values()].reduce((t, x) => t + x.officers, 0);
+  const result = { byCd, tally, rate: placed / parts.reduce((t, p) => t + p.people, 0) * 1000 };
+  const pct = (n) => Math.round((n / (tally.town + tally.county + tally.none)) * 100);
+  console.log(`  ${abbr} police: ${pct(tally.town)}% of local officers placed by town, ${pct(tally.county)}% by county, ${pct(tally.none)}% unplaced; ${num(tally.leftOut)} state/federal officers left out${
+    tally.unmatched ? `; largest city departments split by county: ${tally.unmatched.sort((a, b) => b.officers - a.officers).slice(0, 5).map((a) => `${a.name} (${a.officers})`).join(', ')}` : ''}`);
+  policeByState.set(f, result);
+  return result;
+}
+
+let usPoliceRate = null;
+async function policeFacts(d, stateName) {
+  const { year, rows } = lee;
+  if (usPoliceRate === null) {
+    const us = await censusReporter(`${ACS}/acs2024_5yr?table_ids=B01003&geo_ids=01000US`);
+    usPoliceRate = rows.filter((r) => !LEFT_OUT.has(r.type) && (r.state in FIPS || r.state === 'DC')).reduce((t, r) => t + r.officers, 0) / us.data['01000US'].B01003.estimate.B01003001 * 1000;
+  }
+  const f = FIPS[d.state];
+  const { byCd, rate } = await statePolice(f, d.state);
+  const here = byCd.get(d.geoid) || { officers: 0, civilians: 0 };
+  const people = (await tractParts(f)).filter((p) => p.cd === d.geoid).reduce((t, p) => t + p.people, 0);
+  const per = (here.officers / people) * 1000;
+  return [{ key: 'police_officers', label: `Police officers at local departments and sheriff's offices, ${year} (estimate)`, value: Math.round(here.officers),
+    display: `${num(here.officers)} (${per.toFixed(1)} per 1,000 residents; ${stateName} ${rate.toFixed(1)}, U.S. ${usPoliceRate.toFixed(1)}; plus ${num(here.civilians)} civilian staff)`,
+    source: `Estimate: FBI Uniform Crime Reporting, Law Enforcement Employees (${year}), departments that reported; city and township departments placed by their Census boundaries and split by residents where they cross district lines; sheriffs, county police, campus and other local departments split across their counties by residents; state police and federal agencies left out` }];
+}
+
 // ---------- Main ----------
+const SAFETY_LINKS = [
+  { name: 'County Health Rankings, Supplemental Data Release (March 2026)', url: 'https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation' },
+  { name: 'USGS National Structures Dataset (police, fire/EMS, prisons)', url: 'https://www.usgs.gov/programs/national-geospatial-program/national-map' },
+];
+const FFL_LINK = { name: 'ATF Federal Firearms Licensees list', url: 'https://www.atf.gov/firearms/listing-federal-firearms-licensees' };
 const SOURCE_LINKS = [
   { name: 'EIA power plants (EIA-860), via Esri U.S. Federal Datasets', url: 'https://www.eia.gov/electricity/data/eia860/' },
   { name: 'DoD Military Installations, Ranges and Training Areas', url: 'https://www.acq.osd.mil/eie/imr/rpid/' },
@@ -319,15 +635,32 @@ async function main() {
     ? fs.readdirSync(DIR).sort().map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')).id)
     : arg > 0 ? process.argv[arg + 1].split(',') : null;
   if (!ids) throw new Error('Name districts with --districts NJ-5,NY-15 or use --all');
+  const onlyArg = process.argv.indexOf('--only');
+  const policeOnly = onlyArg > 0 && process.argv[onlyArg + 1] === 'police';
+  const safetyOnly = (onlyArg > 0 && process.argv[onlyArg + 1] === 'safety') || policeOnly;
+  if (onlyArg > 0 && !safetyOnly) throw new Error('--only takes "safety" or "police"');
+  const fflArg = process.argv.indexOf('--ffl');
+  const fflFile = fflArg > 0 ? path.resolve(process.argv[fflArg + 1] || '') : null;
+  if (fflFile && !fs.existsSync(fflFile)) throw new Error(`No ATF list at ${fflFile}`);
+  if (fflFile) loadFfl(fflFile);
+  const leeArg = process.argv.indexOf('--lee');
+  const leeFile = leeArg > 0 ? path.resolve(process.argv[leeArg + 1] || '') : null;
+  if (leeFile && !fs.existsSync(leeFile)) throw new Error(`No FBI file at ${leeFile}`);
+  if (policeOnly && !leeFile) throw new Error('--only police needs the FBI file: --lee <path to lee_*.csv>');
+  if (leeFile) loadLee(leeFile);
   // --missing: skip districts that already have these facts (to finish an interrupted run).
-  if (process.argv.includes('--missing')) ids = ids.filter((id) => !JSON.parse(fs.readFileSync(fileFor(id), 'utf8')).facts.some((f) => f.key === 'fed_contracts'));
-  console.log(`${ids.length} districts to do.`);
+  const doneKey = policeOnly ? 'police_officers' : safetyOnly ? (fflFile ? 'gun_dealers' : 'police_stations') : 'fed_contracts';
+  if (process.argv.includes('--missing')) ids = ids.filter((id) => !JSON.parse(fs.readFileSync(fileFor(id), 'utf8')).facts.some((f) => f.key === doneKey));
+  console.log(`${ids.length} districts to do${policeOnly ? ' (police officers only)' : safetyOnly ? ' (Public Safety facts only)' : ''}.`);
   const failed = [];
 
   console.log('Reading district boundaries (Census, 119th Congress)...');
   const cd = await loadShapefile(CD_ZIP);
-  const latest = await latestQcewYear();
-  console.log(`Job change: ${JOB_BASE_YEAR} to ${latest}.`);
+  const latest = safetyOnly ? null : await latestQcewYear();
+  if (latest) console.log(`Job change: ${JOB_BASE_YEAR} to ${latest}.`);
+  // Keys this run owns: replaced, or removed when a district no longer qualifies (e.g. too little data).
+  const SAFETY_KEYS = policeOnly ? ['police_officers']
+    : ['firearm_death_rate', 'homicide_rate', 'overdose_death_rate', 'police_stations', 'fire_stations', 'prisons', ...(fflFile ? ['gun_dealers'] : []), ...(leeFile ? ['police_officers'] : [])];
   for (const id of ids) {
     const [state, seatText] = id.split('-');
     const seat = seatText === 'AL' ? '00' : seatText.padStart(2, '0');
@@ -336,21 +669,26 @@ async function main() {
     if (i < 0) { console.log(`${id}: no boundary found, skipped`); continue; }
     const rings = cd.shapes[i];
     const d = { id, state, seat, geoid, rings, bbox: bboxOf(rings) };
-    let facts;
-    try { facts = [
-      ...(await industryFacts(d)), ...(await jobFacts(d, latest)),
-      ...(await plantFacts(d)), ...(await militaryFacts(d)), ...(await hospitalFacts(d)),
-      ...(await cleanupFacts(d)), ...(await housingFacts(d)), ...(await federalFacts(d)),
-    ]; } catch (error) { failed.push(`${id}: ${error.message}`); console.log(`${id}: FAILED (${error.message}); file left as it was`); continue; }
     const file = fileFor(id);
     const district = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const keys = new Set(facts.map((f) => f.key));
-    const kept = district.facts.filter((f) => !keys.has(f.key) && !/^(ind_|jobs_chg_)/.test(f.key));
+    let facts;
+    try {
+      const police = leeFile ? await policeFacts(d, district.state) : [];
+      const safety = policeOnly ? police : [...(await rateFacts(d, district.state)), ...(await structureFacts(d)), ...police, ...(fflFile ? await dealerFacts(d, fflFile) : [])];
+      facts = safetyOnly ? safety : [
+        ...(await industryFacts(d)), ...(await jobFacts(d, latest)),
+        ...(await plantFacts(d)), ...(await militaryFacts(d)), ...(await hospitalFacts(d)),
+        ...(await cleanupFacts(d)), ...(await housingFacts(d)), ...(await federalFacts(d)), ...safety,
+      ];
+    } catch (error) { failed.push(`${id}: ${error.message}`); console.log(`${id}: FAILED (${error.message}); file left as it was`); continue; }
+    const keys = new Set([...facts.map((f) => f.key), ...SAFETY_KEYS]);
+    const kept = district.facts.filter((f) => !keys.has(f.key) && (safetyOnly || !/^(ind_|jobs_chg_)/.test(f.key)));
     const firstElection = kept.findIndex((f) => /_20\d\d$/.test(f.key)); // margin_2024, turnout_2024 stay last
     const at = firstElection < 0 ? kept.length : firstElection;
     district.facts = [...kept.slice(0, at), ...facts, ...kept.slice(at)];
-    const urls = new Set(SOURCE_LINKS.map((s) => s.url));
-    district.sources = [...district.sources.filter((s) => !urls.has(s.url)), ...SOURCE_LINKS];
+    const links = [...(safetyOnly ? [] : SOURCE_LINKS), ...(policeOnly ? [] : SAFETY_LINKS), ...(fflFile ? [FFL_LINK] : []), ...(leeFile ? [LEE_LINK] : [])];
+    const urls = new Set(links.map((s) => s.url));
+    district.sources = [...district.sources.filter((s) => !urls.has(s.url)), ...links];
     fs.writeFileSync(file, JSON.stringify(district, null, 2) + '\n');
     if (ids.length <= 5) {
       console.log(`\n${id}: ${facts.length} facts added`);

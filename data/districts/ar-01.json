@@ -452,6 +452,55 @@
       "source": "USAspending.gov, FY2025 obligations by place of performance"
     },
     {
+      "key": "firearm_death_rate",
+      "label": "Firearm deaths (suicides, homicides and accidents) per 100,000 residents, 2019–2023 (estimate)",
+      "value": 25.3,
+      "display": "25.3 per 100,000 (Arkansas 21.6, U.S. 13.8)",
+      "source": "Estimate: County Health Rankings (March 2026 release) from CDC/NCHS mortality files; county rates weighted to the district by Census tract populations; covers counties with 98% of residents (others suppressed for small numbers)"
+    },
+    {
+      "key": "homicide_rate",
+      "label": "Homicides per 100,000 residents, 2017–2023 (estimate)",
+      "value": 13.6,
+      "display": "13.6 per 100,000 (Arkansas 10.3, U.S. 6.7)",
+      "source": "Estimate: County Health Rankings (March 2026 release) from CDC/NCHS mortality files; county rates weighted to the district by Census tract populations; covers counties with 85% of residents (others suppressed for small numbers)"
+    },
+    {
+      "key": "police_stations",
+      "label": "Police stations (as mapped by USGS)",
+      "value": 148,
+      "display": "148",
+      "source": "USGS National Structures Dataset; coverage varies by place, so counts may be incomplete"
+    },
+    {
+      "key": "fire_stations",
+      "label": "Fire and EMS stations (as mapped by USGS)",
+      "value": 412,
+      "display": "412",
+      "source": "USGS National Structures Dataset; coverage varies by place, so counts may be incomplete"
+    },
+    {
+      "key": "prisons",
+      "label": "Prisons, jails and detention centers (as mapped by USGS)",
+      "value": 11,
+      "display": "11 (Independence County Jail; White River Juvenile Detention Center; Arkansas Department of Corrections Delta Regional Unit; Arkansas Department of Corrections North Central Unit; Saint Francis County Detention Center; and 6 more)",
+      "source": "USGS National Structures Dataset; coverage varies by place, so counts may be incomplete"
+    },
+    {
+      "key": "gun_dealers",
+      "label": "Licensed gun dealers and pawnshops",
+      "value": 334,
+      "display": "334 (255 dealers, 79 pawnshops; plus 134 gun or ammunition makers or importers)",
+      "source": "ATF Federal Firearms Licensees list (November 2026); placed by premise ZIP code; collectors' licenses left out"
+    },
+    {
+      "key": "police_officers",
+      "label": "Police officers at local departments and sheriff's offices, 2025 (estimate)",
+      "value": 1670,
+      "display": "1,670 (2.2 per 1,000 residents; Arkansas 2.2, U.S. 2.0; plus 826 civilian staff)",
+      "source": "Estimate: FBI Uniform Crime Reporting, Law Enforcement Employees (2025), departments that reported; city and township departments placed by their Census boundaries and split by residents where they cross district lines; sheriffs, county police, campus and other local departments split across their counties by residents; state police and federal agencies left out"
+    },
+    {
       "key": "margin_2024",
       "label": "2024 House race margin",
       "value": -48.9,
@@ -639,6 +688,22 @@
     {
       "name": "BLS Quarterly Census of Employment and Wages (county)",
       "url": "https://www.bls.gov/cew/"
+    },
+    {
+      "name": "County Health Rankings, Supplemental Data Release (March 2026)",
+      "url": "https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation"
+    },
+    {
+      "name": "USGS National Structures Dataset (police, fire/EMS, prisons)",
+      "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map"
+    },
+    {
+      "name": "ATF Federal Firearms Licensees list",
+      "url": "https://www.atf.gov/firearms/listing-federal-firearms-licensees"
+    },
+    {
+      "name": "FBI Crime Data Explorer, Law Enforcement Employees",
+      "url": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads"
     }
   ],
   "built_by": "scripts/build-districts.js",

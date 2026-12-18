@@ -452,6 +452,55 @@
       "source": "USAspending.gov, FY2025 obligations by place of performance"
     },
     {
+      "key": "firearm_death_rate",
+      "label": "Firearm deaths (suicides, homicides and accidents) per 100,000 residents, 2019–2023 (estimate)",
+      "value": 16.1,
+      "display": "16.1 per 100,000 (Indiana 17.2, U.S. 13.8)",
+      "source": "Estimate: County Health Rankings (March 2026 release) from CDC/NCHS mortality files; county rates weighted to the district by Census tract populations; covers counties with 95% of residents (others suppressed for small numbers)"
+    },
+    {
+      "key": "overdose_death_rate",
+      "label": "Drug overdose deaths per 100,000 residents, 2021–2023 (estimate)",
+      "value": 24.9,
+      "display": "24.9 per 100,000 (Indiana 37.7, U.S. 32.0)",
+      "source": "Estimate: County Health Rankings (March 2026 release) from CDC/NCHS mortality files; county rates weighted to the district by Census tract populations; covers counties with 92% of residents (others suppressed for small numbers)"
+    },
+    {
+      "key": "police_stations",
+      "label": "Police stations (as mapped by USGS)",
+      "value": 74,
+      "display": "74",
+      "source": "USGS National Structures Dataset; coverage varies by place, so counts may be incomplete"
+    },
+    {
+      "key": "fire_stations",
+      "label": "Fire and EMS stations (as mapped by USGS)",
+      "value": 245,
+      "display": "245",
+      "source": "USGS National Structures Dataset; coverage varies by place, so counts may be incomplete"
+    },
+    {
+      "key": "prisons",
+      "label": "Prisons, jails and detention centers (as mapped by USGS)",
+      "value": 8,
+      "display": "8 (Clay County Jail; Vigo County Jail; Rockville Correctional Facility; Federal Correctional Institution Terre Haute; Martin County Jail; and 3 more)",
+      "source": "USGS National Structures Dataset; coverage varies by place, so counts may be incomplete"
+    },
+    {
+      "key": "gun_dealers",
+      "label": "Licensed gun dealers and pawnshops",
+      "value": 236,
+      "display": "236 (226 dealers, 10 pawnshops; plus 92 gun or ammunition makers or importers)",
+      "source": "ATF Federal Firearms Licensees list (November 2026); placed by premise ZIP code; collectors' licenses left out"
+    },
+    {
+      "key": "police_officers",
+      "label": "Police officers at local departments and sheriff's offices, 2025 (estimate)",
+      "value": 860,
+      "display": "860 (1.1 per 1,000 residents; Indiana 1.5, U.S. 2.0; plus 372 civilian staff)",
+      "source": "Estimate: FBI Uniform Crime Reporting, Law Enforcement Employees (2025), departments that reported; city and township departments placed by their Census boundaries and split by residents where they cross district lines; sheriffs, county police, campus and other local departments split across their counties by residents; state police and federal agencies left out"
+    },
+    {
       "key": "margin_2024",
       "label": "2024 House race margin",
       "value": -38.5,
@@ -639,6 +688,22 @@
     {
       "name": "BLS Quarterly Census of Employment and Wages (county)",
       "url": "https://www.bls.gov/cew/"
+    },
+    {
+      "name": "County Health Rankings, Supplemental Data Release (March 2026)",
+      "url": "https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation"
+    },
+    {
+      "name": "USGS National Structures Dataset (police, fire/EMS, prisons)",
+      "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map"
+    },
+    {
+      "name": "ATF Federal Firearms Licensees list",
+      "url": "https://www.atf.gov/firearms/listing-federal-firearms-licensees"
+    },
+    {
+      "name": "FBI Crime Data Explorer, Law Enforcement Employees",
+      "url": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads"
     }
   ],
   "built_by": "scripts/build-districts.js",
